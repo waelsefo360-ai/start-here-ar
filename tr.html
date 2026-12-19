@@ -31,16 +31,25 @@
 
 <script defer src="./tools.js"></script>
 <script defer src="./reader.js"></script>
+<script defer src="./makers.js"></script>
+<script defer src="./mentor.js"></script>
 <script defer src="./access.js"></script>
 <script defer src="./catalog.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarkLearn"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="MarkLearn | Yapay zekâ ile programlamanın temelleri"><meta property="og:description" content="Fikrini ChatGPT ile netleştir, Codex ile uygulamanı geliştir ve GitHub Pages ile yayınla. Sesli anlatım ve pratik alıştırmalarla öğren.">
+<meta property="og:url" content="https://waelsefo360-ai.github.io/start-here-ar/tr.html"><meta property="og:image" content="https://waelsefo360-ai.github.io/start-here-ar/learn-tr.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="MarkLearn · Yapay zekâ ile programlamanın temelleri">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://waelsefo360-ai.github.io/start-here-ar/learn-tr.png">
+<meta name="twitter:title" content="MarkLearn | Yapay zekâ ile programlamanın temelleri"><meta name="twitter:description" content="Fikrini ChatGPT ile netleştir, Codex ile uygulamanı geliştir ve GitHub Pages ile yayınla. Sesli anlatım ve pratik alıştırmalarla öğren.">
 </head>
 <body>
 <svg id="markPaint" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs>
  <linearGradient id="mkRim" x1=".12" y1="0" x2=".62" y2="1">
-  <stop stop-color="#396bd4"/><stop offset=".22" stop-color="#a1deff"/><stop offset=".32" stop-color="#538fff"/><stop offset=".55" stop-color="#254bb1"/><stop offset=".83" stop-color="#3873db"/><stop offset="1" stop-color="#163586"/>
+  <stop stop-color="#91492e"/><stop offset=".22" stop-color="#ffe0bf"/><stop offset=".32" stop-color="#e19d72"/><stop offset=".55" stop-color="#8b412a"/><stop offset=".83" stop-color="#b36743"/><stop offset="1" stop-color="#6e321e"/>
  </linearGradient>
  <radialGradient id="mkGlaze" cx=".32" cy=".22" r=".8">
-  <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".66" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#849cce" stop-opacity=".08"/><stop offset="1" stop-color="#45619d" stop-opacity=".27"/>
+  <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".66" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#bd8764" stop-opacity=".08"/><stop offset="1" stop-color="#94634b" stop-opacity=".27"/>
  </radialGradient>
 </defs></svg>
 <a href="#content" class="skip">İçeriğe geç</a>
@@ -48,21 +57,21 @@
 <a href="#home" class="brand" aria-label="MarkLearn, ana sayfa"><svg class="markFace" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" stroke="none" fill="none">
  <g class="markShell">
   <path d="M3 39C3 15 24 2 48 2C74 2 94 18 94 43C94 57 88 67 77 74L80 84C82 92 73 97 66 92L50 82C21 82 3 63 3 39Z" fill="url(#mkRim)" stroke="var(--mkEdge)" stroke-width="1.6"/>
-  <path d="M9 27C20 2 61-4 82 20C60 5 28 4 9 27Z" fill="#e4f6ff" opacity=".82"/>
+  <path d="M9 27C20 2 61-4 82 20C60 5 28 4 9 27Z" fill="#fff3e6" opacity=".82"/>
   <path class="mkPearl" d="M4 40C4 20 20 6 42 6C69 6 85 22 85 43C85 56 79 65 68 71L72 85Q73 90 68 87L51 77C25 77 4 64 4 40Z" fill="var(--mkBody)" stroke="var(--mkTrim)" stroke-width="3" stroke-linejoin="round"/>
   <path d="M6 40C6 20 21 7 42 7C68 7 83 23 83 43C83 55 77 64 66 70L70 86L52 75C29 75 6 64 6 40Z" fill="url(#mkGlaze)"/>
   <path d="M10 30Q20 5 50 10" stroke="white" stroke-width="1.7" opacity=".7" stroke-linecap="round"/>
  </g>
- <g transform="rotate(5 43 40)">
+ <g transform="rotate(2 43 40)">
   <g class="mkBrow" stroke="var(--mkIris)" stroke-width="2.55" stroke-linecap="round">
-   <path d="M22 26Q27 22 33 25"/><path d="M48 25Q53 22 60 26"/>
+   <path d="M22 25Q27 21 33 24.5"/><path d="M48 24.5Q54 21 60 25"/>
   </g>
   <g class="eyeMarks">
    <g fill="var(--mkIris)"><ellipse cx="28.2" cy="41" rx="6.9" ry="10.4"/><ellipse cx="54.1" cy="41" rx="6.9" ry="10.4"/></g>
    <g fill="#fff"><ellipse cx="26.1" cy="36.9" rx="2.2" ry="2.9"/><ellipse cx="52" cy="36.9" rx="2.2" ry="2.9"/></g>
    <g fill="var(--mkSpark)"><circle cx="30.9" cy="44" r="1"/><circle cx="56.8" cy="44" r="1"/></g>
   </g>
-  <path class="mkSmile" d="M35.3 56C38.4 60.7 44.9 60.7 48.2 56" stroke="var(--mkIris)" stroke-width="2.9" stroke-linecap="round" fill="none"/>
+  <path class="mkSmile" d="M34.2 55C37.6 61 45.4 61.4 49.5 55" stroke="var(--mkIris)" stroke-width="2.9" stroke-linecap="round" fill="none"/>
  </g>
 </svg>MarkLearn</a>
 <nav aria-label="Ana menü">
@@ -261,7 +270,7 @@
 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">Site yayımlama rehberi (İngilizce)</a>
 </aside></div></section>
 <section class="view" id="helper" hidden>
-<a class="crumb" id="returnTo" href="#home"><i data-icon="arrow"></i><span id="returnLabel">Yoluma dön</span></a>
+<a class="crumb" id="returnTo" hidden href="#home"><i data-icon="arrow"></i><span id="returnLabel">Yoluma dön</span></a>
 <h1 id="helperTitle" tabindex="-1"><i data-icon="spark"></i>Mark’a sor</h1>
 <p>Bulunduğun adımla ilgili soru sor.</p>
 <div class="split"><div class="box">
@@ -281,6 +290,7 @@
 <section class="view" id="preferences" hidden><h1 tabindex="-1"></h1><div id="prefsBody"></div></section>
 <section class="view" id="install" hidden><h1 tabindex="-1"></h1><div id="installBody"></div></section>
 </main>
+<a class="aboutCourse" href="./course-tr.html"><svg class="ic cap" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z M6 11v5q6 5 12 0v-5 M22 9v7"/></svg>Kurs ve ekibimiz</a>
 <footer class="wrap between"><strong><span aria-hidden="true"><i data-icon="code"></i></span> Yazılım ve geliştirme · Muhammed Kul</strong><span id="privacy">İlerlemen yalnızca bu tarayıcıda saklanır.</span><button class="plain" id="reset" aria-expanded="false" aria-controls="resetInline">İlerlemeyi sıfırla</button>
 <div class="box" id="resetInline" hidden><h2>İlerlemen sıfırlansın mı?</h2><p>Yalnızca bu tarayıcıdaki ders sayacı ve sınav sonucu sıfırlanır. İndirdiğin dosyalar değişmez.</p><div class="buttons"><button id="cancelReset">İptal</button><button id="clearNow" class="primary">İlerlemeyi sıfırla</button></div></div>
 </footer>

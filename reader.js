@@ -265,7 +265,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
     const k="plat"+appPlatform().replace(/^./,v=>v.toUpperCase());
     return [E("platform","#platform-name"),...all(".platform-step").map((el,i)=>E(k+(i+1),el)),E(k+"Tip",".platform-tip")];
    }
-   case "helper":return $("question").value.trim()?[helperEntry()]:[E("helper","#question"),helperEntry()];
+   case "helper":return window.markDialogue?.entries()||($("question").value.trim()?[helperEntry()]:[E("helper","#question"),helperEntry()]);
    case "guide":return [E("guide","#search"),...terms()];
    case "library":return [E("library",".libTools"),E("libFind","#libQuery"),...libEntries(),...($("libMore").hidden?[]:[E("libMoreCue","#libMore")]),E("videoShelf",".videoShelf h2"),E("sources",".videoShelf .sourceStrip")];
    case "install":return $("install").dataset.ready==="yes"?[E("uiPrivacy","#install h1")]:[E("install","#install h1"),...all("#install details[open]").map(el=>E("device"+el.dataset.device,el))];
@@ -515,6 +515,9 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   showText(window.markTexts[loc][item.id]);
   if(item.here&&item.el.matches(".tdStep"))window.markTools.align?.(item.el);
   const target=readView.startsWith("tools")&&!item.here?window.markTools?.guided?.(item.id,item.el,session.length>1):null;
+  if(item.reply&&Number.isInteger(item.step)){
+   releaseText();window.markDialogue?.update(item.step);
+  }
   placeText(target||item.el);
   light(target||item.el);reveal();
  }
@@ -770,6 +773,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(!enabled)return;
   const tag=++serial;
   const changed=readView!==viewKey();
+  if(changed&&session[0]?.reply){close();return;}
   if(changed){revision++;releaseText();parking.append(note);detach();}
   viewTask=setTimeout(()=>{
    if(tag!==serial||!enabled)return;
@@ -822,6 +826,9 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(enabled&&following&&e.target!==bar)setFollow(false);
  }
  document.addEventListener("wheel",releaseScroll,{passive:true});
+ document.addEventListener("focusin",event=>{
+  if(event.target.closest("#helper form, #helper .mkCode"))releaseScroll(event);
+ });
  document.addEventListener("touchstart",e=>{
   const finger=e.touches[0];firstX=finger?.clientX||0;lastTouch=finger?.clientY||0;
   if(!enabled)return;
@@ -934,7 +941,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  document.addEventListener("submit",e=>{
   if(!enabled||manualPause||!on("autoReact")||note.contains(e.target))return;
   const el=e.target;
-  if(el.id==="questionForm")launch([helperEntry()]);
+  if(el.id==="questionForm"&&!window.markDialogue)launch([helperEntry()]);
   if(el.id==="teachBot"){
    const saved=!$("botQuestion").value&&!$("botReply").value&&document.activeElement===$("probe");
    feedback(saved?"mkSaved":"mkError","#botHint");
@@ -955,7 +962,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(el.matches("[aria-controls=newHomeBody],[aria-controls=newDeviceBody]")&&el.getAttribute("aria-expanded")==="true"){
    launch([entry("toolIntro",el),entry("toolCost",el)]);return;
   }
-  if(el.matches("[data-query]")&&activeView==="helper"){launch([helperEntry()]);return;}
+  if(el.matches("[data-query]")&&activeView==="helper"){if(!window.markDialogue)launch([helperEntry()]);return;}
   if(activeView==="quiz"&&(el.matches(".option")||["next","restart","retry"].includes(key))){afterQuestion();return;}
   if(activeView==="library"&&(el.matches("[data-filter]")||["libMore","libClear"].includes(key))){showMatches(key==="libMore");return;}
   if(activeView==="publish"){
@@ -1015,6 +1022,14 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   const btn=e.target.closest("#jPreview li button");
   if(btn&&enabled)btn.dataset.remove="1";
  },true);
+ window.markVoice={
+  stopReply(){if(enabled&&(session[0]?.reply||activeView==="helper"))close();},
+  speak(items,word=0){
+   if(activeView!=="helper"||!items.length||items.some(it=>!it.el?.isConnected||!Object.hasOwn(window.markTexts[lang()],it.id)))return;
+   const time=(window.markBundles[lang()].index[items[0].id][3][word]||0)/1000;
+   launch(items,0,true,time);
+  }
+ };
  window.markTools.changed=()=>{if(enabled&&readView.startsWith("tools"))close();};
  window.markTools.lesson=(items=window.markTools.entries())=>launch(items.map(([id,el])=>({...entry(id,el),lesson:true})),0,true);
  window.markTools.play=(id,el)=>launch([entry(id,el)],0,true);

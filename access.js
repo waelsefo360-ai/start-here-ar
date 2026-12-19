@@ -146,7 +146,7 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
  const settings=t("الإعدادات","Settings","Ayarlar");
  $("preferences").querySelector("h1").textContent=settings;
  $("utility").insertAdjacentHTML("beforeend",`<a id="prefs" href="#settings" aria-label="${settings}" title="${settings}">${icon("settings")}<span>${settings}</span></a>`);
- const bundle={...window.markBundles,tools:window.markArchive.tools,pocket:window.markArchive.pocket};
+ const bundle={...window.markBundles,replies:window.markReplies,tools:window.markArchive.tools,pocket:window.markArchive.pocket};
 const audioPref="speaker."+lang;
  let selected=pref(audioPref,lang);
  if(!Object.hasOwn(window.markBundles,selected))selected=lang;
@@ -198,7 +198,7 @@ const audioPref="speaker."+lang;
  if(![.85,1,1.15,1.3,1.5].includes(speed))speed=1;
  function bundled(k,id){
   const [from,size]=bundle[k].index[id];
-  if(voiceBlob){
+  if(voiceBlob&&k!=="replies"){
    const pos=spec.lang[k].offset+from;
    return voiceBlob.slice(pos,pos+size,audioType);
   }
@@ -253,24 +253,26 @@ const audioPref="speaker."+lang;
   const res=await fetch(packFile(k),{headers:{Range:"bytes="+from+"-"+(from+length-1)},signal});
   if(!res.ok)throw Error("network");
   if(onProgress&&res.status===206&&res.body?.getReader){
-   const reader=res.body.getReader(),slices=[];
+   const reader=res.body.getReader(),bytes=new Uint8Array(length);
    let received=0,last=0;
    for(;;){
     const {done,value}=await reader.read();
     if(done)break;
     received+=value.length;
     if(received>length){await reader.cancel();throw Error("range");}
-    slices.push(value);
+    bytes.set(value,received-value.length);
     const now=performance.now();
     if(now-last>90){onProgress(received);last=now;}
    }
    if(received!==length)throw Error("short");
-   return new Blob(slices);
+   return bytes.buffer;
   }
-  const data=await res.blob();
-  if(res.status===206&&data.size===length)return data;
-  if(res.status===200&&data.size===bundle[k].bytes&&await hash(await data.arrayBuffer())===bundle[k].hash){
-   localCopies.set(k,data);
+  // Read the response directly. WebKit can deny a temporary Blob read
+  // while the user is navigating away with several clips in flight.
+  const data=await res.arrayBuffer();
+  if(res.status===206&&data.byteLength===length)return data;
+  if(res.status===200&&data.byteLength===bundle[k].bytes&&await hash(data)===bundle[k].hash){
+   localCopies.set(k,new Blob([data],{type:zipType}));
    return data.slice(from,from+length);
   }
   throw Error("range");
@@ -280,12 +282,13 @@ const audioPref="speaker."+lang;
   const saved=bundled(k,id);
   if(saved)return saved;
   const [from,length,digest]=bundle[k].index[id];
-  const data=await dataRange(k,from,length,window.AbortSignal?.timeout?.(20000));
-  if(await hash(await data.arrayBuffer())!==digest)throw Error("clip");
-  return data.slice(0,data.size,audioType);
+  const bytes=await dataRange(k,from,length,window.AbortSignal?.timeout?.(20000));
+  if(await hash(bytes)!==digest)throw Error("clip");
+  return new Blob([bytes],{type:audioType});
  }
  function clip(k,id){
-  if(Object.hasOwn(bundle.pocket.index,k+id)){id=k+id;k="pocket";}
+  if(Object.hasOwn(bundle.replies.index,k+id)){id=k+id;k="replies";}
+  else if(Object.hasOwn(bundle.pocket.index,k+id)){id=k+id;k="pocket";}
   else if(Object.hasOwn(bundle.tools.index,k+id)){id=k+id;k="tools";}
   const saved=bundled(k,id);
   if(saved)return saved;
@@ -490,8 +493,7 @@ const audioPref="speaker."+lang;
     const timer=setTimeout(abort,45000);
     try{
      const copy=localCopies.get(k);
-     const part=copy?copy.slice(from,from+length):await dataRange(k,from,length,controller.signal,n=>{partial.set(key,n);showProgress();});
-     const bytes=await part.arrayBuffer();
+     const bytes=copy?await copy.slice(from,from+length).arrayBuffer():await dataRange(k,from,length,controller.signal,n=>{partial.set(key,n);showProgress();});
      if(await hash(bytes)!==digest)throw Error("part");
      if(task.stop.signal.aborted)throw Error("paused");
      await transaction("readwrite",store=>store.put(bytes,key));
@@ -660,7 +662,7 @@ const audioPref="speaker."+lang;
   backButton.hidden=activeView==="home";
   document.body.classList.toggle("readingPage",activeView!=="home");
   $("utility").querySelector('a[href="#library"]').hidden=activeView==="library";
-  $("prefs").hidden=activeView==="preferences";
+  if(activeView==="preferences")$("prefs").setAttribute("aria-current","page");else $("prefs").removeAttribute("aria-current");
  }
 
  let lastView="";
@@ -746,14 +748,14 @@ const audioPref="speaker."+lang;
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Keep the change notes available in Device after dismissing the home summary.
- const release="4.5";
+ const release="4.6";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["chat",t("اسمع من مكانك","Listen in place","Olduğun yerden dinle"),t("المس كلمة في خطوات الأداة ليبدأ مارك من عندها. اضغط وجهه لتوقف أو تكمّل، والنقاط الثلاث لتغيير السرعة.","Tap a word in a tool’s steps to start there. Tap Mark to pause or resume. Use the three dots for speed.","Araç adımlarında bir kelimeye dokun. Mark ile duraklat veya sürdür. Hız için üç noktayı kullan.")],
-  ["compass",t("درس يناسب فكرتك","Find a lesson","Dersini bul"),t("افتح دليل الأدوات واختر «شو بدك تعمل؟». اكتب طلبك أو استكشف مكتبات الذكاء بلا مفتاح.","Open the tool guide and describe your goal or explore AI libraries that run without keys.","Araç rehberinde hedefini yaz veya anahtarsız yapay zekâ kütüphanelerini keşfet.")],
-  ["video",t("جرّب ثم اختبر نفسك","Practise and check","Dene ve kendini sına"),t("بعد التدريب المصوّر رتّب الخطوات. إذا احترت، اسمع تلميح مارك ثم حاول من جديد.","After the visual practice, put the steps in order. Listen to Mark’s hint if you get stuck.","Görsel alıştırma sonrası adımları sırala. Takılırsan Mark’ın ipucunu dinle.")]
+  ["chat",t("اسأل مارك","Ask Mark","Mark’a sor"),t("اكتب سؤالك واسمع الجواب من مكانك. تابع بكلمة «كمّل»، أو اطلب مثالاً.","Ask a question and hear an answer. Say “next” in the text field or ask for an example.","Sorunu yaz, yanıtı dinle. Devam yaz ya da bir örnek iste.")],
+  ["code",t("ابنِ تطبيقًا","Build an app","Uygulama yap"),t("جرّب قائمة المهام أو دفتر المصاريف، ونزّل تطبيقك أو مشروعك المضغوط. أنشئ رمز QR لرابطك.","Try a task list or expense tracker. Download the app or project and create a QR code for your link.","Görev listesi veya harcama defterini dene. Uygulamayı ya da projeyi indir, bağlantın için QR kodu oluştur.")],
+  ["settings",t("إعدادات أقرب","Settings within reach","Ayarlar elinin altında"),t("افتح الإعدادات من أعلى أي صفحة. في المحادثة يمكنك إيقاف الجواب الصوتي.","Open settings from the header. Voice replies can be switched off in the conversation.","Ayarlara üst çubuktan eriş. Sohbette sesli yanıtı kapatabilirsin.")]
  ];
- const moreText=t("مارك يقرأ من مكانك","Read along with Mark","Mark ile birlikte oku");
+ const moreText=t("جرّب اسأل مارك","Try Ask Mark","Mark’a sor");
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  function releaseCard(target,id){
@@ -766,7 +768,7 @@ const audioPref="speaker."+lang;
    <div class="releaseContents" id="${id}Body" hidden>
     <div class="releaseLabel">MarkLearn <bdi dir="ltr">${release}</bdi></div>
     <ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>
-    <div class="buttons"><a class="btn primary" href="#tools">${icon("compass")}${moreText}</a><a class="btn" href="#settings/downloads">${icon("download")}${t("تنزيل الصوت","Get audio","Sesleri indir")}</a>${home?`<button class="hideRelease">${okay}</button>`:""}</div>
+    <div class="buttons"><a class="btn primary" href="#helper">${icon("chat")}${moreText}</a><a class="btn" href="#settings/downloads">${icon("download")}${t("تنزيل الصوت","Get audio","Sesleri indir")}</a>${home?`<button class="hideRelease">${okay}</button>`:""}</div>
    </div></section>`);
   const section=$(id),toggle=section.querySelector("button"),body=$(id+"Body");
   toggle.onclick=()=>{
@@ -782,50 +784,170 @@ const audioPref="speaker."+lang;
   $("home").querySelector(".welcome:not(.slideHidden) h1")?.focus({preventScroll:true});
  }
  releaseCard($("home"),"newHome");releaseCard($("deviceSettings"),"newDevice");
+
+ // Reuse the translated change list. Never show new release notes before installation.
+ const previousRelease=pref("lastBuild",pref("release",""));
+ const dialogTag=typeof HTMLDialogElement==="function"&&HTMLDialogElement.prototype.showModal;
+ const portrait='<img alt="" width="68" height="68" src="./icon-192.png">';
+ const inUse=()=>job||document.body.classList.contains("isVoicing")||
+  [...document.querySelectorAll("audio,video")].some(el=>!el.paused&&!el.ended)||
+  window.speechSynthesis?.speaking;
+ const editing="input:not([type=button]):not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]";
+ let edited=false;
+ document.addEventListener("input",e=>{
+  if(e.target.matches(editing)&&!e.target.closest("#preferences"))edited=true;
+ },true);
+ const quiet=()=>!document.hidden&&!inUse()&&!document.activeElement?.matches(editing)&&
+   !document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])');
+ const showWindow=el=>{
+  if(el.open)return;
+  if(dialogTag){el.showModal();el.scrollTop=0;}
+  else{el.setAttribute("open","");el.querySelector("button").focus();}
+ };
+ const closeWindow=el=>{if(dialogTag)el.close();else el.removeAttribute("open");};
+ if(dialogTag){
+  document.body.insertAdjacentHTML("beforeend",`<dialog id="markChanges" class="markWindow" aria-labelledby="changeHeading">
+   ${portrait}<h2 id="changeHeading" tabindex="-1" autofocus>${fresh}</h2><bdi dir="ltr">MarkLearn ${release}</bdi>
+   <div class="releaseContents" role="region" tabindex="0" aria-labelledby="changeHeading"></div>
+   <div class="markWindowActions"><button type="button" class="primary">${okay}</button>
+   <a href="#helper" class="btn">${moreText}</a></div></dialog>`);
+  const changes=$("markChanges");
+  changes.querySelector(".releaseContents").append($("newDeviceBody").querySelector("ul").cloneNode(true));
+  const closeChanges=()=>closeWindow(changes);
+  changes.querySelector("button").onclick=closeChanges;
+  changes.querySelector(".markWindowActions").append($("newDeviceBody").querySelector('a[href="#settings/downloads"]').cloneNode(true));
+  changes.querySelectorAll("a").forEach(link=>link.onclick=closeChanges);
+  changes.onclose=()=>{
+   remember("release",release);
+   if($("newHome").contains(document.activeElement))qHomeFocus();
+   $("newHome").hidden=true;
+  };
+  for(const id of ["newHome","newDevice"]){
+   const trigger=$(id).querySelector("[aria-expanded]");
+   trigger.removeAttribute("aria-expanded");
+   trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-controls","markChanges");
+   trigger.onclick=()=>showWindow(changes);
+  }
+  if(previousRelease&&previousRelease!==release&&pref("release","")!==release&&onHome()&&quiet())showWindow(changes);
+ }
+ remember("lastBuild",release);
  if(!local&&"serviceWorker" in navigator){
   const sw=navigator.serviceWorker;
   const action=t("فتح التحديث","Open update","Güncellemeyi aç");
-  const readyTitle=t("تحديث جديد جاهز","Update ready","Güncelleme hazır");
-  $("utility").insertAdjacentHTML("afterend",`<aside id="releaseReady" role="status" hidden><strong>${readyTitle}</strong><div class="buttons"><button id="releaseApply" class="primary">${action}</button><button id="releaseLater">${later}</button></div></aside>`);
-  $("deviceSettings").insertAdjacentHTML("beforeend",`<button id="releaseCheck">${t("البحث عن تحديث","Check for updates","Güncellemeleri denetle")}</button><span id="releaseResult" class="note" role="status"></span>`);
-  let newer=false,checkTime=Date.now();
-  const revealUpdate=()=>{$("releaseReady").hidden=false;$("releaseCheck").textContent=action;$("releaseResult").textContent=readyTitle;};
+  const readyTitle=t("يتوفر تحديث جديد","Update available","Yeni güncelleme var");
+  const now=t("تحديث الآن","Update now","Şimdi güncelle");
+  const ready=t("التحديث جاهز. سيُعاد فتح هذه الصفحة عند تطبيقه.","The update is ready. Applying it reloads this page.","Güncelleme hazır. Uygulandığında bu sayfa yenilenir.");
+  const busy=t("أوقف الصوت وانتظر انتهاء التنزيل قبل التحديث.","Pause playback and finish downloads before updating.","Güncellemeden önce sesi durdur ve indirme bitene kadar bekle.");
+  const draft=t("قد تفقد ما لم تحفظه. اختر «لاحقًا» لحفظ عملك، ثم افتح التحديث من إعدادات الجهاز.","Unsaved work may be lost. Choose Later to save, then open the update in Device settings.","Kaydedilmemiş veriler kaybolabilir. Kaydetmek için Daha sonra’yı seç, ardından Cihaz ayarlarından güncellemeyi aç.");
+  const confirmed=t("حفظت عملي","I saved my work","Çalışmamı kaydettim");
+  const checking=t("أتحقّق من التحديثات…","Checking for updates…","Güncellemeler denetleniyor…");
+  const waiting=t("يجري تحضير التحديث…","Preparing update…","Güncelleme hazırlanıyor…");
+  const failed=t("تعذّر التحقّق. جرّب عند الاتصال.","Couldn’t check. Try again online.","Kontrol edilemedi. Bağlanınca tekrar dene.");
+  document.body.insertAdjacentHTML("beforeend",`<dialog id="releaseReady" class="markWindow" aria-labelledby="readyTitle" aria-describedby="readyText">
+   ${portrait}<h2 id="readyTitle">${mark} · ${readyTitle}</h2>
+   <bdi dir="ltr" id="readyBuild"></bdi><p id="readyText" role="status"></p>
+   <label id="workCheck" hidden><input type="checkbox" id="workSaved"> ${confirmed}</label>
+   <div class="markWindowActions"><button type="button" id="releaseApply" class="primary">${now}</button>
+   <button type="button" id="releaseLater" autofocus>${later}</button></div></dialog>`);
+  $("deviceSettings").insertAdjacentHTML("beforeend",`<button type="button" id="releaseCheck">${t("البحث عن تحديث","Check for updates","Güncellemeleri denetle")}</button>
+   <progress id="releaseProgress" hidden aria-label="${checking}"></progress><span id="releaseResult" class="note" role="status"></span>`);
+  const win=$("releaseReady"),check=$("releaseCheck"),result=$("releaseResult"),apply=$("releaseApply");
+  const deferred="deferredUpdate",progress=$("releaseProgress");
+  let next="",manual=false,applying=false,checkTime=Date.now(),owner=null;
   const query=()=>sw.controller?.postMessage({type:"mark-release"});
-  sw.addEventListener("message",e=>{
-   if(e.source!==sw.controller||e.data?.type!=="mark-release"||!e.data.version||e.data.version===release)return;
-   newer=true;revealUpdate();
-  });
-  sw.addEventListener("controllerchange",query);
-  query();
-  const apply=()=>{
-   if(job||document.querySelector("#spoken audio,#voiceSample audio")?.paused===false){
-    $("releaseReady").querySelector("strong").textContent=t("أوقف الصوت والتنزيل مؤقتًا قبل التحديث.","Pause audio and downloads before updating.","Güncellemeden önce sesi ve indirmeyi duraklat.");
-    $("releaseReady").hidden=false;return;
+  const openUpdate=()=>{
+   if(!next||win.open)return;
+   $("workCheck").hidden=!edited;$("workSaved").checked=false;
+   $("readyBuild").textContent=release+" → "+next;
+   $("readyText").textContent=inUse()?busy:edited?draft:ready;
+   apply.textContent=now;
+   showWindow(win);
+  };
+  const offer=()=>{
+   if(next&&quiet()&&(manual||(!edited&&pref(deferred,"")!==next))){
+    manual=false;openUpdate();
    }
+  };
+  const laterClick=()=>{remember(deferred,next);manual=false;closeWindow(win);};
+  $("releaseLater").onclick=laterClick;
+  win.oncancel=e=>{e.preventDefault();laterClick();};
+  sw.addEventListener("message",e=>{
+   const v=e.data?.version;
+   if(!sw.controller||e.source!==sw.controller||e.data?.type!=="mark-release"||
+      typeof v!=="string"||!/^\d{1,5}(\.\d{1,5}){1,3}$/.test(v))return;
+   const old=release.split(".").map(Number),parts=v.split(".").map(Number);
+   const delta=[0,1,2,3].map(i=>(parts[i]||0)-(old[i]||0)).find(Boolean);
+   if(!(delta>0)){progress.hidden=true;manual=false;return;}
+   if(next&&next!==v&&win.open)closeWindow(win);
+   next=v;owner=e.source;
+   progress.hidden=true;check.textContent=action;result.textContent=readyTitle+" · "+v;
+   $("prefs").classList.add("markPending");
+   offer();
+  });
+  sw.addEventListener("controllerchange",()=>{
+   if(win.open)closeWindow(win);
+   next="";owner=null;$("prefs").classList.remove("markPending");query();
+  });
+  apply.onclick=()=>{
+   if(!next||applying||owner!==sw.controller||document.hidden)return;
+   if(inUse()){$("readyText").textContent=busy;return;}
+   if(edited&&!$("workSaved").checked){
+    $("workCheck").hidden=false;$("readyText").textContent=draft;
+    $("workSaved").focus();return;
+   }
+   applying=true;apply.disabled=true;
+   remember("lastBuild",release);
    location.reload();
   };
-  $("releaseApply").onclick=apply;
-  $("releaseLater").onclick=()=>{$("releaseReady").hidden=true;};
-  $("releaseCheck").onclick=async()=>{
-   if(newer){apply();return;}
-   const result=$("releaseResult");
-   $("releaseCheck").disabled=true;result.textContent=t("أتحقّق…","Checking…","Kontrol ediliyor…");
+  query();
+  check.onclick=async()=>{
+   if(next){openUpdate();return;}
+   manual=true;check.disabled=true;progress.hidden=false;result.textContent=checking;
    try{
     const reg=await sw.getRegistration();
     if(!reg||!navigator.onLine)throw Error();
     await reg.update();
-    if(!newer)result.textContent=reg.installing||reg.waiting?t("يجري تحضير التحديث…","Preparing update…","Güncelleme hazırlanıyor…"):t("لديك آخر إصدار.","You’re up to date.","Sürümün güncel.");
+    if(next)return;
+    const worker=reg.installing||reg.waiting;
+    if(worker){
+     result.textContent=waiting;
+     const settled=()=>{
+      if(!["activated","redundant"].includes(worker.state))return;
+      worker.removeEventListener("statechange",settled);
+      progress.hidden=true;
+      if(!next&&worker.state==="redundant"){result.textContent=failed;manual=false;}
+      else query();
+     };
+     worker.addEventListener("statechange",settled);settled();
+    }else{
+     progress.hidden=true;manual=false;
+     result.textContent=t("لديك آخر إصدار.","You’re up to date.","Sürümün güncel.");
+    }
     query();
-   }catch{result.textContent=t("تعذّر التحقّق. جرّب عند الاتصال.","Couldn’t check. Try again online.","Kontrol edilemedi. Bağlanınca tekrar dene.");}
-   finally{$("releaseCheck").disabled=false;}
+   }catch{progress.hidden=true;manual=false;if(!next)result.textContent=failed;}
+   finally{check.disabled=false;}
   };
   document.addEventListener("visibilitychange",()=>{
-   if(!document.hidden&&navigator.onLine&&!newer&&Date.now()-checkTime>3600000){
+   if(document.hidden)return;
+   offer();
+   if(navigator.onLine&&!next&&Date.now()-checkTime>3600000){
     checkTime=Date.now();sw.getRegistration().then(r=>r?.update()).catch(()=>{});
    }
   });
+  document.addEventListener("ended",offer,true);
+  document.addEventListener("pause",offer,true);
+  window.addEventListener("hashchange",()=>{
+   if(win.open)laterClick();
+   if($("markChanges")?.open)closeWindow($("markChanges"));
+  });
  }
 
-
  update();window.markRefresh();
+})();
+
+// Move the existing link so the router, translations and keyboard order stay in sync.
+;(() => {
+  const settings = document.getElementById('prefs');
+  const ask = document.querySelector('header .tools #ask');
+  if (settings && ask) ask.before(settings);
 })();

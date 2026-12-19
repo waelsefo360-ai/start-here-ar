@@ -606,10 +606,12 @@
    area.innerHTML=`<form id="mr-find"><label for="mr-query">${t("احكي لمارك شو بدك تتعلّم بجملة قصيرة","Describe the skill in a few words","Ne öğrenmek istediğini kısaca anlat")}</label>
     <div><input type="text" id="mr-query" maxlength="140" autocomplete="off" placeholder="${t("مثلاً، بدي أعمل فيديو من صورة","Try making a video from a photo","Örneğin, fotoğraftan video")}">
     <button type="submit">${t("اقترح درس","Find a lesson","Ders bul")}</button></div></form>
-    <div class="mrExamples">${tasks.map((v,i)=>`<button type="button" data-example-task="${i}">${v}</button>`).join("")}</div>
+    <button type="button" id="qaFromTools">${icon("chat")} ${t("جاوبني بصوت مارك","Get a voice answer","Sesli yanıt al")}</button>
+     <div class="mrExamples">${tasks.map((v,i)=>`<button type="button" data-example-task="${i}">${v}</button>`).join("")}</div>
     <small>${t("مارك بقارن طلبك بأمثلة محفوظة على جهازك. ما بيرسل كلامك لأي جهة.","Mark matches examples on your device. Your words stay here.","Mark cihazındaki örneklerle eşleştirir. Yazdıkların gönderilmez.")}</small>
     <p role="status" id="mr-suggestion"></p><div class="mrGrid"></div>`;
    const form=$("mr-find"),input=$("mr-query"),grid=area.querySelector(".mrGrid"),msg=$("mr-suggestion");
+   $("qaFromTools").onclick=()=>{stop();pendingQuestion=input.value.trim();navigate("#helper");};
    form.onsubmit=e=>{
     e.preventDefault();stop();
     const ids=recommend(input.value);
@@ -755,6 +757,10 @@
   }
  });
  window.markTools={
+  describe(id){
+   const row=idMap.get(id);if(!row)return null;
+   return {keys:lessonKeys(id),visual:!!row[6],title:row[5][slot]+" · "+row[1],prompt:row[6]&&id!=="photos"?example(id):""};
+  },
   guided:(key,el,all)=>practice?.guided(key,el,all)||el,
   progress:ratio=>practice?.progress(ratio),
   align:el=>practice?.align(el),

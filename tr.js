@@ -140,7 +140,7 @@ try{
 function theme(){
  const dark=state.theme?state.theme==="dark":media.matches;
  document.documentElement.classList.toggle("dark",dark);
- document.querySelector('meta[name="theme-color"]').content=dark?"#090e18":"#f4f6fc";
+ document.querySelector('meta[name="theme-color"]').content=dark?"#141211":"#fffaf7";
  $("theme").innerHTML=icon(dark?"sun":"moon");
  $("theme").setAttribute("aria-label",dark?"Açık temaya geç":"Koyu temaya geç");
 }
