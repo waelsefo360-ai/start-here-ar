@@ -109,7 +109,7 @@
   try{if(localStorage.getItem("mark.slides")==="off")running=false;}catch{/* Optional preference */}
   function schedule(){
     clearTimeout(timer);
-    if(running&&!document.body.classList.contains("markReading")&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
+    if(running&&!document.querySelector("dialog[open]")&&!document.body.matches(".markReading,.isVoicing")&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
       timer=setTimeout(()=>show(active+1,true),6900);
   }
   function playback(on) {
@@ -135,8 +135,8 @@
     if (initial || previous===active) return;
     if (!auto) status.textContent = `${active+1} من ${titles.length}، ${titles[active]}`;
     const dir = index>previous ? -1 : 1;
-    enter(panels[active],dir*24,0);
-    enter(artwork[active],dir*48,0);
+    window.markMotion?.story(!auto);
+    enter(artwork[active],dir*14,0);
   }
   show(0,false,true);
   play.onclick = ()=>{
@@ -168,6 +168,12 @@
   hero.addEventListener("focusout",()=>setTimeout(schedule,0));
   document.addEventListener("visibilitychange",schedule);
   reduceMotion.addEventListener("change",event=>{if(event.matches)playback(false);});
+  let speaking=false;
+  const audioState=new window.MutationObserver(()=>{
+    const now=document.body.matches(".markReading,.isVoicing");
+    if(speaking!==now){speaking=now;schedule();}
+  });
+  audioState.observe(document.body,{attributes:true,attributeFilter:["class"]});
   window.scheduleSlides=schedule;
   window.slidesRunning=()=>running;
   if ("IntersectionObserver" in window) {

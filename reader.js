@@ -108,10 +108,10 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(source){
    restoreText={box:source,children:Array.from(source.childNodes)};
    source.replaceChildren(note);
-  }else if(el.matches("#tpFollow,.tdRow,.mrPick,.tdHeading,.libCard,.mrAnswer,#mlShelf,#real .how li")){
+  }else if(el.matches("#tpFollow,.tdRow,.mrPick,.tdHeading,.mrAnswer,#mlShelf,#real .how li")){
    if(note.parentElement!==el)el.append(note);
   }else{
-   const parent=el.closest('.workshops,.jChoices,.libTools,#questionForm,#probeForm,.cost-total,.platform-step,.jKeep,.tdVisit');
+   const parent=el.closest('.workshops,.jChoices,#questionForm,#probeForm,.cost-total,.platform-step,.jKeep,.tdVisit');
    let anchor=parent||el.closest("label,a,button,summary,form")||el;
    if(anchor.matches("summary"))anchor=anchor.parentElement;
    if(anchor.matches("#hearMark"))anchor=$("utility");
@@ -129,14 +129,13 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  }
  window.visualViewport?.addEventListener("resize",screenChange);
  window.addEventListener("resize",screenChange);
- document.fonts?.ready.then(screenChange);
+ window.addEventListener("load",()=>document.fonts?.ready.then(screenChange),{once:true});
 
 
  const entry=(id,el,parts=[])=>({id,el,parts});
  const activeTool=()=>q("[data-tool][aria-pressed=true]")?.dataset.tool||"chatgpt";
  const toolKey=()=>({chatgpt:"aiChatgpt",codex:"aiCodex",claude:"aiClaude"})[activeTool()];
  const appPlatform=()=>q("[data-platform][aria-pressed=true]")?.dataset.platform||"web";
- const libEntries=()=>all("#libGrid article:not([hidden])").map(el=>entry("lib"+(1+Number(q("h2",el).id.slice(8))),el));
  // A hands-free alternative to interactive practice. Only the chapter key
  // and local playhead are saved. No learner responses enter a media title.
  const prefix=44+192,bytesPerSecond=8000;
@@ -233,7 +232,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   const E=entry;
   switch(activeView){
    case "tools":return window.markTools.entries().map(([id,target])=>entry(id,target));
-   case "home":return [E("home","#home .hero"),E("homeJourney","#startJourney"),E("homeTools",".workshops",[".workshops a:nth-child(1)",".workshops a:nth-child(2)",".workshops a:nth-child(3)",".workshops a:nth-child(4)"]),E("homePath",".path h2"),E("homeNext","#suggest"),E("homeAsk","#home .quick"),E("homeLibrary","#utility")];
+   case "home":return [E("home","#home .hero"),E("homeJourney","#startJourney"),E("homeTools",".workshops",[".workshops a:nth-child(1)",".workshops a:nth-child(2)",".workshops a:nth-child(3)",".workshops a:nth-child(4)"]),E("homePath",".path h2"),E("homeNext","#suggest"),E("homeAsk","#home .quick")];
    case "journey":{
     const n=window.journey.step();
     const intro=E("journey"+n,"#jTitle");
@@ -266,8 +265,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
     return [E("platform","#platform-name"),...all(".platform-step").map((el,i)=>E(k+(i+1),el)),E(k+"Tip",".platform-tip")];
    }
    case "helper":return window.markDialogue?.entries()||($("question").value.trim()?[helperEntry()]:[E("helper","#question"),helperEntry()]);
-   case "guide":return [E("guide","#search"),...terms()];
-   case "library":return [E("library",".libTools"),E("libFind","#libQuery"),...libEntries(),...($("libMore").hidden?[]:[E("libMoreCue","#libMore")]),E("videoShelf",".videoShelf h2"),E("sources",".videoShelf .sourceStrip")];
+   case "guide":return [E("guide","#search"),...terms(),E("videoShelf",".videoShelf h2"),E("sources",".videoShelf .sourceStrip")];
    case "install":return $("install").dataset.ready==="yes"?[E("uiPrivacy","#install h1")]:[E("install","#install h1"),...all("#install details[open]").map(el=>E("device"+el.dataset.device,el))];
    case "preferences":return ({
     downloads:[E("saveAudio","#packStatus"),E("audioBackup","#voiceBackup")],
@@ -495,7 +493,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
      }
     }
     const workers=[fill(first,part)];
-    const lanes=navigator.connection?.saveData?1:4;
+    const lanes=navigator.connection?.saveData?1:window.markResources?.light?2:4;
     while(workers.length<lanes&&cursor<limit)workers.push(fill(cursor++));
     return Promise.all(workers).then(()=>clips.slice(0,limit));
    }
@@ -881,14 +879,6 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    btn.title=label.read;btn.setAttribute("aria-label",label.read+" · "+desc);
    btn.innerHTML=svg("audio");btn.onclick=()=>make(btn);parent.append(btn);
   };
-  for(const el of all("#libGrid article")){
-   const title=q("h2",el);
-   add(q(".between",el),()=>{
-    const cards=libEntries(),n=cards.findIndex(c=>c.el===el);
-    if(!$("libMore").hidden)cards.push(entry("libMoreCue","#libMore"));
-    launch(cards,Math.max(0,n),true);
-   },title.textContent);
-  }
   for(const el of all("#real .how li")){
    add(el,()=>{
     const items=list();launch(items,items.findIndex(item=>item.el===el),true);
@@ -898,15 +888,8 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   add(q("#home .guidance"),()=>launch([entry("homeNext","#suggest")],0,true),q("#home .guidance h2").textContent);
  }
  if(document.readyState!=="complete")document.addEventListener("DOMContentLoaded",enableButtons,{once:true});else enableButtons();
- function showMatches(added=false){
-  if(!enabled||manualPause||!on("autoReact"))return;
-  if(activeView==="guide"){launch(terms());return;}
-  if(activeView!=="library")return;
-  const items=libEntries();
-  if(!items.length){feedback("noResults","#libStatus");return;}
-  const offset=added?Math.max(0,items.findIndex(i=>i.el.contains(document.activeElement))):0;
-  if(!$("libMore").hidden)items.push(entry("libMoreCue","#libMore"));
-  launch(items,offset);
+ function showMatches(){
+  if(enabled&&!manualPause&&on("autoReact")&&activeView==="guide")launch(terms());
  }
  function afterQuestion(){
   if(!enabled||manualPause||activeView!=="quiz"||!on("autoReact"))return;
@@ -922,7 +905,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  document.addEventListener("input",e=>{
   if(!enabled||manualPause||!on("autoReact")||note.contains(e.target))return;
   const el=e.target;
-  if(el.id==="libQuery"||el.id==="search"){
+  if(el.id==="search"){
    clearTimeout(scrollDelay);scrollDelay=setTimeout(()=>showMatches(),600);
   }
   if(el.closest("#costs"))priceNow();
@@ -964,7 +947,6 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   }
   if(el.matches("[data-query]")&&activeView==="helper"){if(!window.markDialogue)launch([helperEntry()]);return;}
   if(activeView==="quiz"&&(el.matches(".option")||["next","restart","retry"].includes(key))){afterQuestion();return;}
-  if(activeView==="library"&&(el.matches("[data-filter]")||["libMore","libClear"].includes(key))){showMatches(key==="libMore");return;}
   if(activeView==="publish"){
    if($("coachError")?.textContent)feedback($("coachError").dataset.narrate,"#coachError");
    return;

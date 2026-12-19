@@ -591,6 +591,13 @@ function follow(question){
  }
  return false;
 }
+window.markContext=input=>{
+ const key=classify(input);
+ const record=plan(key,input);
+ const html=/\b(html|css|javascript)\b/i.test(input);
+ const text=html?t("HTML لغة ترميز تحدد بنية الصفحة، مثل <h1>عنوان</h1>. CSS لغة لتنسيق الألوان والخطوط والتخطيط. JavaScript لغة برمجة تضيف التفاعل.","HTML is markup for structure, CSS styles it, JavaScript adds interaction.","HTML sayfa yapısını tanımlayan işaretleme dilidir. CSS görünümü belirler. JavaScript etkileşim ekler."):record.clips.slice(0,2).map(x=>voiceText[x]||"").join(" ");
+ return {text:text.slice(0,520),label:html?"HTML + CSS":record.title,href:html?"#lab":key!=="unknown"&&record.target?"#"+record.target:""};
+};
 window.markDialogue={
  entries:()=>state?[{id:qid(),el:$("qaVoiceText"),step:pos,parts:[],reply:true}]:null,
  update(i){if(state&&Number.isInteger(i)&&pos!==i){
@@ -605,7 +612,7 @@ window.answer=(input,focus=true)=>{
  const raw=String(input||"").trim().slice(0,320);
  if(!raw){
   if(focus&&state){field.focus();return;}
-  if(state&&view.dataset.qid&&["preferences","library","real","tools","platform","budget"].includes(helperFrom)){
+  if(state&&view.dataset.qid&&["preferences","real","tools","platform","budget"].includes(helperFrom)){
    progress();return;
   }
   stop();state=null;pos=0;aside=null;reset.hidden=true;starter.hidden=false;

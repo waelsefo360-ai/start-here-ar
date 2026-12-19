@@ -67,26 +67,30 @@
  addEventListener("scroll",()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;mark()})},{passive:true});
  mark();addEventListener("resize",mark);
  const steps=[...document.querySelectorAll("[data-step]")],phrases=JSON.parse($("phrases").textContent),stage=document.querySelector(".stage"),motion=$("motion");
- let idx=0,timer,animation,paused=pref("ml.course.motion")==="off",inView=true;
- function change(i){
+ let idx=0,timer,animation,paused=(pref("ml.course.motion")||(pref("mark.calmMode")==="yes"?"off":"on"))==="off",inView=true;
+ function change(i,manual=true){
+  window.markMotion?.story(manual);
   idx=i;steps.forEach((s,j)=>s.setAttribute("aria-pressed",String(j===i)));
-  $("phrase").textContent=phrases[i];animation?.stop();
-  if(!mq.matches&&!paused&&window.Motion?.animate)animation=window.Motion.animate($("phrase"),{opacity:[.4,1],y:[5,0]},{duration:.24});
+  $("phrase").textContent=phrases[i];animation?.cancel?.();
+  if(!mq.matches&&!paused&&window.Motion?.animate)animation=window.Motion.animate($("phrase"),{y:[7,0]},{duration:.24});
  }
  function resume(){
   clearInterval(timer);const stopped=paused||mq.matches;
-  root.classList.toggle("paused",stopped||!inView||document.hidden);
+  root.classList.toggle("paused",stopped);
+  root.classList.toggle("stageSleeping",!inView||document.hidden);
+  if(stopped||document.hidden){animation?.cancel?.();window.markMotion?.cancel()}
   motion.hidden=mq.matches;
   motion.title=stopped?motion.dataset.start:motion.dataset.stop;
   motion.setAttribute("aria-label",motion.title);
-  if(!stopped&&inView&&!document.hidden)timer=setInterval(()=>change((idx+1)%3),5600)
+  if(!stopped&&inView&&!document.hidden&&$("hello").paused)timer=setInterval(()=>change((idx+1)%steps.length,false),5600)
  }
+ $("hello").addEventListener("play",resume);$("hello").addEventListener("pause",resume);
  motion.onclick=()=>{paused=!paused;store("ml.course.motion",paused?"off":"on");resume()};
  steps.forEach((b,i)=>b.onclick=()=>{change(i);resume()});
  let x=0,y=0;
  stage.addEventListener("touchstart",e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
  stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x;
-  if(Math.abs(dx)>55&&Math.abs(e.changedTouches[0].clientY-y)<40){change((idx+3+(dx>0?1:-1)*(lang==="ar"?1:-1))%3);resume()}
+  if(Math.abs(dx)>55&&Math.abs(e.changedTouches[0].clientY-y)<40){change((idx+steps.length+(dx>0?1:-1)*(lang==="ar"?1:-1))%steps.length);resume()}
  },{passive:true});
  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;resume()}).observe(stage);
  mq.addEventListener?.("change",resume);document.addEventListener("visibilitychange",resume);resume();

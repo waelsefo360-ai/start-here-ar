@@ -7,7 +7,6 @@
  const local=location.protocol==="file:";
  const storeLang="mark.learn.locale";
  const start=t("المسار","Your path","Yolun");
- const library=t("مكتبة التعلّم","Learning library","Öğrenme kitaplığı");
  const install=t("تثبيت التطبيق","Install app","Uygulamayı kur");
  const back=t("رجوع","Back","Geri");
  const listen=t("اسمع مارك","Listen","Dinle");
@@ -51,12 +50,10 @@
   langBar.querySelector('[aria-pressed=true]').focus({preventScroll:true});
  };
  document.querySelector(".tools").prepend(current);
- $("library").querySelector("h1").textContent=library;
  $("install").querySelector("h1").textContent=install;
- const shortLib=t("المكتبة","Library","Kitaplık");
- $("utility").innerHTML=`<button id="pageBack" aria-label="${back}">${icon("back")}<span>${back}</span></button><a href="#library">${icon("library")} ${shortLib}</a>
+ $("utility").innerHTML=`<button id="pageBack" aria-label="${back}">${icon("back")}<span>${back}</span></button>
  <button id="hearMark" aria-expanded="false" aria-controls="spoken"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-15v12m4-8v4"/></svg><span>${listen}</span></button>
- <a id="pinApp" href="#install">${icon("install")} ${t("تثبيت","Install","Kur")}</a>`;
+`;
  $("pageBack").onclick=goBack;
  const pinned=window.matchMedia("(display-mode: standalone)");
  const installKey="marklearn.install.v1";
@@ -68,10 +65,9 @@
  const skipPrompt=()=>installed||!!remembered;
  const manage=t("التطبيق والبيانات","App and data","Uygulama ve veriler");
  function syncInstall(){
-  $("pinApp").hidden=skipPrompt()||activeView!=="home";
-  $("utility").classList.toggle("noInstall",$("pinApp").hidden);
   if($("installLink")){
    $("installLink").hidden=skipPrompt();
+   $("installLink").parentElement.hidden=skipPrompt();
    $("appAvailable").hidden=!skipPrompt();
    $("appAvailable").textContent=installed||remembered==="installed"?t("مارك ليرن مثبّت","MarkLearn installed","MarkLearn kurulu"):t("دعوة التثبيت مخفية","Install suggestion hidden","Kurulum önerisi gizli");
    $("installHide").checked=skipPrompt();
@@ -123,31 +119,22 @@
    if(related.some(r=>r.platform==="webapp"&&r.url===manifest))markInstalled();
   }).catch(()=>{});
  }
- const videos=ar?[
- ["zVhZfY4NHug","ابدأ محادثتك الأولى","Elish Tech","#journey/2","اكتب طلبك ثم قارن جوابك بالخطة."],
- ["LbChVEs_mLs","ارفع ملفاتك وانشر موقعك","Joe Network","#journey/6","جرّب من المتصفح. تثبيت Git اختياري."],
- ["yva0nyI32vE","تطبيق آيفون مع Codex","سامر حداد","#platform/ios","مثال متقدّم اختياري يستخدم Xcode."]]:tr?[
- ["vRo3UER1iPQ","ChatGPT ile ilk konuşman","Web Wizards Academy","#journey/2","İlk isteğini yaz ve yanıtı kontrol et."],
- ["Dd1b-l7UKG4","GitHub Pages ile yayınla","Fedai AI","#journey/6","Dosyanı yükle ve bağlantını al."]]:
- [["b2r9Cdvssi0","GitHub Pages for beginners","GitHub","#journey/7","Explore GitHub Actions. For one HTML file, start with the branch exercise."]];
- const media=document.createElement("section");
- media.className="videoShelf";
- media.innerHTML=`<h2>${icon("video")} ${t("شاهد وطبّق بالعربية","Watch and practice","İzle ve uygula")}</h2><div class="videoGrid">${videos.map(([id,title,by,where,hint])=>`<article><small>YouTube · ${by}</small><a href="https://www.youtube.com/watch?v=${id}" rel="noreferrer">${title} ${icon("external")}</a><p>${hint}</p><a href="${where}" class="go">${t("جرّب الدرس","Practice","Derse geç")} ${icon("arrow")}</a></article>`).join("")}</div>`;
- $("library").append(media);
- const sources=`<div class="sourceStrip"><a href="https://learn.microsoft.com/${t("ar-sa","en-us","tr-tr")}/training/modules/introduction-to-github/" rel="noreferrer">${icon("book")} ${t("أساسيات GitHub","GitHub basics","GitHub’a giriş")} · Microsoft Learn</a><a href="https://help.openai.com/${t("ar","en","tr-tr")}/articles/9260256-chatgpt-capabilities-overview" rel="noreferrer">${icon("chat")} ${t("إمكانات ChatGPT","ChatGPT features","ChatGPT özellikleri")} · OpenAI</a></div>`;
- media.insertAdjacentHTML("beforeend",sources);
- $("guide").insertAdjacentHTML("beforeend",sources);
- if(ar)media.insertAdjacentHTML("beforeend",`<div class="sourceStrip"><a href="https://elzero.org/courses/html" rel="noreferrer">${icon("code")} أساسيات HTML بالعربية · الزيرو</a><a href="https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-ar.md" rel="noreferrer">${icon("book")} دورات عربية مجانية على GitHub</a></div>`);
+ const videos=window.markPracticeVideos(ar,tr,t);
  const extra=document.createElement("div");extra.id="currentVideo";
  $("course").after(extra);
  const speech=$("spoken"),hear=$("hearMark");
 const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}catch{return fallback;}};
  const remember=(k,v)=>{try{localStorage.setItem("mark."+k,v);}catch{/* Optional storage */}};
  const settings=t("الإعدادات","Settings","Ayarlar");
+ $("utility").insertAdjacentHTML("afterbegin",`<a id="quickLearn" href="#learn">${icon("tools")}<span>${t("52 أداة","52 tools","52 araç")}</span></a><a id="quickSettings" href="#settings">${icon("settings")}<span>${settings}</span></a>`);
  $("preferences").querySelector("h1").textContent=settings;
  $("utility").insertAdjacentHTML("beforeend",`<a id="prefs" href="#settings" aria-label="${settings}" title="${settings}">${icon("settings")}<span>${settings}</span></a>`);
  const bundle={...window.markBundles,replies:window.markReplies,tools:window.markArchive.tools,pocket:window.markArchive.pocket};
-const audioPref="speaker."+lang;
+// The browser manages memory and CPU. Use coarse device hints only to choose work sizes.
+ const lightweight=()=>!!(navigator.connection?.saveData||navigator.deviceMemory&&navigator.deviceMemory<=4||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+ const resources=window.markResources={mode:pref("performance","auto"),
+  get light(){return this.mode==="light"||this.mode==="auto"&&lightweight()}};
+ const audioPref="speaker."+lang;
  let selected=pref(audioPref,lang);
  if(!Object.hasOwn(window.markBundles,selected))selected=lang;
  const versionedCache="marklearn-audio-v1";
@@ -299,7 +286,7 @@ const audioPref="speaker."+lang;
    return value;
   },err=>{if(shortCache.get(name)===load)shortCache.delete(name);throw err;});
   shortCache.set(name,load);
-  if(shortCache.size>5)shortCache.delete(shortCache.keys().next().value);
+  if(shortCache.size>(resources.light?4:12))shortCache.delete(shortCache.keys().next().value);
   return load;
  }
 
@@ -320,6 +307,10 @@ const audioPref="speaker."+lang;
   ["motion","spark",t("الحركة","Motion","Hareket"),"motionPanel"],
   ["device","phone",t("الجهاز","Device","Cihaz"),"deviceSettings"]
  ];
+ $("prefsBody").insertAdjacentHTML("beforebegin",`<div class="prefShortcuts">
+  <a id="installLink" href="#install">${icon("install")}<span>${install}</span></a>
+ </div>`);
+ const homeSlider=$("home").querySelector(".hero");
  $("prefsBody").innerHTML=`<div class="prefMenu" role="group" aria-label="${settings}">${categories.map(([key,ic,name])=>`<a href="#settings/${key}" data-pref="${key}">${icon(ic)}<span>${name}</span>${key==="downloads"?'<small id="packBadge"></small>':""}</a>`).join("")}</div><section class="box prefGroup" id="voicePanel"><h2>${icon("chat")} ${voiceText}</h2>
  <p>${t("مارك يشرح لك بصوت مولّد ويتوقّف عند دورك. اختَر لغته وسرعته.","Mark’s synthetic voice guides you and waits for your turn. Choose a language and speed.","Mark yapay sesiyle anlatır ve sıranı bekler. Dilini ve hızını seç.")}</p>
  <label>${t("لغة الشرح","Audio language","Anlatım dili")}<select id="voiceName">${speakerOptions()}</select></label>
@@ -360,8 +351,42 @@ const audioPref="speaker."+lang;
  <p>${t("الدروس على جهازك. لا يتطلّب التعلّم حسابًا. يمكنك مسح نتيجة المسار وحدها من دون إزالة حزم الصوت.","Practice without signing in. Resetting your progress keeps your downloaded audio.","Hesap gerekmez. Ders ilerlemesini sıfırlamak ses paketlerini silmez.")}</p>
  <p id="appAvailable" class="note" hidden></p>
  <label class="autoSetting"><input type="checkbox" id="installHide">${t("إخفاء دعوة التثبيت","Hide install suggestion","Kurulum önerisini gizle")}</label>
- <div class="buttons"><a class="btn" id="installLink" href="#install">${icon("install")}${install}</a><button id="prefReset">${icon("clock")} ${t("مراجعة مسح التقدّم","Review reset","Sıfırlamayı incele")}</button></div></section>`;
+ <div class="buttons"><button id="prefReset">${icon("clock")} ${t("مراجعة مسح التقدّم","Review reset","Sıfırlamayı incele")}</button></div></section>`;
  $("languagesPanel").querySelector("h2").after(langBar);
+ $("deviceSettings").insertAdjacentHTML("beforeend",`<details id="deviceCare"><summary>${icon("calc")} ${t("الأداء والتخزين","Performance and storage","Performans ve depolama")}</summary>
+ <label>${t("استهلاك الموارد","Resource use","Kaynak kullanımı")} <select id="resourceMode"><option value="auto">${t("تلقائي حسب الجهاز","Automatic","Otomatik")}</option><option value="light">${t("خفيف","Light","Hafif")}</option><option value="balanced">${t("متوازن","Balanced","Dengeli")}</option></select></label>
+ <p id="resourceStatus" role="status"></p><small>${t("يخفّض الوضع الخفيف دقّة معاينة المجسّم وعدد إطارات الفيديو، ويحرّر نموذج الذكاء من الذاكرة أسرع. تبقى الملفات المحفوظة على جهازك.","Light mode reduces preview resolution and video frame rate and unloads the idle AI model sooner. Saved files stay on your device.","Hafif mod önizleme çözünürlüğünü ve video kare hızını azaltır, boşta kalan modeli erken kapatır. Dosyaların korunur.")}</small>
+ <p id="spaceEstimate" dir="auto"></p><div class="buttons"><button id="trimMemory">${t("تحرير الذاكرة المؤقتة","Release idle memory","Geçici belleği boşalt")}</button>
+ <a href="#helper/chat">${t("إدارة النموذج","Manage AI","Modeli yönet")}</a><a href="#settings/downloads">${t("إدارة الصوت","Manage audio","Sesleri yönet")}</a></div>
+ <p>${t("تبقى ملاحظاتك ومهامك ومفضّلة الأدوات في هذا المتصفح حتى تمسحها.","Notes, tasks and favorite tools are stored in this browser until cleared.","Notlar, görevler ve favoriler sen silene kadar bu tarayıcıda kalır.")}</p>
+ <button id="clearStudy">${t("مسح بيانات الأدوات","Clear tool data","Araç verilerini sil")}</button>
+ <div id="confirmStudy" hidden><p>${t("حذف الملاحظات والمهام والبطاقات والمفضّلة؟ سيبقى تقدّم الدروس والصوت.","Delete notes, tasks, cards and favorites? Lessons and audio stay.","Notlar, görevler, kartlar ve favoriler silinsin mi? Ders ilerlemesi ve sesler korunur.")}</p>
+ <button id="keepStudy">${t("إلغاء","Cancel","Vazgeç")}</button> <button id="eraseStudy">${t("تأكيد الحذف","Confirm deletion","Silmeyi onayla")}</button></div></details>`);
+ const performanceChoice=$("resourceMode"),stateLine=$("resourceStatus");
+ performanceChoice.value=resources.mode;
+ const describe=()=>{stateLine.textContent=resources.light?t("الأداء الخفيف مفعّل","Light mode active","Hafif mod etkin"):t("الأداء المتوازن مفعّل","Balanced mode active","Dengeli mod etkin")};
+ performanceChoice.onchange=()=>{resources.mode=performanceChoice.value;remember("performance",resources.mode);describe()};
+ $("deviceCare").ontoggle=async()=>{
+  $("confirmStudy").hidden=true;
+  if(!$("deviceCare").open)return;
+  describe();
+  try{
+   const {usage,quota}=await navigator.storage.estimate();
+   if(Number.isFinite(usage)&&Number.isFinite(quota))$("spaceEstimate").textContent=t("تقدير استخدام هذا النطاق من حصة المتصفّح","Estimated origin usage out of browser quota","Tarayıcı kotasından bu alan adının tahmini kullanımı")+" · "+Math.ceil(usage/1e6)+" / "+Math.round(quota/1e6)+" MB";
+  }catch{/* Estimation is optional. */}
+ };
+ $("trimMemory").onclick=async()=>{
+  shortCache.clear();window.markCutResult=null;
+  if(!window.markEngine?.busy)await window.markEngine?.stop();
+  stateLine.textContent=t("تم تحرير المقاطع المؤقتة والصورة السابقة.","Temporary clips and the last cutout were released.","Geçici klipler ve son kesim bellekten kaldırıldı.");
+ };
+ $("clearStudy").onclick=()=>{$("confirmStudy").hidden=false;$("keepStudy").focus()};
+ $("keepStudy").onclick=()=>{$("confirmStudy").hidden=true;$("clearStudy").focus()};
+ $("eraseStudy").onclick=()=>{
+  const ok=window.markStudy?.clear();
+  $("keepStudy").click();
+  stateLine.textContent=ok?t("مُسحت بيانات الأدوات","Tool data cleared","Araç verileri silindi"):t("تعذّر المسح","Could not clear data","Veriler silinemedi");
+ };
  $("installHide").onchange=()=>{
   remembered=$("installHide").checked?"hidden":"";
   setInstall(remembered);renderInstall();
@@ -638,11 +663,13 @@ const audioPref="speaker."+lang;
  const homeTitle=t("الرئيسية","Home","Ana sayfa");
  const homeLink=navigation.querySelector('[href="#home"]');
  homeLink.innerHTML=`<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></i>${homeTitle}`;
+ navigation.querySelector('[href="#build"]').after(homeLink);
+ homeLink.insertAdjacentHTML("afterend",`<a id="studioNav" href="#helper/image">${icon("palette")}${t("استوديو","Studio","Stüdyo")}</a>`);
  const backButton=$("pageBack");
  const topLeft=document.createElement("div");topLeft.className="sectionHead";
  brand.before(topLeft);topLeft.append(backButton,brand);
  const sectionTitles={
-  home:mark,tools:t("دليل الأدوات","Tool guide","Araç rehberi"),preferences:settings,library:shortLib,journey:t("رحلة تطبيقك","App journey","İlk uygulamam"),
+  learn:t("الأدوات","Tools","Araçlar"),home:mark,tools:t("دليل الأدوات","Tool guide","Araç rehberi"),preferences:settings,journey:t("رحلة تطبيقك","App journey","İlk uygulamam"),
   publish:t("النشر","Publish","Yayınla"),real:t("النشر الفعلي","Go live","Yayına al"),
   guide:t("الدليل","Guide","Rehber"),helper:t("اسأل مارك","Ask Mark","Mark’a sor"),
   ai:t("الذكاء","AI tools","Yapay zekâ"),budget:t("الكلفة","Costs","Bütçe"),platform:t("المنصّات","Platforms","Platformlar"),
@@ -651,7 +678,7 @@ const audioPref="speaker."+lang;
   markdown:t("التنسيق","Formatting","Biçim")
  };
  function headerContext(){
-  const label=sectionTitles[activeView]||mark;
+  const label=/^#helper\/(image|video|codes)$/.test(location.hash)?t("استوديو مارك","Mark Studio","Mark Stüdyo"):sectionTitles[activeView]||mark;
   if(brandLabel.textContent!==label)brandLabel.textContent=label;
   brand.title=homeTitle;
   brand.setAttribute("aria-label",label+" · "+homeTitle);
@@ -661,22 +688,31 @@ const audioPref="speaker."+lang;
   backButton.setAttribute("aria-label",backButton.title);
   backButton.hidden=activeView==="home";
   document.body.classList.toggle("readingPage",activeView!=="home");
-  $("utility").querySelector('a[href="#library"]').hidden=activeView==="library";
+  const utility=$("utility");
+  $("quickSettings").hidden=activeView!=="home";
+  $("quickLearn").hidden=activeView!=="home";
+  if(activeView==="home"){
+   if(homeSlider.nextElementSibling!==utility)homeSlider.after(utility);
+  }else if(utility.parentElement===$("home"))$("content").prepend(utility);
   if(activeView==="preferences")$("prefs").setAttribute("aria-current","page");else $("prefs").removeAttribute("aria-current");
  }
 
- let lastView="";
+ let navTicket=0;
  function resizeNav(){
-  const a=navigation.querySelector("a[aria-current]");
-  navigation.style.setProperty("--selected",a?"1":"0");
-  if(!a)return;
-  for(const [key,n] of Object.entries({x:a.offsetLeft,y:a.offsetTop,w:a.offsetWidth,h:a.offsetHeight}))
-   navigation.style.setProperty("--"+key,n+"px");
-  navigation.dataset.fluid="true";
+  if(navTicket)return;
+  navTicket=requestAnimationFrame(()=>{
+   navTicket=0;
+   const a=navigation.querySelector("a[aria-current]");
+   const box=a&&{x:a.offsetLeft,y:a.offsetTop,w:a.offsetWidth,h:a.offsetHeight};
+   navigation.style.setProperty("--selected",a?"1":"0");
+   if(!box)return;
+   for(const [key,n] of Object.entries(box))navigation.style.setProperty("--"+key,n+"px");
+   if(!navigation.dataset.fluid)navigation.dataset.fluid="true";
+  });
  }
  window.addEventListener("resize",resizeNav);
  if(window.ResizeObserver)new window.ResizeObserver(resizeNav).observe(navigation);
- document.fonts?.ready.then(resizeNav);
+ window.addEventListener("load",()=>document.fonts?.ready.then(resizeNav),{once:true});
  const track=document.querySelector(".workshops");
  const rail=document.createElement("div");
  rail.className="trackRow";
@@ -720,76 +756,56 @@ const audioPref="speaker."+lang;
  });
  function motionUpdate(){
   resizeNav();
-  if(lastView&&activeView!==lastView&&!reduceMotion.matches&&!$("calmMode").checked){
-   const part=$(activeView).querySelector(".subhead,.hero,.prefGroup,.libTools,h1");
-   if(part)enter(part,0,6);
-  }
-  lastView=activeView;
+  window.markMotion?.visit(activeView);
  }
 
  window.markRefresh=()=>{
   if(activeView==="tools")window.markTools.sync();
   headerContext();
+  window.markLab?.sync();window.markStudy?.sync();
   if(activeView==="preferences")settingsTab();
+  if(location.hash!=="#settings/device")$("confirmStudy").hidden=true;
   motionUpdate();
-  stopSample();guide.refresh();
+  const recorded=activeView!=="learn"&&!location.hash.startsWith("#helper/");
+  $("utility").hidden=!recorded;
+  stopSample();
+  if(recorded)guide.refresh();else if(hear.getAttribute("aria-expanded")==="true")guide.close();
   if(activeView!=="preferences"||$("prefsBody").dataset.category!=="downloads")$("confirmVoice").hidden=true;
   if(activeView==="preferences"){
    $("autoPlay").checked=window.slidesRunning();$("appMode").value=state.theme||"auto";update();
   }
   window.scheduleSlides?.();
   syncInstall();
-  for(const a of $("utility").querySelectorAll("a")){
-   if(a.hash==="#"+(activeView==="preferences"?"settings":activeView))a.setAttribute("aria-current","page");
-   else a.removeAttribute("aria-current");
-  }
-  if(["library","install","preferences","tools"].includes(activeView))document.title=$(activeView).querySelector("h1").textContent+" · "+mark;
+  if(["install","preferences","tools"].includes(activeView))document.title=$(activeView).querySelector("h1").textContent+" · "+mark;
   const video=videos.find(v=>v[3]==="#journey/"+window.journey.step());
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
- // Keep the change notes available in Device after dismissing the home summary.
- const release="4.6";
+ // Show changes once on upgrade and keep them in Device settings.
+ const release="4.6.1";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["chat",t("اسأل مارك","Ask Mark","Mark’a sor"),t("اكتب سؤالك واسمع الجواب من مكانك. تابع بكلمة «كمّل»، أو اطلب مثالاً.","Ask a question and hear an answer. Say “next” in the text field or ask for an example.","Sorunu yaz, yanıtı dinle. Devam yaz ya da bir örnek iste.")],
-  ["code",t("ابنِ تطبيقًا","Build an app","Uygulama yap"),t("جرّب قائمة المهام أو دفتر المصاريف، ونزّل تطبيقك أو مشروعك المضغوط. أنشئ رمز QR لرابطك.","Try a task list or expense tracker. Download the app or project and create a QR code for your link.","Görev listesi veya harcama defterini dene. Uygulamayı ya da projeyi indir, bağlantın için QR kodu oluştur.")],
-  ["settings",t("إعدادات أقرب","Settings within reach","Ayarlar elinin altında"),t("افتح الإعدادات من أعلى أي صفحة. في المحادثة يمكنك إيقاف الجواب الصوتي.","Open settings from the header. Voice replies can be switched off in the conversation.","Ayarlara üst çubuktan eriş. Sohbette sesli yanıtı kapatabilirsin.")]
+  ["palette",t("استوديو مارك","Mark Studio","Mark Stüdyo"),t("اكتب وصفًا واحفظه كرسم أو فيديو متحرّك مدته 6 ثوانٍ.","Describe a scene and save a drawing or 6-second animation.","Sahneni anlat, çizim veya 6 saniyelik video olarak kaydet.")],
+  ["brain",t("محادثة بدون مفتاح","Key-free chat","Anahtarsız sohbet"),t("افتح «اسأل مارك» ثم «محادثة». نزّل النموذج الاختياري لتوليد إجابات على جهازك.","Open Ask Mark, then Chat. Download the optional model for local answers.","Mark’a sor bölümünde Sohbet’i aç. Yerel yanıtlar için modeli indir.")],
+  ["tools",t("52 أداة للتعلّم","52 learning tools","52 öğrenme aracı"),t("اعزل خلفية صورتك وحوّلها إلى سطح ثلاثي الأبعاد. ومن الاستوديو أنشئ رمز QR أو باركود وشاركه.","Remove a photo background and make a 3D relief. Create and share QR codes and barcodes in Studio.","Arka planı kaldır ve 3B kabartma oluştur. Stüdyoda QR veya barkod üret ve paylaş.")],
+  ["calc",t("أداء وتخزين","Performance and storage","Performans ve depolama"),t("حرّك المجسّم بسلاسة وجرّب الوضع الخفيف من إعدادات الجهاز. في المحادثة تجد 10 مشاريع حقيقية.","Try smoother 3D, light mode under Device and 10 real projects in Chat.","Daha akıcı 3B, Cihaz altında hafif mod ve Sohbet içinde 10 gerçek proje.")],
+  ["download",t("تابع التحديث","Track updates","Güncellemeyi takip et"),t("افتح الإعدادات ثم التنزيل لمتابعة حجم كل حزمة ونسبتها، وإيقاف التنزيل عند الحاجة.","See progress, sizes and cancellation under Settings, Download.","Ayarlar ve İndir bölümünde boyutu ve ilerlemeyi takip et, gerekirse iptal et.")]
  ];
- const moreText=t("جرّب اسأل مارك","Try Ask Mark","Mark’a sor");
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
- function releaseCard(target,id){
-  const home=id==="newHome";
-  target.insertAdjacentHTML(home?"afterbegin":"beforeend",`<section id="${id}" class="releaseNote" aria-label="${fresh}" ${home&&pref("release","")===release?"hidden":""}>
-   <div class="releaseSummary">
-    <button type="button" aria-controls="${id}Body" aria-expanded="false"><span>${fresh}</span> <b>${moreText}</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-    ${home?`<button class="hideRelease" title="${okay}" aria-label="${okay}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="m6 6 12 12m0-12L6 18"/></svg></button>`:""}
-   </div>
-   <div class="releaseContents" id="${id}Body" hidden>
-    <div class="releaseLabel">MarkLearn <bdi dir="ltr">${release}</bdi></div>
-    <ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>
-    <div class="buttons"><a class="btn primary" href="#helper">${icon("chat")}${moreText}</a><a class="btn" href="#settings/downloads">${icon("download")}${t("تنزيل الصوت","Get audio","Sesleri indir")}</a>${home?`<button class="hideRelease">${okay}</button>`:""}</div>
-   </div></section>`);
-  const section=$(id),toggle=section.querySelector("button"),body=$(id+"Body");
-  toggle.onclick=()=>{
-   body.hidden=!body.hidden;toggle.setAttribute("aria-expanded",String(!body.hidden));
-   if(!body.hidden)enter(body,0,4);
-  };
-  section.querySelectorAll(".hideRelease").forEach(b=>b.onclick=()=>{
-   remember("release",release);section.hidden=true;
-   qHomeFocus();
-  });
- }
- function qHomeFocus(){
-  $("home").querySelector(".welcome:not(.slideHidden) h1")?.focus({preventScroll:true});
- }
- releaseCard($("home"),"newHome");releaseCard($("deviceSettings"),"newDevice");
-
- // Reuse the translated change list. Never show new release notes before installation.
+ const listMarkup=`<ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>`;
+ const stamp="2026-12-20T01:26:59+03:00";
+ const releaseDate=`<time class="releaseTime" datetime="${stamp}"><bdi dir="ltr">${stamp.slice(0,10).split("-").reverse().join("/")} · ${stamp.slice(11,16)}</bdi> · ${t("توقيت تركيا","Türkiye time","Türkiye saati")}</time>`;
+ const versionLabel=`<bdi dir="ltr">MarkLearn ${release}</bdi>`;
+ $("deviceSettings").insertAdjacentHTML("beforeend",`<section id="newDevice" class="releaseNote">
+  <div class="releaseSummary"><button type="button" aria-controls="newDeviceBody" aria-expanded="false"><span>${fresh}</span>${versionLabel}${icon("arrow")}</button></div>
+  ${releaseDate}<div class="releaseContents" id="newDeviceBody" hidden></div></section>`);
+ const trigger=$("newDevice").querySelector("button");
+ // Keep pending notes through a reload or a deep link until acknowledged.
  const previousRelease=pref("lastBuild",pref("release",""));
+ if(previousRelease&&previousRelease!==release)remember("pendingNotes",release);
  const dialogTag=typeof HTMLDialogElement==="function"&&HTMLDialogElement.prototype.showModal;
- const portrait='<img alt="" width="68" height="68" src="./icon-192.png">';
- const inUse=()=>job||document.body.classList.contains("isVoicing")||
+ const portrait='<div class="markPortrait">'+document.querySelector("header .brand .markFace").outerHTML+'</div>';
+ const inUse=()=>job||window.markPacks?.busy||window.markLab?.busy||document.body.classList.contains("isVoicing")||
   [...document.querySelectorAll("audio,video")].some(el=>!el.paused&&!el.ended)||
   window.speechSynthesis?.speaking;
  const editing="input:not([type=button]):not([type=range]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]";
@@ -807,28 +823,34 @@ const audioPref="speaker."+lang;
  const closeWindow=el=>{if(dialogTag)el.close();else el.removeAttribute("open");};
  if(dialogTag){
   document.body.insertAdjacentHTML("beforeend",`<dialog id="markChanges" class="markWindow" aria-labelledby="changeHeading">
-   ${portrait}<h2 id="changeHeading" tabindex="-1" autofocus>${fresh}</h2><bdi dir="ltr">MarkLearn ${release}</bdi>
-   <div class="releaseContents" role="region" tabindex="0" aria-labelledby="changeHeading"></div>
-   <div class="markWindowActions"><button type="button" class="primary">${okay}</button>
-   <a href="#helper" class="btn">${moreText}</a></div></dialog>`);
+   ${portrait}<h2 id="changeHeading" tabindex="-1" autofocus>${fresh}</h2><div class="changeMeta">${versionLabel}${releaseDate}</div>
+   <div class="releaseContents" role="region" tabindex="0" aria-labelledby="changeHeading">${listMarkup}</div>
+   <div class="markWindowActions"><button type="button" class="primary">${okay}</button></div></dialog>`);
   const changes=$("markChanges");
-  changes.querySelector(".releaseContents").append($("newDeviceBody").querySelector("ul").cloneNode(true));
-  const closeChanges=()=>closeWindow(changes);
-  changes.querySelector("button").onclick=closeChanges;
-  changes.querySelector(".markWindowActions").append($("newDeviceBody").querySelector('a[href="#settings/downloads"]').cloneNode(true));
-  changes.querySelectorAll("a").forEach(link=>link.onclick=closeChanges);
-  changes.onclose=()=>{
-   remember("release",release);
-   if($("newHome").contains(document.activeElement))qHomeFocus();
-   $("newHome").hidden=true;
+  const showChanges=()=>{
+   showWindow(changes);
+   changes.querySelector(".releaseContents").scrollTop=0;
   };
-  for(const id of ["newHome","newDevice"]){
-   const trigger=$(id).querySelector("[aria-expanded]");
-   trigger.removeAttribute("aria-expanded");
-   trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-controls","markChanges");
-   trigger.onclick=()=>showWindow(changes);
-  }
-  if(previousRelease&&previousRelease!==release&&pref("release","")!==release&&onHome()&&quiet())showWindow(changes);
+  changes.querySelector("button").onclick=()=>closeWindow(changes);
+  changes.onclose=()=>{
+   remember("release",release);remember("pendingNotes","");
+   window.scheduleSlides?.();
+  };
+  trigger.removeAttribute("aria-expanded");
+  trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-controls","markChanges");
+  trigger.onclick=showChanges;
+  const announce=()=>{
+   if(pref("pendingNotes","")===release&&pref("release","")!==release&&quiet()&&!edited)showChanges();
+  };
+  announce();
+  document.addEventListener("visibilitychange",announce);
+  document.addEventListener("ended",announce,true);
+ }else{
+  $("newDeviceBody").innerHTML=listMarkup;
+  trigger.onclick=()=>{
+   const body=$("newDeviceBody");
+   body.hidden=!body.hidden;trigger.setAttribute("aria-expanded",String(!body.hidden));
+  };
  }
  remember("lastBuild",release);
  if(!local&&"serviceWorker" in navigator){
@@ -846,6 +868,7 @@ const audioPref="speaker."+lang;
   document.body.insertAdjacentHTML("beforeend",`<dialog id="releaseReady" class="markWindow" aria-labelledby="readyTitle" aria-describedby="readyText">
    ${portrait}<h2 id="readyTitle">${mark} · ${readyTitle}</h2>
    <bdi dir="ltr" id="readyBuild"></bdi><p id="readyText" role="status"></p>
+   <div id="updateMeter" hidden><progress id="fileProgress" aria-label="${waiting}"></progress><bdi dir="ltr" id="fileCount"></bdi></div>
    <label id="workCheck" hidden><input type="checkbox" id="workSaved"> ${confirmed}</label>
    <div class="markWindowActions"><button type="button" id="releaseApply" class="primary">${now}</button>
    <button type="button" id="releaseLater" autofocus>${later}</button></div></dialog>`);
@@ -853,10 +876,35 @@ const audioPref="speaker."+lang;
    <progress id="releaseProgress" hidden aria-label="${checking}"></progress><span id="releaseResult" class="note" role="status"></span>`);
   const win=$("releaseReady"),check=$("releaseCheck"),result=$("releaseResult"),apply=$("releaseApply");
   const deferred="deferredUpdate",progress=$("releaseProgress");
+  const meter=$("updateMeter"),bar=$("fileProgress"),count=$("fileCount"),laterButton=$("releaseLater");
+  const current=t("لديك آخر إصدار.","You’re up to date.","Sürümün güncel.");
+  const staging=t("تنزيل ملفات التحديث","Downloading update files","Güncelleme dosyaları indiriliyor");
+  const finishing=t("اكتمل التنزيل. جارٍ تفعيل الملفات…","Download complete. Activating files…","İndirme tamamlandı. Dosyalar etkinleştiriliyor…");
+  const hide=t("متابعة في الخلفية","Continue in background","Arka planda sürdür");
+  const updateLabel=t("تحديث مارك ليرن","Update MarkLearn","MarkLearn güncellemesi");
   let next="",manual=false,applying=false,checkTime=Date.now(),owner=null;
+  let worker=null,background=false,phase="idle",watch=0;
   const query=()=>sw.controller?.postMessage({type:"mark-release"});
+  function status(message,pending){
+   phase=pending?"busy":"done";
+   result.textContent=message;progress.hidden=!pending;
+   $("readyTitle").textContent=updateLabel;
+   $("readyBuild").textContent="MarkLearn "+release;
+   $("readyText").textContent=message;
+   $("workCheck").hidden=true;apply.hidden=true;
+   laterButton.textContent=pending?hide:okay;
+   meter.hidden=!pending;
+   if(!pending){check.disabled=false;manual=false;clearTimeout(watch);}
+   if(!win.open&&!background&&quiet()&&(manual||(!edited&&pending&&onHome())))showWindow(win);
+  }
+  function prepare(){
+   bar.removeAttribute("value");progress.removeAttribute("value");count.textContent="";
+  }
   const openUpdate=()=>{
-   if(!next||win.open)return;
+   if(!next||phase==="ready"&&win.open)return;
+   phase="ready";clearTimeout(watch);meter.hidden=true;progress.hidden=true;
+   check.disabled=false;apply.hidden=false;laterButton.textContent=later;
+   $("readyTitle").textContent=mark+" · "+readyTitle;
    $("workCheck").hidden=!edited;$("workSaved").checked=false;
    $("readyBuild").textContent=release+" → "+next;
    $("readyText").textContent=inUse()?busy:edited?draft:ready;
@@ -864,29 +912,70 @@ const audioPref="speaker."+lang;
    showWindow(win);
   };
   const offer=()=>{
-   if(next&&quiet()&&(manual||(!edited&&pref(deferred,"")!==next))){
+   if(next&&(quiet()||win.open)&&(manual||(!background&&!edited&&pref(deferred,"")!==next))){
     manual=false;openUpdate();
    }
   };
-  const laterClick=()=>{remember(deferred,next);manual=false;closeWindow(win);};
-  $("releaseLater").onclick=laterClick;
+  const laterClick=()=>{
+   if(next)remember(deferred,next);
+   if(phase==="busy")background=true;
+   manual=false;closeWindow(win);window.scheduleSlides?.();
+  };
+  laterButton.onclick=laterClick;
   win.oncancel=e=>{e.preventDefault();laterClick();};
+  function arm(){
+   clearTimeout(watch);
+   watch=setTimeout(()=>{if(phase==="busy"){background=true;status(failed,false)}},45000);
+  }
+  function observe(candidate){
+   if(!candidate||candidate===worker||candidate===sw.controller)return;
+   worker=candidate;prepare();check.disabled=true;
+   status(waiting,true);arm();
+   const settled=()=>{
+    if(worker!==candidate||!["activated","redundant"].includes(candidate.state))return;
+    candidate.removeEventListener("statechange",settled);worker=null;
+    if(candidate.state==="redundant")status(failed,false);
+    else query();
+   };
+   candidate.addEventListener("statechange",settled);settled();
+  }
+  let registration=null;
+  sw.ready.then(reg=>{
+   registration=reg;
+   reg.addEventListener("updatefound",()=>observe(reg.installing));
+   if(reg.installing)observe(reg.installing);
+  }).catch(()=>{});
   sw.addEventListener("message",e=>{
+   if(e.data?.type==="mark-staging"){
+    if(!sw.controller||!registration||e.source!==registration.installing)return;
+    const {checked,total}=e.data;
+    if(!Number.isInteger(checked)||!Number.isInteger(total)||total<1||checked<0||checked>total)return;
+    observe(e.source);
+    if(phase!=="busy")return;
+    arm();
+    for(const indicator of [bar,progress]){indicator.max=total;indicator.value=checked;}
+    count.textContent=checked+" / "+total+" · "+Math.floor(checked*100/total)+"%";
+    const label=checked===total?finishing:staging;
+    if($("readyText").textContent!==label)status(label,true);
+    return;
+   }
    const v=e.data?.version;
    if(!sw.controller||e.source!==sw.controller||e.data?.type!=="mark-release"||
       typeof v!=="string"||!/^\d{1,5}(\.\d{1,5}){1,3}$/.test(v))return;
    const old=release.split(".").map(Number),parts=v.split(".").map(Number);
    const delta=[0,1,2,3].map(i=>(parts[i]||0)-(old[i]||0)).find(Boolean);
-   if(!(delta>0)){progress.hidden=true;manual=false;return;}
-   if(next&&next!==v&&win.open)closeWindow(win);
-   next=v;owner=e.source;
-   progress.hidden=true;check.textContent=action;result.textContent=readyTitle+" · "+v;
+   if(!(delta>0)){
+    if(!worker&&phase==="busy"&&owner===sw.controller)status(current,false);
+    return;
+   }
+   next=v;owner=e.source;clearTimeout(watch);
+   progress.hidden=true;check.disabled=false;check.textContent=action;result.textContent=readyTitle+" · "+v;
    $("prefs").classList.add("markPending");
+   if(background&&!manual)remember(deferred,next);
    offer();
   });
   sw.addEventListener("controllerchange",()=>{
-   if(win.open)closeWindow(win);
-   next="";owner=null;$("prefs").classList.remove("markPending");query();
+   next="";owner=sw.controller;$("prefs").classList.remove("markPending");query();
   });
   apply.onclick=()=>{
    if(!next||applying||owner!==sw.controller||document.hidden)return;
@@ -901,31 +990,17 @@ const audioPref="speaker."+lang;
   };
   query();
   check.onclick=async()=>{
+   background=false;
    if(next){openUpdate();return;}
-   manual=true;check.disabled=true;progress.hidden=false;result.textContent=checking;
+   manual=true;check.disabled=true;prepare();status(checking,true);arm();
    try{
     const reg=await sw.getRegistration();
     if(!reg||!navigator.onLine)throw Error();
     await reg.update();
-    if(next)return;
-    const worker=reg.installing||reg.waiting;
-    if(worker){
-     result.textContent=waiting;
-     const settled=()=>{
-      if(!["activated","redundant"].includes(worker.state))return;
-      worker.removeEventListener("statechange",settled);
-      progress.hidden=true;
-      if(!next&&worker.state==="redundant"){result.textContent=failed;manual=false;}
-      else query();
-     };
-     worker.addEventListener("statechange",settled);settled();
-    }else{
-     progress.hidden=true;manual=false;
-     result.textContent=t("لديك آخر إصدار.","You’re up to date.","Sürümün güncel.");
-    }
-    query();
-   }catch{progress.hidden=true;manual=false;if(!next)result.textContent=failed;}
-   finally{check.disabled=false;}
+    if(next||worker||phase!=="busy")return;
+    if(reg.installing||reg.waiting)observe(reg.installing||reg.waiting);
+    else status(current,false);
+   }catch{if(!next&&!worker)status(failed,false);}
   };
   document.addEventListener("visibilitychange",()=>{
    if(document.hidden)return;

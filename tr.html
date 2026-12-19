@@ -6,7 +6,7 @@
 <meta name="description" content="Yapay zekâ kullanmayı öğren, ilk asistanını oluştur, uygulamanın maliyetini hesapla ve GitHub’da adım adım site yayımla.">
 <meta name="theme-color" content="#1c315f">
 <meta name="google" content="notranslate">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; media-src 'self' data: blob:; img-src 'self' data:; font-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co; media-src 'self' data: blob:; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>MarkLearn • Fikirden uygulamaya</title>
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -33,8 +33,8 @@
 <script defer src="./reader.js"></script>
 <script defer src="./makers.js"></script>
 <script defer src="./mentor.js"></script>
-<script defer src="./access.js"></script>
 <script defer src="./catalog.js"></script>
+<script defer src="./access.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MarkLearn"><meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="MarkLearn | Yapay zekâ ile programlamanın temelleri"><meta property="og:description" content="Fikrini ChatGPT ile netleştir, Codex ile uygulamanı geliştir ve GitHub Pages ile yayınla. Sesli anlatım ve pratik alıştırmalarla öğren.">
@@ -42,6 +42,18 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="MarkLearn · Yapay zekâ ile programlamanın temelleri">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://waelsefo360-ai.github.io/start-here-ar/learn-tr.png">
 <meta name="twitter:title" content="MarkLearn | Yapay zekâ ile programlamanın temelleri"><meta name="twitter:description" content="Fikrini ChatGPT ile netleştir, Codex ile uygulamanı geliştir ve GitHub Pages ile yayınla. Sesli anlatım ve pratik alıştırmalarla öğren.">
+<link rel="stylesheet" href="./mark-motion.css">
+<script defer src="./mark-motion.js"></script>
+<script defer src="./mark-icons.js"></script>
+<script defer src="./mark-art.js"></script>
+<script defer src="./mark-engine.js"></script>
+<script defer src="./mark-lab.js"></script>
+<script defer src="./mark-codes.js"></script>
+<script defer src="./mark-practice.js"></script>
+<script defer src="./mark-utils.js"></script>
+<script defer src="./mark-cut.js"></script>
+<script defer src="./mark-depth.js"></script>
+<script defer src="./mark-study.js"></script>
 </head>
 <body>
 <svg id="markPaint" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -269,6 +281,7 @@
 <a href="https://docs.github.com/en/get-started/using-github/hello-world">Resmî GitHub alıştırması (İngilizce)</a>
 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">Site yayımlama rehberi (İngilizce)</a>
 </aside></div></section>
+<section class="view" id="learn" hidden><h1 tabindex="-1">Öğrenme araçları</h1><div id="learnBody"></div></section>
 <section class="view" id="helper" hidden>
 <a class="crumb" id="returnTo" hidden href="#home"><i data-icon="arrow"></i><span id="returnLabel">Yoluma dön</span></a>
 <h1 id="helperTitle" tabindex="-1"><i data-icon="spark"></i>Mark’a sor</h1>
@@ -286,7 +299,6 @@
 </aside></div>
 </section>
 <section class="view" id="tools" hidden><h1 tabindex="-1"></h1><div id="aiFinder"></div></section>
-<section class="view" id="library" hidden><h1 tabindex="-1"></h1><div id="libraryBody"></div></section>
 <section class="view" id="preferences" hidden><h1 tabindex="-1"></h1><div id="prefsBody"></div></section>
 <section class="view" id="install" hidden><h1 tabindex="-1"></h1><div id="installBody"></div></section>
 </main>

@@ -1,0 +1,380 @@
+/* Shared MarkLearn motion and compact, touch-friendly showcase. */
+:root:is(.dark,html) .hero.showcase {
+  --sky: #995132;
+  --shade: #713922;
+  --glint: #ffbd7440;
+  --paperInk: #fff5eb;
+  background: radial-gradient(ellipse at 15% 0%,var(--glint),transparent 60%),linear-gradient(122deg,var(--sky),var(--shade) 88%);
+  box-shadow: 0 8px 24px #65291214, inset 0 1px 1px #ffe9d750;
+  padding-block: .8rem .62rem;
+}
+:root[dir=ltr] .hero.showcase {background:radial-gradient(ellipse at 90% 0%,var(--glint),transparent 60%),linear-gradient(-122deg,var(--sky),var(--shade) 88%)}
+:root.dark .hero.showcase {--sky:#74432f;--shade:#41261d;--glint:#f3a36632;box-shadow:inset 0 1px 1px #ffe0cb29}
+:root .showcase .welcome {padding-block:.45rem;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+:root .showcase .eyeline {color:#ffe9cd;margin:0 0 .23rem;align-self:flex-start}
+:root:is(.dark,html) .showcase .welcome p {color:var(--paperInk);line-height:1.67;margin-block:.34rem 0}
+:root .showcase .welcome .buttons {margin-block:.85rem 0}
+:root .hero.showcase .art {max-height:218px;margin:0}
+:root .showcase .slideControls {margin-block:.3rem 0;background:#371a133b}
+:root .hero.showcase .lightlink {background:#3f1f172b;border-color:#ffefdb50;color:#fffaf6}
+.showcase .slidePick:not([aria-current=true]) span {background:#ffe7d5ba}
+.showcase .slidePick[aria-current=true] span {background:#ffda9f}
+@media(min-width:761px){
+  :root .hero.showcase {grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);column-gap:1.25rem}
+  :root .hero.showcase .welcome h1 {font-size:clamp(1.48rem,2.28vw,2.25rem);line-height:1.38}
+  :root .hero.showcase .welcome p {max-width:35rem}
+  :root .hero.showcase .welcome .buttons {flex-wrap:wrap}
+}
+@media(max-width:760px){
+  :root .hero.showcase {--pad:clamp(.86rem,4.4vw,1.45rem);padding:.85rem var(--pad) .52rem;row-gap:0}
+  :root .hero.showcase .welcome {grid-area:1/1;padding-block:0;justify-content:flex-start;min-width:0}
+  :root .hero.showcase .eyeline {font-size:clamp(.7rem,2.9vw,.8rem);line-height:1.5;gap:.3em;max-width:68%;flex-wrap:wrap}
+  :root .hero.showcase .welcome h1 {font-size:clamp(1.12rem,5.14vw,1.66rem);line-height:1.43;letter-spacing:normal;text-wrap:balance;max-width:68%;min-height:2.86em;display:flex;align-items:center}
+  :root[dir=ltr] .hero.showcase .welcome h1 {font-size:clamp(1.04rem,4.62vw,1.58rem);line-height:1.27;min-height:2.54em}
+  :root .hero.showcase .art {grid-area:1/1;align-self:start;justify-self:end;width:32%;height:clamp(68px,20vw,100px);margin-top:.1rem}
+  :root .hero.showcase .welcome p {font-size:clamp(.82rem,3.5vw,.94rem);line-height:1.7;max-width:none}
+  :root .hero.showcase .welcome .buttons {margin-top:auto;padding-top:.67rem;gap:.44rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root .hero.showcase .welcome .buttons>a {min-height:44px;padding:.44rem .3rem;font-size:clamp(.74rem,3.18vw,.85rem);line-height:1.45;gap:.2rem;white-space:normal;text-wrap:balance;text-align:center;justify-content:center;display:flex;align-items:center}
+  :root .hero.showcase .slideControls {grid-area:2/1;margin:.49rem -12px 0;gap:0}
+}
+@media(min-width:318px) and (max-width:341px){
+  :root .hero.showcase {margin-inline:min(0px,calc(50% - 157px))}
+}
+@media(max-width:317px){
+ :root .hero.showcase #slidePrev{display:none}
+}
+@media(max-width:350px){
+  :root .hero.showcase #slidePlay {position:static}
+  :root .hero.showcase .slideControls button {min-width:44px}
+  :root .hero.showcase .slideControls span:not(.sr) {max-width:25px}
+  :root .hero.showcase .welcome .buttons svg {display:none}
+}
+
+/* The hit area stays put while the face moves inside it. */
+.stage .illustration {filter:none;animation:none}
+.stage .illustration .hat,.stage .markActor {filter:drop-shadow(0 9px 9px #381d182e)}
+.stage .markActor {display:block;position:absolute;right:1%;bottom:1%;width:53%;aspect-ratio:1;padding:0;border:0;border-radius:48%;background:none;min-height:0;overflow:visible;cursor:pointer;touch-action:manipulation}
+.stage .markActor:focus-visible {outline:3px solid var(--brand);outline-offset:5px}
+.stage .markActor .markFace {position:static;width:100%;height:100%;display:block;transform:rotate(7deg);overflow:visible}
+.markStride,.markBounce {display:block;width:100%;height:100%;pointer-events:none}
+.stage .markActor::before,.stage .markActor::after {content:"";position:absolute;width:15%;aspect-ratio:1;top:5%;right:0;background:var(--brand);clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);pointer-events:none}
+.stage .markActor::after {width:9%;right:-5%;top:24%;opacity:.72}
+:root .markFace .eyeMarks {animation:none;transform-box:view-box;transform-origin:41px 41px}
+.markFace .eyeMarks g>* {transform-box:view-box;transform-origin:28.2px 41px}
+.markFace .eyeMarks g>:last-child {transform-origin:54.1px 41px}
+.markFace .mkBrow path {transform-box:fill-box;transform-origin:center}
+.markFace .markWink {opacity:0;stroke:var(--mkIris);stroke-width:3.75;fill:none;stroke-linecap:round}
+.markFace .mkSmile {transform-box:fill-box;transform-origin:center}
+.stage .intro {min-width:0}
+.stage #phrase {min-block-size:3.3em;display:flex;align-items:center;justify-content:center;max-width:28em;text-wrap:balance}
+@media(max-width:800px){
+ .stage {padding-block:13px 16px}
+ .stage .art {min-height:118px;max-height:186px;justify-self:center}
+ .stage #phrase {justify-content:flex-start}
+ .stage .features {margin-top:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root:not(.calm,.paused) svg.markFace .eyeMarks {animation:markBlink 4.83s 2.12s infinite;transition:translate .21s ease-out}
+ :root:not(.calm,.paused) #hearMark .eyeMarks {animation-delay:1.21s}
+ :root:not(.calm,.paused) .markActor .eyeMarks {animation-delay:2.65s;translate:var(--lookX,0px) var(--lookY,0px)}
+ :root:not(.paused) .markStride {animation:markArrive 1.65s cubic-bezier(.22,.54,.4,1) backwards}
+ :root:not(.paused) .markBounce {animation:markSteps 1.65s ease-in-out,markFloat 5.4s 1.65s ease-in-out infinite}
+ :root:not(.paused) .markActor::before,:root:not(.paused) .markActor::after {animation:markSpark 4.3s .93s ease-in-out infinite backwards}
+ :root:not(.paused) .markActor::after {animation-delay:1.16s}
+ :root:not(.paused) .stage .hat {animation:markLift .5s ease-out,markDrift 6.7s .5s ease-in-out infinite}
+ :root:not(.paused) .stage .features button[aria-pressed=true] i {animation:markAccent .34s ease-out}
+ :root:not(.paused) .stage .intro h1,:root:not(.paused) .stage .intro .preview {animation:markLift .38s ease-out backwards}
+ :root:not(.paused) .stage .intro .preview {animation-delay:.1s}
+ :root:not(.calm,.paused) :is(nav a[aria-current],.prefMenu a[aria-current]) svg:not(.markFace) {animation:markAccent .29s ease-out}
+ :root:not(.calm) .showcase .welcome:not(.slideHidden) :is(.eyeline,h1,p) {animation:markLift .32s cubic-bezier(.19,.72,.31,1) backwards}
+ :root:not(.calm) .showcase .welcome:not(.slideHidden) h1 {animation-delay:50ms}
+ :root:not(.calm) .showcase .welcome:not(.slideHidden) p {animation-delay:95ms}
+ :root:not(.calm,.paused) body.isVoicing .markFace .mkSmile {animation:markSpeech .76s ease-in-out infinite}
+ :root:not(.paused) body.isVoicing .stage .wave i {background:var(--brand);animation-duration:.78s}
+ :root:not(.paused) body.isVoicing .markActor .mkBrow {animation:markListen 2.6s ease-in-out infinite}
+}
+:root.paused .stage *,:root.paused svg.markFace *,:root.calm svg.markFace * {animation:none!important;transition:none!important}
+:root.stageSleeping .stage *,:root.stageSleeping .stage *::before,:root.stageSleeping .stage *::after,:root.markAway svg.markFace * {animation-play-state:paused!important}
+@keyframes markArrive {from{transform:translateX(var(--arrival,132%)) scale(.66);opacity:0}19%{opacity:1}85%{transform:translateX(-3%) scale(1.02)}to{transform:none}}
+@keyframes markSteps {0%,24%,47%,69%,87%,100%{transform:none}12%{transform:translateY(-7%) rotate(-5deg)}35%{transform:translateY(-5%) rotate(4deg)}58%{transform:translateY(-3.5%) rotate(-3deg)}78%{transform:translateY(-2%) rotate(2deg)}94%{transform:translateY(-1.2%)}}
+@keyframes markFloat {50%{transform:translateY(-2.6%) rotate(-3deg)}}
+@keyframes markDrift {50%{translate:0 -2%;rotate:-1.4deg}}
+@keyframes markBlink {0%,5.8%,100%{transform:scaleY(1)}2.5%,3.2%{transform:scaleY(.07)}}
+@keyframes markSpeech {0%,48%,100%{transform:scale(1,1)}18%,66%{transform:scale(.89,1.66)}34%,83%{transform:scale(1.07,.76)}}
+@keyframes markListen {50%{translate:0 -1.75px}}
+@keyframes markAccent {0%{scale:.9}62%{scale:1.075}100%{scale:1}}
+@keyframes markLift {from{translate:0 8px}to{translate:0 0}}
+@keyframes markSpark {0%,100%{opacity:0;transform:scale(.2) rotate(-18deg)}12%,78%{opacity:.9;transform:scale(1) rotate(0deg)}}
+
+.markPortrait{width:68px;height:68px;margin:0 auto .6rem}
+.markPortrait svg.markFace{display:block;width:100%;height:100%}
+/* Keep the first screen focused on the current activity. */
+:root[dir=rtl] .stage {--arrival:-132%}
+:root #utility {justify-content:center;gap:0;margin-block:.44rem}
+:root #home #utility {margin-block:.65rem .15rem}
+:root #utility button#hearMark {display:flex;flex-direction:row;align-items:center;margin:0;gap:.55rem;min-height:46px;padding:.34rem 1rem;font-size:.85rem;border-radius:99px;box-shadow:0 2px 6px #5a2c1510;border:1px solid var(--line)}
+:root #utility #hearMark:not([aria-expanded=true]) {background:var(--layer);color:var(--activeText)}
+#utility #hearMark[aria-expanded=false]::after {content:"";height:20px;width:21px;background:currentColor;clip-path:polygon(0 36%,9% 36%,9% 64%,0 64%,0 36%,23% 36%,23% 17%,32% 17%,32% 83%,23% 83%,23% 36%,46% 36%,46% 0%,55% 0%,55% 100%,46% 100%,46% 36%,69% 36%,69% 20%,78% 20%,78% 80%,69% 80%,69% 36%,91% 36%,91% 32%,100% 32%,100% 68%,91% 68%,91% 36%)}
+#home .showcase {overflow-anchor:none}
+#home .showcase+#utility+.tdPromo {margin-top:.65rem}
+.prefShortcuts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));max-width:64rem;gap:.65rem;margin:1rem auto}
+.prefShortcuts a {display:flex;align-items:center;justify-content:center;gap:.58rem;text-align:center;text-decoration:none;font-weight:600;font-size:.89rem;line-height:1.55;padding:.65rem .5rem;min-height:52px;border:1px solid var(--line);border-radius:16px;background:var(--layer);color:var(--activeText);touch-action:manipulation;transition:background-color .18s,scale .18s}
+.prefShortcuts a i {display:grid;place-items:center;flex:none;width:30px;height:30px;background:var(--activeFill);border-radius:10px}
+.prefShortcuts a svg {width:18px;height:18px}
+.prefShortcuts a:active {scale:.98}
+@media(hover:hover){.prefShortcuts a:hover{background:var(--tint)}}
+@media(max-width:420px){.prefShortcuts{margin:.65rem auto;gap:.5rem}.prefShortcuts a{font-size:.78rem;gap:.32rem;padding-inline:.3rem}}
+@media(prefers-reduced-motion:reduce){.prefShortcuts a{transition:none}}
+.markWindow .markPortrait {margin:0}
+.markWindow[open] {gap:.62rem;padding:clamp(14px,4vw,24px);background:radial-gradient(ellipse at 50% 0,var(--tint),transparent 43%),var(--layer)}
+.markWindow::backdrop {background:#1b100c88;backdrop-filter:blur(4px)}
+.markWindow .releaseContents {width:100%;min-height:0}
+.markWindow .releaseContents li {display:flex;align-items:flex-start;gap:.74rem;padding:.75rem .15rem;border-bottom:1px solid var(--line)}
+.markWindow .releaseContents li:last-child {border-bottom:0}
+.markWindow .releaseContents li>i {display:grid;place-items:center;border-radius:12px;min-width:36px;height:36px;background:var(--activeFill);color:var(--activeText)}
+.markWindow .releaseContents li p {font-size:.83rem;margin-top:.16rem;line-height:1.68;color:var(--muted)}
+.markWindow .markWindowActions {width:100%}
+.markWindowActions button {flex:1 1 40%}
+.markWindow>bdi {background:var(--activeFill);border-radius:10px;padding:.28rem .72rem}
+#updateMeter {width:100%;display:grid;gap:.38rem;justify-items:center;color:var(--activeText)}
+#updateMeter progress {display:block;appearance:none;background:var(--tint);accent-color:var(--activeText);width:100%;height:.56rem;border:0;border-radius:20px;overflow:hidden}
+#updateMeter progress::-webkit-progress-bar {background:var(--tint)}
+#updateMeter progress::-webkit-progress-value {background:var(--accent);border-radius:20px;transition:width .16s ease-out}
+#updateMeter progress::-moz-progress-bar {background:var(--accent);border-radius:20px}
+#updateMeter progress:not([value]) {appearance:auto}
+#updateMeter bdi {font-size:.82rem;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calm) .markWindow[open] .markPortrait {animation:markHello .55s ease-out}
+ html:not(.calm) #markChanges[open] .releaseContents li {animation:markLift .28s ease-out backwards}
+ html:not(.calm) #markChanges[open] li:nth-child(2) {animation-delay:.05s}
+ html:not(.calm) #markChanges[open] li:nth-child(3) {animation-delay:.1s}
+ html:not(.calm) #markChanges[open] li:nth-child(4) {animation-delay:.15s}
+}
+@media(max-height:530px){
+ #markChanges .releaseContents {min-height:0;overflow:auto;overscroll-behavior:contain}
+ .markWindow[open] .markPortrait{display:none}
+ #markChanges[open]{grid-template-rows:auto auto minmax(0,1fr) auto}
+}
+:root #home #utility {gap:.55rem}
+#home #utility #quickSettings {flex-direction:row;gap:.45rem;border:1px solid var(--line);background:var(--layer);border-radius:99px;min-height:46px;padding:.34rem 1rem;font-size:.85rem;color:var(--activeText);box-shadow:0 2px 6px #5a2c1510}
+#home #utility #quickSettings i {display:grid;place-items:center}
+@media(max-width:370px){
+ #home #utility #quickSettings,:root #home #utility button#hearMark {font-size:.78rem;padding-inline:.64rem;gap:.32rem}
+}
+.markWindow .releaseContents ul {gap:.24rem}
+.markWindow .releaseContents li {padding-block:.55rem}
+@media(max-height:740px){.markWindow .releaseContents li{padding-block:.45rem}.markWindow .markPortrait{width:52px;height:52px}}
+/* The centre item is a permanent anchor. */
+header .bar nav:has(#studioNav) a[href="#home"]{font-weight:730}
+header .bar nav:has(#studioNav) a[href="#home"] i{color:var(--activeText)}
+header .bar nav #studioNav .ic-palette svg{fill:color-mix(in srgb,var(--accent) 14%,transparent)}
+@media(max-width:780px) and (min-height:481px),(max-width:529px){
+ header .bar nav:has(#studioNav),body.markReading header .bar nav:has(#studioNav){gap:0;padding-inline:max(4px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ header .bar nav:has(#studioNav) a{font-size:clamp(.61rem,2.54vw,.76rem);white-space:normal;padding-inline:0;overflow-wrap:normal}
+ :root[dir=ltr] header .bar nav:has(#studioNav) a{font-size:clamp(.57rem,2.42vw,.76rem);letter-spacing:-.02em}
+}
+@media(min-width:1131px) and (max-width:1400px){header .bar nav:has(#studioNav) a{padding-inline:.48rem;font-size:.85rem}}
+.releaseTime {display:block;font-weight:500;font-size:.77rem;line-height:1.6;margin:.1rem .54rem .6rem;color:var(--muted);text-align:center}
+.markWindow .changeMeta>bdi {display:inline-block;font-size:.84rem;color:var(--activeText);background:var(--activeFill);padding:.19rem .73rem;border-radius:10px}
+.markWindow .changeMeta time bdi {display:inline;font-size:inherit;color:inherit}
+.markWindow .changeMeta time {margin:.25rem 0 0}
+#home .labTeaser {background:var(--layer);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,36%);border-radius:21px;gap:1rem;align-items:stretch;margin:.92rem 0;overflow:hidden;box-shadow:0 5px 18px #4725160b}
+.labTeaser canvas {grid-column:2;grid-row:1;width:100%;height:100%;min-height:0;max-height:172px;object-fit:cover;align-self:center;mask-image:linear-gradient(to left,#0000 0%,#000 20%)}
+[dir=ltr] .labTeaser canvas{mask-image:linear-gradient(to right,#0000 0%,#000 20%)}
+.labTeaser>div {grid-row:1;grid-column:1;padding:1.04rem;padding-inline-end:0;align-self:center}
+.labTeaser h2 {font-size:clamp(1.02rem,2vw,1.32rem);line-height:1.44}
+.labTeaser p,.labOutput p,.labInput p {line-height:1.66;font-size:.86rem;color:var(--muted);margin:.25rem 0 .56rem}
+.labTeaser>div>div,.labExamples,.labRow {display:flex;gap:.47rem;flex-wrap:wrap;align-items:center}
+.labTeaser a,.labTabs a {color:var(--activeText);text-decoration:none;font-size:.84rem;display:inline-flex;gap:.38rem;align-items:center;justify-content:center;min-height:44px;font-weight:600;padding:.55rem 1.05rem;border-radius:14px;background:var(--activeFill);touch-action:manipulation;transition:background .17s,scale .17s}
+.labTeaser a:first-child {background:var(--accent);color:var(--on)}
+.labTeaser a:active,.labTabs a:active {scale:.96}
+.labTeaser i svg,.labTabs i svg,#markLab i svg {width:1.22rem;height:1.22rem}
+.labTabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.28rem;padding:.32rem;margin:.75rem 0 1rem;border:1px solid var(--line);border-radius:19px;background:var(--layer)}
+.labTabs a {background:none;color:var(--muted);font-size:.94rem;min-width:0;line-height:1.4}
+.labTabs a[aria-current] {background:var(--activeFill);color:var(--activeText)}
+.labPanel {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(.7rem,1.7vw,1.45rem);align-items:start}
+.labInput,.labOutput {min-width:0;padding:clamp(.8rem,2.3vw,1.4rem);border-radius:21px;border:1px solid var(--line);background:var(--layer)}
+#markLab textarea {font:inherit;line-height:1.75;font-size:1rem;width:100%;min-height:90px;padding:.8rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:.65rem;resize:vertical}
+#markLab button,#markLab select,#save461 {font-size:.88rem;min-height:46px;white-space:normal;line-height:1.45;justify-content:center;touch-action:manipulation}
+#markLab select {min-width:0;max-width:100%;border:1px solid var(--line);color:var(--ink);background:var(--paper);font:inherit;padding:.47rem .65rem;border-radius:12px}
+#markLab .labExamples {margin:.48rem 0 .76rem}
+#markLab .labExamples button {font-size:.81rem;flex:1 1 auto;border:0;color:var(--activeText);background:var(--tint);padding:.38rem .43rem}
+#markLab .labRow>* {flex:1;min-width:0}
+#markLab .labRow .primary {padding:.7rem}
+#markLab form label {font-size:1.06rem;font-weight:650}
+#markLab #aiStatus:empty{display:none}
+#markLab #aiStatus{margin-top:.6rem;color:var(--activeText)}
+#modelProgress {width:100%;height:.6rem;accent-color:var(--accent)}
+#markLab details {border:1px solid var(--line);padding:.38rem .74rem;border-radius:16px;margin-top:.85rem;background:var(--paper);box-shadow:none}
+#markLab details summary {min-height:48px;display:flex;gap:.6rem;align-items:center;color:var(--activeText);font-weight:600;cursor:pointer;font-size:.94rem;list-style:none}
+#markLab details summary::after {content:"";display:block;width:8px;height:8px;margin-inline-start:auto;border-inline-end:2px solid;border-block-end:2px solid;transform:rotate(45deg);flex:none}
+#markLab details[open] summary::after {transform:rotate(225deg)}
+#markLab #engineState {display:block;font-size:.73rem;color:var(--muted);font-weight:500}
+.labSource {font-size:.77rem;color:var(--activeText);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.labSource a {color:inherit;display:inline-flex;align-items:center;min-height:44px}
+#draw461,#movie461 {display:block;width:100%;max-height:min(54vh,460px);border-radius:14px;object-fit:contain;margin:0 auto .72rem;background:var(--paper)}
+.labSettings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.45rem 0}
+.labSettings label {font-size:.88rem;display:grid;gap:.3rem}
+#chat461 {overflow-wrap:anywhere}
+#aiAnswer {font-size:1rem;line-height:1.9;color:var(--ink);white-space:pre-wrap;margin-block:.6rem}
+#source461 {font-size:.85rem;min-height:44px}
+#chat461 small {font-size:.8rem;color:var(--muted)}
+@media(min-width:761px){
+ #home .labTeaser {grid-template-columns:minmax(0,1fr) 38%}
+ .labTeaser canvas{max-height:155px}
+ .labTeaser>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 1rem;padding:1.5rem}
+ .labTeaser>div>div{grid-column:2;grid-row:1/3}
+ .labTeaser p {margin:0}
+}
+@media(max-width:760px){
+ .labPanel{grid-template-columns:minmax(0,1fr)}
+ .labTabs a{font-size:clamp(.7rem,3.3vw,.83rem);padding:.35rem .06rem;flex-direction:column;gap:.18rem}
+ #home .labTeaser{grid-template-columns:minmax(0,1fr) 37%;gap:0}
+ .labTeaser a{font-size:.79rem;gap:.36rem;padding-inline:.56rem}
+ .labTeaser>div{padding:.88rem;padding-inline-end:0}
+ .labTeaser p{font-size:.8rem}
+ #markLab select{font-size:.87rem}
+}
+@media(max-width:355px){
+ .labTeaser a{padding-inline:.39rem;font-size:.73rem}
+ .labTeaser a i svg{width:17px;height:17px}
+ #markLab button,#markLab select,#save461 {font-size:.79rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ :root:not(.calm) .labTabs a[aria-current] i,:root:not(.calm) #save461:not([hidden]) i {animation:markAccent .32s ease-out}
+ :root:not(.calm) #markLab:not([hidden]) .labPanel {animation:markLift .26s ease-out}
+}
+
+#helper #creativeForm {display:block;min-width:0;margin:0;max-width:none;grid-template-columns:none}
+#helper #creativeForm label {display:block;line-height:1.6}
+#helper #creativeForm button {height:auto;width:auto;white-space:normal;max-width:100%;overflow-wrap:normal;font-size:.89rem}
+#helper #creativeForm .labExamples button {font-size:.79rem}
+#helper #creativeForm textarea {display:block}
+#helper .labTabs {grid-template-columns:repeat(5,minmax(0,1fr))}
+#helper .labTabs a {padding-inline:.3rem}
+#home .labTeaser a {padding-inline:.74rem}
+#home .labTeaser>div>div {gap:.35rem}
+#home #utility #quickLearn {display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:46px;padding:.36rem .91rem;border-radius:99px;background:var(--activeFill);color:var(--activeText);font-weight:630;border:1px solid var(--line);font-size:.86rem;flex-direction:row}
+#home #utility #quickLearn i {display:grid}
+@media(max-width:760px){
+ #home .labTeaser {grid-template-columns:minmax(0,1fr) 33%;border-radius:19px}
+ #home .labTeaser a {padding-inline:.43rem;font-size:.77rem}
+ #home .labTeaser a i svg {width:16px;height:16px}
+ #home .labTeaser a {gap:.23rem}
+ #home #utility {justify-content:space-between}
+ #home #utility #quickLearn,#home #utility #quickSettings,:root #home #utility button#hearMark {font-size:clamp(.7rem,3.1vw,.85rem);flex:auto;padding-inline:.4rem;gap:.3rem}
+ #home #utility #hearMark[aria-expanded=false]:after {display:none}
+ #home #utility #hearMark svg.markFace {width:25px;height:25px}
+ :root #home #utility {gap:.34rem}
+}
+@media(max-width:379px){
+ #home .labTeaser {grid-template-columns:minmax(0,1fr) 31%}
+ #home .labTeaser a {font-size:.72rem;padding-inline:.42rem;min-width:44px;flex:1 0 auto}
+ #home .labTeaser a i{display:none}
+ #home #utility #quickSettings i svg,#home #utility #quickLearn i svg{width:16px;height:16px}
+}
+@media(min-width:781px) and (min-height:481px){
+ header .bar:has(#studioNav){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,52%) minmax(0,1fr);gap:5px}
+ header .bar:has(#studioNav) .tools{justify-self:end}
+ header .bar:has(#studioNav) nav {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;width:100%}
+ header .bar:has(#studioNav) nav a{padding-inline:0;justify-content:center;gap:.36rem;line-height:1.32}
+ header .bar:has(#studioNav) .sectionHead {max-width:100%;min-width:0}
+ header .bar:has(#studioNav) .sectionHead .brand{min-width:0}
+}
+@media(min-width:781px) and (max-width:1280px) and (min-height:481px){
+ header .bar:has(#studioNav) nav a{font-size:.73rem;flex-direction:column;gap:.12rem}
+ header .bar:has(#studioNav) .tools{gap:.13rem}
+}
+@media(max-width:960px) and (min-width:781px) and (min-height:481px){
+ header .bar:has(#studioNav) .tools #ask, header .bar:has(#studioNav) .tools .currentLocale {font-size:0;gap:0;padding:0;min-width:44px}
+ header .bar:has(#studioNav) .tools #ask i svg{width:20px;height:20px}
+}
+@media(max-width:760px){#helper #markLab select{font-size:1rem}}
+#learn {max-width:68rem;margin:auto}
+#learn h1 {font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.55;margin-bottom:.6rem}
+.learnFind {display:flex;gap:.54rem;align-items:center}
+.learnFind input {flex:1;min-width:0}
+.learnFind button {flex:none;padding:.6rem .85rem}
+.learnFind [aria-pressed=true],.learnTabs [aria-pressed=true]{background:var(--activeFill);color:var(--activeText);border-color:var(--line)}
+.learnTabs{display:flex;gap:.42rem;overflow-x:auto;margin-block:.83rem;scrollbar-width:thin;padding:2px;scroll-padding-inline:4px}
+.learnTabs button{white-space:nowrap;flex:none;padding:.5rem .8rem;font-size:.84rem}
+#learn :is(input:not([type=checkbox],[type=radio]),select,textarea){font:inherit;font-size:1rem;min-width:0;width:100%;max-width:100%;min-height:48px;padding:.64rem .72rem;background:var(--paper);border-radius:13px;color:var(--ink);border:1px solid var(--line)}
+#learn :is(input[type=checkbox],input[type=radio]) {width:19px;height:19px;flex:none;accent-color:var(--accent)}
+#learn input[type=color]{padding:.2rem}
+#learn :is(button,.btn){min-height:44px;min-width:44px;white-space:normal;text-align:center;line-height:1.5;font-size:.86rem;touch-action:manipulation}
+#learn .learnTabs button{white-space:nowrap}
+.learnGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.78rem}
+.learnCard {contain:layout style;display:flex;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--layer);padding:.76rem;transition:background-color .2s,translate .18s}
+.learnCard>a {display:grid;grid-template-columns:auto 1fr;flex:1;gap:.27rem .74rem;align-items:center;text-decoration:none;color:var(--ink);line-height:1.58;min-height:62px;min-width:0}
+.learnCard span {display:grid;place-items:center;border-radius:14px;min-width:40px;height:40px;color:var(--activeText);background:var(--activeFill)}
+.learnCard i svg {width:21px;height:21px}
+.learnCard small {grid-column:2;line-height:1.7;color:var(--muted);font-size:.82rem}
+.learnCard button {padding:0;background:none;border:0;color:var(--muted);box-shadow:none;display:grid;place-items:center}
+.learnCard button[aria-pressed=true] {color:var(--activeText);background:var(--tint)}
+.learnCard button[aria-pressed=true] svg{fill:var(--activeFill)}
+.learnCount,.learnHint{font-size:.88rem;color:var(--muted);margin:.68rem 0;line-height:1.7}
+.learnArea {display:grid;gap:.85rem;max-width:48rem;margin:1rem auto;padding:clamp(.85rem,2.2vw,1.6rem);background:var(--layer);border:1px solid var(--line);border-radius:21px;line-height:1.65;overflow-wrap:anywhere}
+.learnArea>* {min-width:0;max-width:100%}
+.learnArea label {display:grid;gap:.4rem;font-weight:540;font-size:.91rem;min-width:0}
+.learnArea label:has(input[type=checkbox]){display:flex;gap:.55rem;align-items:center;min-height:44px}
+.learnArea pre,.learnArea output,.learnArea .studyNote {display:block;border-radius:14px;padding:.83rem;background:var(--tint);color:var(--ink);line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.learnArea :is(pre,output):empty{display:none}
+.learnArea canvas,.learnArea img{max-width:100%;height:auto}
+.learnArea textarea {resize:vertical}
+.learnArea .learnRow {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.learnRow>span {min-width:0;flex:1}
+.learnArea progress{width:100%;accent-color:var(--accent)}
+.learnArea :is(button,a,input,textarea,select){scroll-margin-block:125px}
+#learn .learnHead {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#learn .learnHead .btn {display:inline-flex;align-items:center;gap:.42rem;text-decoration:none;background:var(--activeFill);color:var(--activeText)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.learnCard:hover{translate:0 -2px;background:var(--tint)}}
+@media(max-width:650px){#learn .learnGrid{grid-template-columns:1fr}.learnCard small{grid-column:2}.learnCard>a{gap:.12rem .52rem}.learnCard{padding:.59rem}.learnCard span{grid-row:1/3}.learnFind button{padding:.44rem .62rem}}
+
+#home .photoTools{display:grid;gap:.62rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.64rem 0 1.15rem}
+#home .photoTools a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;gap:.5rem;padding:.43rem;background:var(--layer);color:var(--ink);border:1px solid var(--line);border-radius:16px;line-height:1.5;font-size:clamp(.79rem,3.4vw,1rem);text-align:center;font-weight:620;transition:background-color .18s}
+#home .photoTools a:is(:focus-visible,:hover){background:var(--activeFill)}
+#home .photoTools i{display:inline-flex;flex:none;color:var(--activeText)}
+#home .photoTools svg,.labTeaser i svg,.labTabs i svg{width:20px;height:20px}
+
+#utility[hidden]{display:none!important}
+#learn .learnCard[data-group=web] span,#learn .learnCard[data-group=text] span{background:color-mix(in srgb,#6485ae 14%,var(--layer));color:color-mix(in srgb,#6485ae 55%,var(--ink))}
+#learn .learnCard[data-group=project] span,#learn .learnCard[data-group=media] span{background:color-mix(in srgb,#d48d34 15%,var(--layer));color:color-mix(in srgb,#bd7625 50%,var(--ink))}
+#learn .learnCard i{display:flex}
+#learn .learnHead button{font-size:.78rem;padding:.36rem .65rem}
+#learn input[type=file]::file-selector-button{margin-inline-end:.5rem;background:var(--activeFill);color:var(--activeText);border:0;border-radius:10px;min-height:44px;padding:.42rem .65rem;font:inherit;font-size:.86rem;cursor:pointer}
+#learn input[type=range]{accent-color:var(--accent);padding:0;cursor:pointer}
+#learn .learnTabs{overscroll-behavior-inline:contain;scroll-snap-type:inline proximity}
+.learnTabs>button{scroll-snap-align:start}
+.learnHint{font-size:.93rem;color:var(--muted);margin-block:.74rem;line-height:1.75}
+.learnCard .ic-spark svg{stroke-width:1.7}
+@media(prefers-reduced-motion:reduce){.learnCard,.labTeaser a,.labTabs a,.photoTools a{transition:none!important;scale:none!important}}
+
+@media (orientation:landscape) and (max-height:560px){#learn [data-tool-id="depth"] canvas{max-width:76vh;max-width:76dvh;height:auto;margin-inline:auto}}
+@media(min-width:781px) and (max-width:880px) and (min-height:481px){header .bar:has(#studioNav){grid-template-columns:minmax(0,1fr) auto}}
+#deviceCare{margin-top:1rem;border-block-start:1px solid var(--line);padding-top:.6rem}
+#deviceCare summary,#deviceCare .buttons a{display:flex;align-items:center;gap:.55rem;min-height:46px;color:var(--activeText);font-weight:650;cursor:pointer}
+#deviceCare label{display:grid;gap:.45rem;margin-block:.6rem}
+#deviceCare select{font:inherit;font-size:1rem;padding:.5rem;min-height:46px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;width:100%}
+#deviceCare p,#deviceCare small{line-height:1.75;overflow-wrap:anywhere;margin-block:.55rem}
+#deviceCare #resourceStatus{font-weight:650}
+#deviceCare .buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.52rem}#deviceCare .buttons button{grid-column:1/-1}#deviceCare .buttons a{border-radius:14px;color:var(--activeText);background:var(--activeFill);justify-content:center;text-decoration:none;padding:.38rem;font-size:.83rem;text-align:center;line-height:1.5}
+
+#projectSource:not([hidden]){display:grid;gap:.75rem;min-width:0;line-height:1.72}
+#projectSource .sourceTitle{display:flex;gap:.55rem;align-items:center;font-size:1rem;font-weight:650}
+#projectSource select{font-size:1rem;min-width:0;max-width:100%}
+#projectSource .labRow{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+#projectSource .labRow a{display:flex;align-items:center;justify-content:center;min-height:44px;overflow-wrap:anywhere;flex:1 1 8rem;line-height:1.6;text-align:center}
+#projectSource #repoLink{font-size:.86rem;color:var(--activeText)}
+#projectSource #sampleStep{margin:0;line-height:1.84}
+#projectSource #repoLive{font-size:.86rem;min-height:46px;white-space:normal}
+#repoResult:empty{display:none}
+#chat461:not([hidden]){display:block;margin-bottom:.9rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+
+#voicePack .mpHeading{margin:1.25rem 0 .62rem;font-size:1.08rem}
+#voicePack .mpCard{display:grid;gap:.46rem;min-width:0;border:1px solid var(--line);border-radius:17px;background:var(--paper);padding:.9rem;margin-top:.68rem}
+#voicePack .mpCard bdi{justify-self:start;font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--activeText)}
+#voicePack .mpCard progress{width:100%;height:.65rem;accent-color:var(--accent)}
+#voicePack .mpCard div{display:flex;flex-wrap:wrap;gap:.5rem}
+#voicePack .mpCard button{flex:1;min-width:5rem;min-height:46px}
+#voicePack .mpCard small{line-height:1.65;color:var(--muted)}
+#voicePack .mpCard [hidden],#learn progress[hidden]{display:none!important}

@@ -98,7 +98,6 @@ const icons={
  "phoneAdd": "<rect width=\"7\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"></rect><path d=\"M13 8.32a7.43 7.43 0 0 1 0 7.36\"></path><path d=\"M16.46 6.21a11.76 11.76 0 0 1 0 11.58\"></path><path d=\"M19.91 4.1a15.91 15.91 0 0 1 .01 15.8\"></path>",
  "close": "<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>",
  "external": "<path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path>",
- "library": "<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><path d=\"M7 3v18\"></path><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"></path>"
 };
 const icon=name=>`<i aria-hidden="true" class="ic-${name}"><svg viewBox="0 0 24 24">${icons[name]}</svg></i>`;
 document.querySelectorAll("[data-icon]").forEach(e=>{e.outerHTML=icon(e.dataset.icon);});
@@ -151,7 +150,11 @@ function finish(id){
  if(!state.done.includes(id))state.done.push(id);
  persist();
 }
+let lastHome="";
 function home(){
+ const signature=JSON.stringify([state.done,state.missed,state.score,currentLesson]);
+ if(lastHome===signature)return;
+ lastHome=signature;
  const left=lessons.filter(([id])=>!state.done.includes(id));
  const first=left.find(l=>l[0]===currentLesson)||left[0]||lesson("quiz");
  const recommended=lesson(state.missed[0])||first;
@@ -190,6 +193,7 @@ function goBack(){
   returning=true;clearTimeout(backTimeout);backTimeout=setTimeout(()=>{returning=false;},650);
   history.back();return;
  }
+ if(activeView==="learn"&&location.hash.startsWith("#learn/")){record("#learn",true);route();return;}
  if(activeView==="tools"&&location.hash.startsWith("#tools/")){record("#tools",true);route();return;}
  if(activeView==="preferences"&&location.hash.startsWith("#settings/")){record("#settings",true);route();return;}
  if(activeView==="journey"&&window.journey?.step?.()>1){record("#journey/"+(window.journey.step()-1),true);route();return;}
@@ -247,7 +251,9 @@ function clearReset(){
  $("reset").setAttribute("aria-expanded","false");
 }
 function route(event){
+ const firstRoute=!activeView;
  returning=false;clearTimeout(backTimeout);
+ if(location.hash==="#library")history.replaceState(history.state,"","#settings");
  const hash=location.hash.slice(1);
  
  const deep=/^publish\/([1-8])$/.exec(hash);
@@ -258,7 +264,7 @@ function route(event){
  if(prefPath)positions.delete("preferences");
  const toolPath=/^tools(?:\/[a-z0-9]+)?$/.test(hash);
  if(toolPath)positions.delete("tools");
- const id=toolPath?"tools":prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
+ const id=/^learn(?:\/[a-z0-9]+)?$/.test(hash)?"learn":/^helper\/(chat|image|video|codes)$/.test(hash)?"helper":toolPath?"tools":prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
  if(activeView && activeView!==id)positions.set(activeView,window.scrollY);
  if(activeView!==id)document.querySelectorAll(".shareResult").forEach(el=>el.replaceChildren());
  if(id==="helper"&&activeView!=="helper"){
@@ -299,16 +305,16 @@ function route(event){
    resume.textContent="Resume exercise · "+lesson(currentLesson)[2];
   }
  }
- document.querySelectorAll(".view").forEach(el=>{el.hidden=el.id!==id;});
- const parent=id==="library"?"guide":id==="journey"||id==="tools"?"ai":["edit","branch","markdown","quiz","lab"].includes(id)?"home":id==="platform"?"build":id==="real"?"publish":id;
+ if(activeView!==id)document.querySelectorAll(".view").forEach(el=>{if(el.hidden===(el.id===id))el.hidden=el.id!==id;});
+ const parent=id==="journey"||id==="tools"?"ai":["edit","branch","markdown","quiz","lab"].includes(id)?"home":id==="platform"?"build":id==="real"?"publish":id;
  document.querySelectorAll("nav a,#ask").forEach(link=>{
-  const active=link.id==="ask"?id==="helper":link.hash==="#"+parent;
+  const active=link.id==="ask"?id==="helper"&&!/^helper\/(image|video|codes)$/.test(hash):link.hash==="#"+parent;
   if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
  });
  activeView=id;
  if($("pageBack"))$("pageBack").hidden=id==="home";
  window.markRefresh?.();
- if(id==="helper"&&window.answer){
+ if(id==="helper"&&hash==="helper"&&window.answer){
   $("question").value=pendingQuestion;
   window.answer(pendingQuestion,false);
   pendingQuestion="";
@@ -316,8 +322,9 @@ function route(event){
  const title=$(id).querySelector(".welcome:not(.slideHidden) h1")||$(id).querySelector("h1");
  if(id!=="home"&&!title.hasAttribute("tabindex"))title.tabIndex=-1;
  document.title=title.textContent.trim()+" • MarkLearn";
+ if(firstRoute)return;
  const previousY=event?.type==="hashchange"?history.state?.mark?.y:null;
- window.scrollTo(0,Number.isFinite(previousY)?previousY:id==="helper"?0:positions.get(id)||0);
+ window.scrollTo(0,Number.isFinite(previousY)?previousY:id==="helper"||id==="learn"?0:positions.get(id)||0);
  title.focus({preventScroll:true});
 }
 // Keep hash links shareable while swapping sections without a page reload.
@@ -341,13 +348,16 @@ document.addEventListener("click",e=>{
  e.preventDefault();
  if(link.matches("#returnTo,.coach-return")&&history.state?.mark?.parent?.split("/")[0]==="#"+helperFrom){goBack();return;}
  if(link.matches(".brand,nav a[href='#home']"))positions.delete("home");
+ if(link.hash==="#learn"&&location.hash.startsWith("#learn/")){
+  if(history.state?.mark?.parent==="#learn")goBack();else navigate("#learn");return;
+ }
  if(link.hash==="#tools"&&location.hash.startsWith("#tools/")){
   if(history.state?.mark?.parent==="#tools")goBack();else navigate("#tools");return;
  }
  if(link.matches("header nav a")&&link.hash==="#"+activeView&&location.hash!==link.hash){
   navigate(link.hash);return;
  }
- if(link.hash==="#"+activeView||link.hash==="#settings"&&location.hash==="#settings"){
+ if((link.hash==="#"+activeView&&!(["helper","learn"].includes(activeView)&&location.hash!=="#"+activeView))||link.hash==="#settings"&&location.hash==="#settings"){
   window.scrollTo({top:0,behavior:reduceMotion.matches?"auto":"smooth"});
   return;
  }
@@ -610,7 +620,7 @@ function glossary(){
 }
 $("search").oninput=glossary;glossary();
 function ask(input){
- if(activeView!=="helper"){pendingQuestion=input;navigate("#helper");return;}
+ if(activeView!=="helper"||location.hash!=="#helper"){pendingQuestion=input;navigate("#helper");return;}
  if(input){$("question").value=input;window.answer(input);}else $("question").focus();
 }
 $("ask").onclick=()=>ask("");
@@ -855,7 +865,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   try{if(localStorage.getItem("mark.slides")==="off")running=false;}catch{/* Optional preference */}
   function schedule(){
     clearTimeout(timer);
-    if(running&&!document.body.classList.contains("markReading")&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
+    if(running&&!document.querySelector("dialog[open]")&&!document.body.matches(".markReading,.isVoicing")&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
       timer=setTimeout(()=>show(active+1,true),6900);
   }
   function playback(on) {
@@ -881,8 +891,8 @@ if(location.protocol==="https:"||location.protocol==="http:"){
     if (initial || previous===active) return;
     if (!auto) status.textContent = `${active+1} of ${titles.length}, ${titles[active]}`;
     const dir = index>previous ? -1 : 1;
-    enter(panels[active],dir*24,0);
-    enter(artwork[active],dir*48,0);
+    window.markMotion?.story(!auto);
+    enter(artwork[active],dir*14,0);
   }
   show(0,false,true);
   play.onclick = ()=>{
@@ -914,6 +924,12 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   hero.addEventListener("focusout",()=>setTimeout(schedule,0));
   document.addEventListener("visibilitychange",schedule);
   reduceMotion.addEventListener("change",event=>{if(event.matches)playback(false);});
+  let speaking=false;
+  const audioState=new window.MutationObserver(()=>{
+    const now=document.body.matches(".markReading,.isVoicing");
+    if(speaking!==now){speaking=now;schedule();}
+  });
+  audioState.observe(document.body,{attributes:true,attributeFilter:["class"]});
   window.scheduleSlides=schedule;
   window.slidesRunning=()=>running;
   if ("IntersectionObserver" in window) {

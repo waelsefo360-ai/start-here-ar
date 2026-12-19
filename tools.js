@@ -538,7 +538,6 @@
  const promo=`<a class="tdPromo" href="#tools"><span class="tdArt">${icon("compass")}</span><span><strong>${toolsTitle}</strong><small>${intro}</small></span>${icon("arrow")}</a>`;
  $("startJourney").insertAdjacentHTML("beforebegin",promo);
  $("aiLessons").insertAdjacentHTML("beforebegin",promo);
- $("libraryBody").insertAdjacentHTML("beforebegin",promo);
  const idMap=new Map(rows.map(row=>[row[0],row])),memo="marklearn.tool.saved.v1",sessionKey="marklearn.find."+lang;
  const normal=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,"").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ı/g,"i").replace(/[^\p{L}\p{N}]+/gu," ").trim();
  const aliases={bg0:"حذف ازالة شيل قص خلفية الخلفية background remove sil",draw:"توليد صور generate image إنشاء صور",comfy:"توليد صور رسم بالذكاء",wan:"توليد فيديو من نص صناعة انشاء text video",ltx:"تحريك صورة فيديو image video",piper:"تحويل نص الى كلام نطق tts",transcribe:"تحويل صوت الى نص كتابة تفريغ",translate:"ترجمة لغات translate",gallery:"شات موبايل جوال هاتف اندرويد ايفون",music:"اغنية لحن موسيقى"};
