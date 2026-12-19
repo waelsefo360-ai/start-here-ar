@@ -266,7 +266,7 @@ const audioPref="speaker."+lang;
   const saved=bundled(k,id);
   if(saved)return saved;
   const [from,length,digest]=bundle[k].index[id];
-  const data=await dataRange(k,from,length);
+  const data=await dataRange(k,from,length,window.AbortSignal?.timeout?.(20000));
   if(await hash(await data.arrayBuffer())!==digest)throw Error("clip");
   return data.slice(0,data.size,audioType);
  }
@@ -727,15 +727,15 @@ const audioPref="speaker."+lang;
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Keep the change notes available in Device after dismissing the home summary.
- const release="4.0";
+ const release="4.1";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["chat",t("حرّك المشغّل","Move the player","Oynatıcıyı taşı"),t("اسحب وجه مارك لتصغير المشغّل وتحريكه. اضغط السهم لتقرأ معه مجددًا.","Drag Mark to shrink and move the player. Tap the arrow to bring the words back.","Küçültüp taşımak için Mark’ı sürükle. Metni açmak için oka dokun.")],
-  ["download",t("تنزيل واحد","One download","Tek indirme"),t("احفظ اللغات الثلاث من قسم التنزيل. إذا انقطع الاتصال، نكمل من آخر جزء محفوظ.","Save all three languages in Download. Progress resumes at the last saved part.","İndir bölümünden üç dili birlikte kaydet. Bağlantı kesilirse son kayıtlı parçadan devam eder.")],
-  ["phone",t("استمع بطريقتك","Listen your way","Dinleme seçenekleri"),t("من الاستماع اختر إبقاء الشاشة مضاءة أو متابعة الشرح في الخلفية، حسب دعم جهازك.","In Listen, choose screen wake and background audio where supported.","Dinle bölümünde cihazın destekliyorsa ekranı açık tutabilir ve arka planda dinleyebilirsin.")],
-  ["back",t("ارجع إلى درسك","Back to your lesson","Dersine dön"),t("تنقّل من أسفل الهاتف. السهم أعلى الشاشة يعيدك إلى مكانك السابق.","Use the bottom tabs on your phone. The top arrow returns to your last spot.","Telefonda alttaki sekmeleri kullan. Üstteki ok son konumuna döner.")]
+  ["video",t("8 مسارات صوتية","8 audio courses","8 sesli ders"),t("من الرئيسية اختر مسارًا واسمعه كاملًا. يحفظ مارك مكانك على جهازك لتكمل لاحقًا.","Choose a course on the home screen. Listen straight through or resume later on this device.","Ana ekrandan bir ders seç. Aralıksız dinle veya bu cihazda kaldığın yerden devam et.")],
+  ["phone",t("استمع والشاشة مقفلة","Listen with the screen locked","Ekran kilitliyken dinle"),t("ابدأ الشرح واترك التطبيق بالخلفية. جرّب الإيقاف والمتابعة من شاشة القفل إذا كان جهازك يدعمهما.","Start listening and leave the app in the background. Pause or resume from the lock screen on supported devices.","Dinlemeyi başlat ve uygulamayı arka planda açık bırak. Desteklenen cihazlarda kilit ekranından duraklatıp devam edebilirsin.")],
+  ["chat",t("درس بصوت متواصل","Continuous narration","Kesintisiz anlatım"),t("مع تشغيل المقاطع تباعًا، يجمع مارك فقرات الدرس في تسجيل واحد. عند الرجوع سترى الكلمات التي تسمعها الآن.","With sequential playback on, Mark joins the lesson parts into one track. Return to see the words you’re hearing.","Sıralı oynatma açıkken Mark ders bölümlerini tek kayıtta birleştirir. Geri döndüğünde o an duyduğun sözcükleri görürsün.")],
+  ["download",t("قبل انقطاع الإنترنت","Before going offline","Çevrimdışı dinleme"),t("نزّل الصوت مرة واحدة من الإعدادات لتستمع بدون إنترنت. إغلاق التطبيق بالكامل يوقف الصوت.","Download audio once in Settings to listen offline. Closing the app completely ends playback.","Çevrimdışı dinlemek için sesleri ayarlardan bir kez indir. Uygulamayı tamamen kapatmak sesi durdurur.")]
  ];
- const moreText=t("المشغّل والتنزيل والتنقّل","Player, audio and navigation","Oynatıcı ve gezinme");
+ const moreText=t("صوت مارك وشاشة القفل","Audio and lock screen","Ses ve kilit ekranı");
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  function releaseCard(target,id){
