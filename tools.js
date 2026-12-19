@@ -1,7 +1,7 @@
 /* MarkLearn | The directory is local. Only following an explicit source link opens a provider. */
 "use strict";
 (()=>{
- const rows=[["bg0","BG0","Image","web","https://bg0.dev/",["إزالة خلفية صورة","Remove a background","Arka planı sil"]],["upscale","Image Upscaler","Image","web","https://browserytools.com/tools/image-upscaler",["تكبير الصورة للضعف","Double the resolution","Çözünürlüğü ikiye katla"]],["cutout","Object Cutout","Image","web","https://browserytools.com/tools/object-cutout",["قصّ عنصر من صورة","Isolate one object","Tek bir nesneyi ayır"]],["caption","Image Captioner","Image","web","https://browserytools.com/tools/image-captioner",["وصف الصور بالكلمات","Describe a photo","Görseli sözcüklerle anlat"]],["draw","Draw Things","Image","apple","https://drawthings.ai/",["رسم من وصف على أجهزة Apple","Generate on Apple devices","Apple cihazında görsel oluştur"]],["upscayl","Upscayl","Image","vulkan","https://github.com/upscayl/upscayl",["تحسين صور قديمة","Restore a low-resolution photo","Düşük çözünürlüklü fotoğrafı iyileştir"]],["krita","Krita AI Diffusion","Image","gpu","https://github.com/Acly/krita-ai-diffusion",["تعديل جزء من رسمة","Repaint a selection","Çizimin bir kısmını yenile"]],["comfy","ComfyUI","Image","gpu","https://github.com/Comfy-Org/ComfyUI",["توليد الصور بمراحل مرئية","Generate with visual steps","Görsel adımlarla resim üret"]],["rembg","rembg","Image","dev","https://github.com/danielgatis/rembg",["إزالة خلفيات دفعة واحدة","Remove backgrounds in batches","Arka planları toplu kaldır"]],["cam","WebGPU Video Background Removal","Video","webgpu","https://huggingface.co/spaces/Xenova/webgpu-video-background-removal",["عزل خلفية الكاميرا","Remove a camera background","Kamera arka planını ayır"]],["kden","Kdenlive","Video","desk","https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html",["كتابة ترجمة على الفيديو","Caption a video","Videoya altyazı ekle"]],["video2x","Video2X","Video","pcgpu","https://github.com/k4yt3x/video2x",["تحسين الدقة وسلاسة الحركة","Upscale and smooth motion","Videoyu büyüt ve hareketi yumuşat"]],["rvm","RVM Web","Video","dev","https://github.com/metiutek/rvm-web",["فصل شخص عن خلفية فيديو","Separate a person from video","Kişiyi video arka planından ayır"]],["wan","Wan 2.1","Video","heavy","https://github.com/Wan-Video/Wan2.1",["توليد فيديو من وصف","Make video from text","Metinden video üret"]],["ltx","LTX-Video","Video","heavy","https://github.com/Lightricks/LTX-Video",["تحريك صورة ثابتة","Animate a still image","Sabit resmi canlandır"]],["cog","CogVideoX","Video","heavy","https://github.com/zai-org/CogVideo",["تجربة مشهد قصير","Try a short scene","Kısa bir sahne oluştur"]],["transcribe","Whisper Web","Sound","web","https://huggingface.co/spaces/Xenova/whisper-web",["تفريغ تسجيل صوتي","Transcribe a recording","Ses kaydını yazıya dök"]],["audacity","Audacity + OpenVINO","Sound","win","https://www.audacityteam.org/download/openvino/",["تنظيف ضجيج التسجيل","Reduce recording noise","Kayıt gürültüsünü azalt"]],["uvr","Ultimate Vocal Remover","Sound","desktop","https://github.com/Anjok07/ultimatevocalremovergui",["فصل الغناء عن الموسيقى","Separate vocals and music","Vokali müzikten ayır"]],["piper","Piper","Sound","dev","https://github.com/OHF-Voice/piper1-gpl",["تحويل النص إلى صوت","Turn text into speech","Metni sese dönüştür"]],["whisper","Whisper","Sound","dev","https://github.com/openai/whisper",["تفريغ مقابلة على الكمبيوتر","Transcribe an interview locally","Röportajı bilgisayarda yazıya dök"]],["music","ACE-Step 1.5","Sound","gpu","https://github.com/ACE-Music/ACE-Step-1.5",["توليد لحن من وصف","Generate instrumental music","Tariften müzik üret"]],["gallery","Google AI Edge Gallery","Chat","mobile","https://github.com/google-ai-edge/gallery",["مساعد على هاتفك","An assistant on your phone","Telefonunda bir asistan"]],["webllm","WebLLM Chat","Chat","webgpu","https://chat.webllm.ai/",["محادثة داخل المتصفّح","Chat in your browser","Tarayıcıda sohbet"]],["jan","Jan","Chat","desk","https://jan.ai/",["كتابة مسوّدة محليًا","Draft a note locally","Yerel bir taslak yaz"]],["gptall","GPT4All","Chat","desk","https://github.com/nomic-ai/gpt4all",["أسئلة عن مجلد خاص","Ask about a local folder","Yerel bir klasöre soru sor"]],["ollama","Ollama","Chat","desk","https://ollama.com/download",["تشغيل نموذج على جهازك","Run a model on your machine","Cihazında bir model çalıştır"]],["llama","llama.cpp","Chat","dev","https://github.com/ggml-org/llama.cpp",["تشغيل نموذج من ملف","Run a model file","Model dosyası çalıştır"]],["scribe","Scribe OCR","Docs","web","https://scribeocr.com/",["استخراج نص من مسح ضوئي","Extract text from a scan","Taramadan metin çıkar"]],["translate","Browsery Translator","Docs","web","https://browserytools.com/tools/translator",["ترجمة فقرة في المتصفّح","Translate a paragraph","Paragraf çevir"]],["argos","Argos Translate","Docs","dev","https://github.com/argosopentech/argos-translate",["ترجمة بلا اتصال","Translate offline","Çevrimdışı çeviri"]],["libre","LibreTranslate","Docs","dev","https://github.com/LibreTranslate/LibreTranslate",["خدمة ترجمة خاصة","Host your own translator","Kendi çeviri hizmetini kur"]],["ocrmypdf","OCRmyPDF","Docs","dev","https://github.com/ocrmypdf/OCRmyPDF",["البحث في ملف مصوّر","Make a scan searchable","Taramayı aranabilir yap"]],["docling","Docling","Docs","dev","https://github.com/docling-project/docling",["تنظيم محتوى المستندات","Organize document content","Belge içeriğini düzenle"]],["paddle","PaddleOCR","Docs","dev","https://github.com/PaddlePaddle/PaddleOCR",["قراءة النصوص في الصور","Read text in photos","Fotoğraftaki yazıyı oku"]],["aider","Aider","Code","dev","https://aider.chat/docs/llms/ollama.html",["تعديل مشروع من الطرفية","Edit code in a terminal","Terminalde kod düzenle"]],["continue","Continue","Code","dev","https://docs.continue.dev/guides/ollama-guide",["فهم الكود داخل المحرّر","Explain code in the editor","Editörde kodu anla"]],["tabby","Tabby","Code","dev","https://github.com/TabbyML/tabby",["اقتراح تكملة للكود","Get code completions","Kod tamamlama"]],["transformers","Transformers.js","Code","dev","https://github.com/huggingface/transformers.js",["إضافة نموذج لصفحة ويب","Add a model to a page","Sayfaya model ekle"]],["mlc","WebLLM SDK","Code","dev","https://github.com/mlc-ai/web-llm",["برمجة محادثة داخل المتصفّح","Build an in-browser chat","Tarayıcıda sohbet geliştir"]],["cost","AI Cost Calculator","Code","web","https://browserytools.com/tools/ai-cost-calculator",["تقدير تكلفة ربط تطبيق","Estimate API costs","API maliyetini tahmin et"]],["anything","AnythingLLM","Agent","desk","https://github.com/Mintplex-Labs/anything-llm",["مساعد يعتمد على ملفاتك","Chat with your files","Belgelerinle sohbet et"]],["langflow","Langflow","Agent","dev","https://docs.langflow.org/bundles-ollama",["تركيب مساعد بصريًا","Build a visual assistant","Görsel asistan akışı kur"]],["localai","LocalAI","Agent","dev","https://github.com/mudler/LocalAI",["خادم نماذج لتطبيقك","Run a local AI server","Yerel model sunucusu"]],["prompts","Prompt Library","Agent","web","https://browserytools.com/tools/prompt-library",["تنظيم طلباتك المفضّلة","Organize reusable prompts","İstemlerini düzenle"]],["machine","Teachable Machine","Learn","web","https://teachablemachine.withgoogle.com/",["تدريب نموذج بلا برمجة","Train without code","Kodsuz model eğit"]],["play","TensorFlow Playground","Learn","web","https://playground.tensorflow.org/",["فهم كيف يتعلّم النموذج","See how models learn","Model öğrenmesini izle"]],["orange","Orange Data Mining","Learn","desk","https://orangedatamining.com/",["تحليل بيانات بلا كود","Explore data without coding","Kodsuz veri analizi"]],["sklearn","scikit-learn","Learn","dev","https://scikit-learn.org/stable/",["اختبار دقّة نموذج","Measure model accuracy","Model doğruluğunu ölç"]],["course","Google ML Crash Course","Learn","web","https://developers.google.com/machine-learning/crash-course",["دروس تفاعلية في تعلّم الآلة","Study machine learning","Makine öğrenmesi dersleri"]],["depth","Depth Map","Design","web","https://browserytools.com/tools/depth-map",["تمييز القريب والبعيد","Estimate image depth","Görüntü derinliğini tahmin et"]],["tripo","TripoSR","Design","gpu","https://github.com/VAST-AI-Research/TripoSR",["مجسّم من صورة واحدة","Make a 3D object from a photo","Tek fotoğraftan 3B nesne"]],["trellis","TRELLIS","Design","heavy","https://github.com/microsoft/TRELLIS",["توليد أصل ثلاثي الأبعاد","Generate a 3D asset","3B varlık oluştur"]],["dezgo","Dezgo","Image","guest","https://dezgo.com/",["رسم بلا تسجيل","Draw without signing up","Kayıt olmadan çiz"],"https://dezgo.com/info/faq"],["chatgpt","ChatGPT Images","Image","quota","https://chatgpt.com/images/",["صورة من محادثة","Make an image in a chat","Sohbette görsel üret"],"https://help.openai.com/en/articles/11084440-images-in-chatgpt"],["bing","Bing Image Creator","Image","quota","https://www.bing.com/images/create",["تصميم خلفية للهاتف","Design a phone wallpaper","Telefon duvar kâğıdı tasarla"],"https://www.bing.com/images/create/help"],["gemini","Gemini","Image","quota","https://gemini.google.com/",["تحويل وصف إلى رسمة","Turn a description into art","Tarifi çizime dönüştür"],"https://support.google.com/gemini/answer/14286560"],["firepic","Adobe Firefly","Image","daily","https://firefly.adobe.com/",["صورة منتج باستوديو","Make a product photo","Ürün fotoğrafı oluştur"],"https://www.adobe.com/products/firefly/app.html"],["leo","Leonardo.Ai","Image","dailyPublic","https://app.leonardo.ai/",["رسم شخصية من خيالك","Illustrate an original character","Özgün karakter çiz"],"https://leonardo.ai/pricing"],["recraft","Recraft","Image","public","https://www.recraft.ai/ai-image-generator",["تجربة رسم أيقونة","Sketch a practice icon","Simge çizimi dene"],"https://www.recraft.ai/pricing"],["venice","Venice","Image","guest","https://venice.ai/ai-tools/ai-image-generator",["رسم مشهد طبيعي","Create a landscape","Doğa manzarası oluştur"],"https://venice.ai/blog/how-to-guide-venices-free-ai-image-generator"],["flow","Google Flow","Video","daily","https://labs.google/flow/",["تصوير مشهد من نص","Film a scene from text","Metinden sahne üret"],"https://support.google.com/flow/answer/16353333"],["photos","Google Photos","Video","daily","https://photos.google.com/",["تحريك صورة من ألبومك","Animate a photo from your library","Albümünden fotoğraf canlandır"],"https://support.google.com/photos/answer/16763021"],["pix","PixVerse","Video","daily","https://app.pixverse.ai/",["تحريك الغيوم في صورة","Animate clouds in a photo","Bulutları hareket ettir"],"https://docs.pixverse.ai/FAQ-PixVerse-App-1533e99bf35080888cb5effee85f8289"],["bingvid","Bing Video Creator","Video","quota","https://www.bing.com/images/create?ctype=video",["فيديو عمودي للهاتف","Make a vertical clip","Dikey klip üret"],"https://blogs.bing.com/search/2025/6/Introducing-Bing-Video-Creator/"],["meta","Meta AI Vibes","Video","quota","https://ai.meta.com/vibes/",["مشهد قصير بلا نشر","Try a clip without posting","Paylaşmadan klip dene"],"https://www.meta.com/help/artificial-intelligence/1289784569568088/"],["dream","Dreamina","Video","daily","https://dreamina.capcut.com/mobile-landing",["تحريك رسمة من هاتفك","Animate your drawing","Çizimini canlandır"],"https://dreamina.capcut.com/ai-video/free-image-to-video-generator-credits-faq"],["firevid","Adobe Firefly Video","Video","daily","https://www.adobe.com/products/firefly/app.html",["حركة كاميرا من وصف","Describe camera motion","Kamera hareketi tarif et"],"https://helpx.adobe.com/firefly/mobile/work-with-audio-and-video/work-with-video/generate-videos-using-text-prompts.html"],["runway","Runway","Video","once","https://app.runwayml.com/",["تجربة برصيد لمرة واحدة","Use a one-time balance","Tek seferlik krediyle dene"],"https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details"]];
+ const rows=[["bg0","BG0","Image","web","https://bg0.dev/",["إزالة خلفية صورة","Remove a background","Arka planı sil"]],["upscale","Image Upscaler","Image","web","https://browserytools.com/tools/image-upscaler",["تكبير الصورة للضعف","Double the resolution","Çözünürlüğü ikiye katla"]],["cutout","Object Cutout","Image","web","https://browserytools.com/tools/object-cutout",["قصّ عنصر من صورة","Isolate one object","Tek bir nesneyi ayır"]],["caption","Image Captioner","Image","web","https://browserytools.com/tools/image-captioner",["وصف الصور بالكلمات","Describe a photo","Görseli sözcüklerle anlat"]],["draw","Draw Things","Image","apple","https://drawthings.ai/",["رسم من وصف على أجهزة Apple","Generate on Apple devices","Apple cihazında görsel oluştur"]],["upscayl","Upscayl","Image","vulkan","https://github.com/upscayl/upscayl",["تحسين صور قديمة","Restore a low-resolution photo","Düşük çözünürlüklü fotoğrafı iyileştir"]],["krita","Krita AI Diffusion","Image","gpu","https://github.com/Acly/krita-ai-diffusion",["تعديل جزء من رسمة","Repaint a selection","Çizimin bir kısmını yenile"]],["comfy","ComfyUI","Image","gpu","https://github.com/Comfy-Org/ComfyUI",["توليد الصور بمراحل مرئية","Generate with visual steps","Görsel adımlarla resim üret"]],["rembg","rembg","Image","dev","https://github.com/danielgatis/rembg",["إزالة خلفيات دفعة واحدة","Remove backgrounds in batches","Arka planları toplu kaldır"]],["cam","WebGPU Video Background Removal","Video","webgpu","https://huggingface.co/spaces/Xenova/webgpu-video-background-removal",["عزل خلفية الكاميرا","Remove a camera background","Kamera arka planını ayır"]],["kden","Kdenlive","Video","desk","https://docs.kdenlive.org/en/effects_and_filters/speech_to_text.html",["كتابة ترجمة على الفيديو","Caption a video","Videoya altyazı ekle"]],["video2x","Video2X","Video","pcgpu","https://github.com/k4yt3x/video2x",["تحسين الدقة وسلاسة الحركة","Upscale and smooth motion","Videoyu büyüt ve hareketi yumuşat"]],["rvm","RVM Web","Video","dev","https://github.com/metiutek/rvm-web",["فصل شخص عن خلفية فيديو","Separate a person from video","Kişiyi video arka planından ayır"]],["wan","Wan 2.1","Video","heavy","https://github.com/Wan-Video/Wan2.1",["توليد فيديو من وصف","Make video from text","Metinden video üret"]],["ltx","LTX-Video","Video","heavy","https://github.com/Lightricks/LTX-Video",["تحريك صورة ثابتة","Animate a still image","Sabit resmi canlandır"]],["cog","CogVideoX","Video","heavy","https://github.com/zai-org/CogVideo",["تجربة مشهد قصير","Try a short scene","Kısa bir sahne oluştur"]],["transcribe","Whisper Web","Sound","web","https://huggingface.co/spaces/Xenova/whisper-web",["تفريغ تسجيل صوتي","Transcribe a recording","Ses kaydını yazıya dök"]],["audacity","Audacity + OpenVINO","Sound","win","https://www.audacityteam.org/download/openvino/",["تنظيف ضجيج التسجيل","Reduce recording noise","Kayıt gürültüsünü azalt"]],["uvr","Ultimate Vocal Remover","Sound","desktop","https://github.com/Anjok07/ultimatevocalremovergui",["فصل الغناء عن الموسيقى","Separate vocals and music","Vokali müzikten ayır"]],["piper","Piper","Sound","dev","https://github.com/OHF-Voice/piper1-gpl",["تحويل النص إلى صوت","Turn text into speech","Metni sese dönüştür"]],["whisper","Whisper","Sound","dev","https://github.com/openai/whisper",["تفريغ مقابلة على الكمبيوتر","Transcribe an interview locally","Röportajı bilgisayarda yazıya dök"]],["music","ACE-Step 1.5","Sound","gpu","https://github.com/ACE-Music/ACE-Step-1.5",["توليد لحن من وصف","Generate instrumental music","Tariften müzik üret"]],["gallery","Google AI Edge Gallery","Chat","mobile","https://github.com/google-ai-edge/gallery",["مساعد على هاتفك","An assistant on your phone","Telefonunda bir asistan"]],["webllm","WebLLM Chat","Chat","webgpu","https://chat.webllm.ai/",["محادثة داخل المتصفّح","Chat in your browser","Tarayıcıda sohbet"]],["jan","Jan","Chat","desk","https://jan.ai/",["كتابة مسوّدة محليًا","Draft a note locally","Yerel bir taslak yaz"]],["gptall","GPT4All","Chat","desk","https://github.com/nomic-ai/gpt4all",["أسئلة عن مجلد خاص","Ask about a local folder","Yerel bir klasöre soru sor"]],["ollama","Ollama","Chat","desk","https://ollama.com/download",["تشغيل نموذج على جهازك","Run a model on your machine","Cihazında bir model çalıştır"]],["llama","llama.cpp","Chat","dev","https://github.com/ggml-org/llama.cpp",["تشغيل نموذج من ملف","Run a model file","Model dosyası çalıştır"]],["scribe","Scribe OCR","Docs","web","https://scribeocr.com/",["استخراج نص من مسح ضوئي","Extract text from a scan","Taramadan metin çıkar"]],["translate","Browsery Translator","Docs","web","https://browserytools.com/tools/translator",["ترجمة فقرة في المتصفّح","Translate a paragraph","Paragraf çevir"]],["argos","Argos Translate","Docs","dev","https://github.com/argosopentech/argos-translate",["ترجمة بلا اتصال","Translate offline","Çevrimdışı çeviri"]],["libre","LibreTranslate","Docs","dev","https://github.com/LibreTranslate/LibreTranslate",["خدمة ترجمة خاصة","Host your own translator","Kendi çeviri hizmetini kur"]],["ocrmypdf","OCRmyPDF","Docs","dev","https://github.com/ocrmypdf/OCRmyPDF",["البحث في ملف مصوّر","Make a scan searchable","Taramayı aranabilir yap"]],["docling","Docling","Docs","dev","https://github.com/docling-project/docling",["تنظيم محتوى المستندات","Organize document content","Belge içeriğini düzenle"]],["paddle","PaddleOCR","Docs","dev","https://github.com/PaddlePaddle/PaddleOCR",["قراءة النصوص في الصور","Read text in photos","Fotoğraftaki yazıyı oku"]],["aider","Aider","Code","dev","https://aider.chat/docs/llms/ollama.html",["تعديل مشروع من الطرفية","Edit code in a terminal","Terminalde kod düzenle"]],["continue","Continue","Code","dev","https://docs.continue.dev/guides/ollama-guide",["فهم الكود داخل المحرّر","Explain code in the editor","Editörde kodu anla"]],["tabby","Tabby","Code","dev","https://github.com/TabbyML/tabby",["اقتراح تكملة للكود","Get code completions","Kod tamamlama"]],["transformers","Transformers.js","Code","dev","https://github.com/huggingface/transformers.js",["إضافة نموذج لصفحة ويب","Add a model to a page","Sayfaya model ekle"]],["mlc","WebLLM SDK","Code","dev","https://github.com/mlc-ai/web-llm",["برمجة محادثة داخل المتصفّح","Build an in-browser chat","Tarayıcıda sohbet geliştir"]],["cost","AI Cost Calculator","Code","web","https://browserytools.com/tools/ai-cost-calculator",["تقدير تكلفة ربط تطبيق","Estimate API costs","API maliyetini tahmin et"]],["anything","AnythingLLM","Agent","desk","https://github.com/Mintplex-Labs/anything-llm",["مساعد يعتمد على ملفاتك","Chat with your files","Belgelerinle sohbet et"]],["langflow","Langflow","Agent","dev","https://docs.langflow.org/bundles-ollama",["تركيب مساعد بصريًا","Build a visual assistant","Görsel asistan akışı kur"]],["localai","LocalAI","Agent","dev","https://github.com/mudler/LocalAI",["خادم نماذج لتطبيقك","Run a local AI server","Yerel model sunucusu"]],["prompts","Prompt Library","Agent","web","https://browserytools.com/tools/prompt-library",["تنظيم طلباتك المفضّلة","Organize reusable prompts","İstemlerini düzenle"]],["machine","Teachable Machine","Learn","web","https://teachablemachine.withgoogle.com/",["تدريب نموذج بلا برمجة","Train without code","Kodsuz model eğit"]],["play","TensorFlow Playground","Learn","web","https://playground.tensorflow.org/",["فهم كيف يتعلّم النموذج","See how models learn","Model öğrenmesini izle"]],["orange","Orange Data Mining","Learn","desk","https://orangedatamining.com/",["تحليل بيانات بلا كود","Explore data without coding","Kodsuz veri analizi"]],["sklearn","scikit-learn","Learn","dev","https://scikit-learn.org/stable/",["اختبار دقّة نموذج","Measure model accuracy","Model doğruluğunu ölç"]],["course","Google ML Crash Course","Learn","web","https://developers.google.com/machine-learning/crash-course",["دروس تفاعلية في تعلّم الآلة","Study machine learning","Makine öğrenmesi dersleri"]],["depth","Depth Map","Design","web","https://browserytools.com/tools/depth-map",["تمييز القريب والبعيد","Estimate image depth","Görüntü derinliğini tahmin et"]],["tripo","TripoSR","Design","gpu","https://github.com/VAST-AI-Research/TripoSR",["مجسّم من صورة واحدة","Make a 3D object from a photo","Tek fotoğraftan 3B nesne"]],["trellis","TRELLIS","Design","heavy","https://github.com/microsoft/TRELLIS",["توليد أصل ثلاثي الأبعاد","Generate a 3D asset","3B varlık oluştur"]],["dezgo","Dezgo","Image","guest","https://dezgo.com/",["رسم بلا تسجيل","Draw without signing up","Kayıt olmadan çiz"],"https://dezgo.com/info/faq"],["chatgpt","ChatGPT Images","Image","quota","https://chatgpt.com/images/",["صورة من محادثة","Make an image in a chat","Sohbette görsel üret"],"https://help.openai.com/en/articles/11084440-images-in-chatgpt"],["bing","Bing Image Creator","Image","quota","https://www.bing.com/images/create",["تصميم خلفية للهاتف","Design a phone wallpaper","Telefon duvar kâğıdı tasarla"],"https://www.bing.com/images/create/help"],["gemini","Gemini","Image","quota","https://gemini.google.com/",["تحويل وصف إلى رسمة","Turn a description into art","Tarifi çizime dönüştür"],"https://support.google.com/gemini/answer/14286560"],["firepic","Adobe Firefly","Image","daily","https://firefly.adobe.com/",["صورة منتج باستوديو","Make a product photo","Ürün fotoğrafı oluştur"],"https://www.adobe.com/products/firefly/app.html"],["leo","Leonardo.Ai","Image","dailyPublic","https://app.leonardo.ai/",["رسم شخصية من خيالك","Illustrate an original character","Özgün karakter çiz"],"https://leonardo.ai/pricing"],["recraft","Recraft","Image","public","https://www.recraft.ai/ai-image-generator",["تجربة رسم أيقونة","Sketch a practice icon","Simge çizimi dene"],"https://www.recraft.ai/pricing"],["venice","Venice","Image","guest","https://venice.ai/ai-tools/ai-image-generator",["رسم مشهد طبيعي","Create a landscape","Doğa manzarası oluştur"],"https://venice.ai/blog/how-to-guide-venices-free-ai-image-generator"],["flow","Google Flow","Video","daily","https://labs.google/flow/",["تصوير مشهد من نص","Film a scene from text","Metinden sahne üret"],"https://support.google.com/flow/answer/16353333"],["photos","Google Photos","Video","daily","https://photos.google.com/",["تحريك صورة من ألبومك","Animate a photo from your library","Albümünden fotoğraf canlandır"],"https://support.google.com/photos/answer/16763021"],["pix","PixVerse","Video","daily","https://app.pixverse.ai/",["تحريك الغيوم في صورة","Animate clouds in a photo","Bulutları hareket ettir"],"https://docs.pixverse.ai/FAQ-PixVerse-App-1533e99bf35080888cb5effee85f8289"],["bingvid","Bing Video Creator","Video","quota","https://blogs.bing.com/search/2025/6/Introducing-Bing-Video-Creator/",["فيديو عمودي للهاتف","Make a vertical clip","Dikey klip üret"],"https://blogs.bing.com/search/2025/6/Introducing-Bing-Video-Creator/"],["meta","Meta AI Vibes","Video","quota","https://ai.meta.com/vibes/",["مشهد قصير بلا نشر","Try a clip without posting","Paylaşmadan klip dene"],"https://www.meta.com/help/artificial-intelligence/1289784569568088/"],["dream","Dreamina","Video","daily","https://dreamina.capcut.com/mobile-landing",["تحريك رسمة من هاتفك","Animate your drawing","Çizimini canlandır"],"https://dreamina.capcut.com/ai-video/free-image-to-video-generator-credits-faq"],["firevid","Adobe Firefly Video","Video","daily","https://www.adobe.com/products/firefly/app.html",["حركة كاميرا من وصف","Describe camera motion","Kamera hareketi tarif et"],"https://helpx.adobe.com/firefly/mobile/work-with-audio-and-video/work-with-video/generate-videos-using-text-prompts.html"],["runway","Runway","Video","once","https://app.runwayml.com/",["تجربة برصيد لمرة واحدة","Use a one-time balance","Tek seferlik krediyle dene"],"https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details"]];
  const lang=document.documentElement.lang,slot=["ar","en","tr"].indexOf(lang);
  const t=(...options)=>options[slot];
  const box=$("aiFinder"),title=$("tools").querySelector("h1"),voice=window.markTexts[lang];
@@ -121,11 +121,263 @@
   try{await navigator.clipboard.writeText(value);out.textContent=t("تم النسخ","Copied","Kopyalandı");}
   catch{const input=document.createElement("textarea");input.value=value;input.dir=dir;input.readOnly=true;input.setAttribute("aria-label",t("حدّد النص وانسخه","Select text to copy","Metni seç ve kopyala"));out.replaceChildren(input);input.focus();input.select();}
  }
+  // The simulated action is a practice task, not a vendor UI or an API call.
+ const practiceTasks={
+ bg0:["افصل المنتج","Isolate product","Ürünü ayır"],upscale:["كبّر 2×","Upscale 2×","2× büyüt"],cutout:["حدّد الغرض","Select object","Nesneyi seç"],caption:["ولّد الوصف","Generate caption","Açıklama üret"],draw:["ارسم الفنجان","Draw the cup","Fincan çiz"],upscayl:["اختر مجلد النتائج","Choose output folder","Çıktı klasörü seç"],krita:["لوّن التحديد","Paint selection","Seçimi boya"],comfy:["شغّل المثال","Run example","Örneği çalıştır"],rembg:["عالج المجلّد","Process folder","Klasörü işle"],
+ cam:["جرّب العزل","Try masking","Maske dene"],kden:["حوّل الكلام إلى نص","Speech to text","Yazıya dök"],video2x:["حسّن الدقّة","Upscale","Çözünürlüğü artır"],rvm:["اعزل الخلفية","Remove background","Arka planı sil"],wan:["حرّك القطرة","Animate the drop","Damlayı canlandır"],ltx:["حرّك الأوراق","Move the leaves","Yaprakları oynat"],cog:["حرّك الزورق","Animate the boat","Tekneyi oynat"],
+ transcribe:["اختر نموذجًا متعدد اللغات","Multilingual model","Çok dilli model"],audacity:["خفّف الضجيج","Reduce noise","Gürültüyü azalt"],uvr:["افصل الصوت","Separate vocals","Sesi ayır"],piper:["انطق الجملة","Speak the line","Cümleyi seslendir"],whisper:["فرّغ المقابلة","Transcribe interview","Görüşmeyi yaz"],music:["ولّد لحن بيانو","Create piano music","Piyano müziği üret"],
+ gallery:["اطلب خطة اليوم","Plan my day","Günümü planla"],webllm:["اطلب تعريفًا","Ask for a definition","Tanım iste"],jan:["لطّف الأسلوب","Soften the tone","Üslubu yumuşat"],gptall:["ابحث في المستند","Search document","Belgelerde ara"],ollama:["لخّص بسطرين","Sum up in 2 lines","2 satırda özetle"],llama:["قارن المصطلحين","Compare terms","Terimleri karşılaştır"],
+ scribe:["استخرج النص","Extract text","Metni çıkar"],translate:["ترجم الجملة","Translate sentence","Cümleyi çevir"],argos:["ترجم العنوان","Translate title","Başlığı çevir"],libre:["ترجم محليًا","Translate locally","Yerel çeviri"],ocrmypdf:["فعّل البحث في الملف","Make PDF searchable","Aranabilir PDF yap"],docling:["حوّل الصفحة","Convert page","Sayfayı dönüştür"],paddle:["اقرأ اللافتة","Read sign","Tabelayı oku"],
+ aider:["عدّل العنوان","Change heading","Başlığı değiştir"],continue:["اشرح الدالة","Explain function","İşlevi açıkla"],tabby:["أكمل دالة الجمع","Complete sum","Toplamayı tamamla"],transformers:["صنّف الجملتين","Classify both","İki cümleyi sınıfla"],mlc:["أضف مؤشّرًا","Add indicator","Gösterge ekle"],cost:["ضاعف طول الرد","Double output","Yanıtı ikiye katla"],
+ anything:["اسأل عن الملف","Ask about file","Dosyaya dair sor"],langflow:["اربط النموذج","Connect model","Modeli bağla"],localai:["أرسل سؤالاً محليًا","Ask locally","Yerel soru sor"],prompts:["احفظ القالب","Save template","Şablonu kaydet"],
+ machine:["درّب النموذج","Train model","Modeli eğit"],play:["غيّر عدد الطبقات","Change layers","Katmanları değiştir"],orange:["بدّل المحاور","Switch axes","Eksenleri değiştir"],sklearn:["اختبر النموذج","Test model","Modeli test et"],course:["غيّر الميل","Adjust slope","Eğimi değiştir"],
+ depth:["اعرض خريطة العمق","View depth map","Derinlik haritası"],tripo:["دوّر المجسّم","Rotate object","Nesneyi döndür"],trellis:["افتح المعاينة","Preview model","Modeli önizle"]
+ };
+ const practiceLead={
+ dezgo:["اختر تحويل نص إلى صورة","Choose text to image","Metinden görseli seç"],
+ chatgpt:["اضغط حقل وصف الصورة","Tap the image description","Görsel tarifi alanına dokun"],
+ bing:["المس خانة الوصف","Tap the prompt field","İstem alanına dokun"],
+ gemini:["المس خانة المحادثة","Tap the chat field","Sohbet alanına dokun"],
+ firepic:["حدّد زر الحصول على التطبيق","Find the app button","Uygulama düğmesini bul"],
+ leo:["اختر الصور","Select images","Görseli seç"],
+ recraft:["حدّد مدخل الاستوديو","Find the studio","Stüdyoyu bul"],
+ venice:["المس خانة الوصف","Tap the prompt field","İstem alanına dokun"],
+ flow:["ابدأ مشروعًا","Start a project","Proje başlat"],
+ photos:["حدّد زر التطبيق","Find the app button","Uygulama düğmesini bul"],
+ pix:["اختر تحويل صورة إلى فيديو","Choose image to video","Görselden videoyu seç"],
+ bingvid:["افتح قائمة التطبيقات","Open the apps menu","Uygulama menüsünü aç"],
+ meta:["ابدأ إنشاء مقطع","Start creating a clip","Klip oluşturmaya başla"],
+ dream:["حدّد خيار الدخول فقط","Find a sign-in option","Giriş seçeneğini bul"],
+ firevid:["اختر توليد فيديو","Choose video generation","Video üretimini seç"],
+ runway:["اختر تحريك الصورة","Animate the image","Görseli canlandır"]
+ };
+ const practiceChecks={
+  Image:["راجع التفاصيل","Check details","Ayrıntıları incele"],Video:["راجع الحركة","Check motion","Hareketi incele"],Sound:["راجع الوضوح","Check clarity","Netliği kontrol et"],Chat:["تحقّق من الجواب","Verify response","Yanıtı doğrula"],Docs:["طابق مع الأصل","Compare to original","Aslıyla karşılaştır"],Code:["اختبر النتيجة","Test result","Sonucu test et"],Agent:["راجع الصلاحيات","Check access","İzinleri incele"],Learn:["قارن التجربتين","Compare tests","Denemeleri karşılaştır"],Design:["افحص الحواف","Inspect edges","Kenarları incele"]
+ };
+
+ // Choices are local exercises. Never run a paid or public action.
+ const chooseFree=t("اختر المحاولة المجانية فقط","Choose only a free attempt","Yalnızca ücretsiz denemeyi seç");
+ const freeChoice=[chooseFree,t("ضمن المجاني","Free quota","Ücretsiz hak"),t("شراء رصيد","Buy credits","Kredi al")];
+ const imageChoice=[t("اختر نوع النتيجة","Pick the output type","Çıktı türünü seç"),groups.Image[1],groups.Video[1]];
+ const photoVideo=[t("حرّك صورة موجودة","Animate an existing image","Bir fotoğrafı canlandır"),t("صورة لفيديو","Photo to video","Resimden video"),t("نص لفيديو","Text to video","Metinden video")];
+ const options={
+  dezgo:freeChoice,chatgpt:imageChoice,bing:freeChoice,gemini:imageChoice,firepic:imageChoice,
+  leo:[t("قلّل عدد النتائج","Limit the number of outputs","Sonuç sayısını azalt"),"1","4"],
+  recraft:[t("للتدريب اختر رسمًا بسيطًا","Pick a simple drawing style","Basit çizim stilini seç"),t("أيقونة","Icon","Simge"),t("صورة واقعية","Photo","Fotoğraf")],
+  venice:[t("جرّب من دون اشتراك","Practise without a subscription","Abone olmadan dene"),t("زائر","Guest","Misafir"),t("اشتراك","Subscribe","Abone ol")],
+  flow:[t("ابدأ من وصف مكتوب","Start with a written prompt","Yazılı bir tarifle başla"),photoVideo[2],photoVideo[1]],
+  photos:photoVideo,
+  pix:[t("اختر صورتك قبل كتابة الحركة","Choose your picture before describing motion","Hareketi anlatmadan önce fotoğraf seç"),t("صورة السماء","Sky photo","Gökyüzü"),t("ملف صوت","Audio file","Ses dosyası")],
+  bingvid:[t("اختر العادي إذا كان مجّانيًا","Choose standard if free","Ücretsizse standart hızı seç"),t("عادي","Standard","Standart"),t("سريع","Fast","Hızlı")],
+  meta:[t("احتفظ بالفيديو على جهازك","Keep the clip on your device","Videoyu cihazında tut"),t("حفظ","Save","Kaydet"),t("نشر","Post","Paylaş")],
+  dream:photoVideo,
+  firevid:[t("اختر المقاس الطولي للهاتف","Select portrait for a phone","Telefon için dikey oranı seç"),"9:16","16:9"],
+  runway:[t("اختر مصدر البخار في التمرين","Pick the subject for the steam effect","Buhar efekti için bir konu seç"),t("فنجان","Cup","Fincan"),t("شجرة","Tree","Ağaç")]
+ };
+
+ // Tiny original illustrations make the example easy to recognise without
+ // submitting it to a model. Motion stops after the demonstration.
+ function sketch(id){
+  const cup='<rect x="20" y="12" width="130" height="80" rx="4" fill="#e0f3ff"/><path d="M86 12v80M20 51h130" stroke="#fff" stroke-width="5"/><path d="M162 55h18a13 13 0 0 1 0 26h-18" stroke="#214eb2" stroke-width="8" fill="none"/><path d="M100 45h70v29q0 21-24 21h-21q-25 0-25-21Z" fill="#2659c5"/><ellipse cx="135" cy="45" rx="35" ry="6" fill="#563726" stroke="#b8dbff" stroke-width="3"/>';
+  const hills='<circle cx="188" cy="28" r="17" fill="#fff3bd"/><path fill="#62739a" d="M0 87 58 14l28 27 19-20 41 34 19-7 75 25v40H0Z"/><path fill="#324772" d="M0 105 140 44l24 22 32-28 44 40v32H0Z"/>';
+  const water='<path fill="#5294cb" d="M0 75h240v35H0z"/><path stroke="#b4e0ff" stroke-width="2" d="M25 88h55m90-2h46M74 98h67"/>';
+  const clouds='<path class="tpEast" fill="#fff" d="M26 27a10 10 0 0 1 13-9 18 18 0 0 1 33 3 11 11 0 1 1 4 19H37a12 12 0 0 1-11-13ZM136 48a11 11 0 0 1 14-13 16 16 0 0 1 31 3 10 10 0 0 1 3 20h-39Z"/>';
+  const lantern='<path d="M120 0v23m-27 11 27-15 27 15v5H93zM93 81h54v6H93z" fill="#622e37" stroke="#562b32" stroke-width="4"/><rect x="100" y="40" height="40" width="40" rx="4" fill="#ffd05c"/><rect x="113" y="45" width="14" height="30" rx="6" fill="#fff6be"/>';
+  const bloom='<path d="M120 76v34" stroke="#38558a" stroke-width="6"/>'+[0,60,120,180,240,300].map(a=>'<ellipse cx="120" cy="41" rx="12" ry="20" fill="#ffcf48" transform="rotate('+a+' 120 65)"/>').join("")+'<circle cx="120" cy="65" r="12" fill="#cf6c26"/>';
+  const art={
+   dezgo:hills+'<path fill="#efd8ad" d="M76 50h83v45H76z"/><path fill="#a85336" d="M65 50 116 18l54 32Z"/><path fill="#59445b" d="M86 60h17v17H86zM126 61h21v34h-21z"/><path d="M34 93V60m160 40V68" stroke="#432e36" stroke-width="6"/><g fill="#62664b"><ellipse cx="35" cy="50" rx="24" ry="32"/><ellipse cx="194" cy="58" rx="21" ry="27"/></g>',
+   chatgpt:cup,bing:hills+water,gemini:'<path fill="#b97552" d="M0 8h66v100H0zM180 0h60v110h-60z"/><path fill="#72405c" d="M14 110V70a17 17 0 0 1 34 0v40zm183 0V58a15 15 0 0 1 30 0v52z"/>'+lantern,
+   firepic:'<ellipse cx="120" cy="98" rx="93" ry="10" fill="#fff"/><rect x="86" y="34" width="68" height="64" rx="10" fill="#faf5ed" fill-opacity=".8" stroke="white" stroke-width="3"/><path d="M92 62h56v29H92z" fill="#e6a969"/><path fill="#455487" d="M104 13h32v21h-32z"/>',
+   leo:'<path d="M17 88 84 70l71 13 61-12 19 28-90 9-70-15-58 14Z" fill="#ffe29d"/><path d="M121 35 91 91l30-14 29 14Z" fill="#fff"/><circle cx="120" cy="40" r="19" fill="#ffdcb3"/><path d="m77 30 65-26 21 26Z" fill="#2459c5"/><path stroke="#263962" stroke-width="5" d="M115 40h4m9 0h4"/>',
+   recraft:'<path d="M0 0h240v110H0z" fill="white"/><path d="M119 97Q90 77 46 82V15q42-5 73 16Z" fill="#305cca"/><path d="M121 97q29-20 73-15V15q-42-5-73 16Z" fill="#ffac55"/>',
+   venice:hills+'<path fill="#c7f2ff" d="M94 30h38l10 52H85Z"/>'+water,
+   flow:hills+water+'<g class="tpEast"><path fill="#fff" d="M48 62h78l-24 21H68Z"/><path d="m75 62 17-26 8 26" fill="#ffbf6a"/></g>',
+   photos:'<g class="tpZoom">'+bloom+'</g>',pix:hills+clouds,
+   bingvid:bloom+'<path class="tpLand" d="M119 32Q90 3 95 27q-4 17 24 13 28 4 24-13 5-24-24 5" fill="#185de9"/>',
+   meta:hills+'<g class="tpUp"><path fill="#f87930" d="M99 37a22 22 0 1 1 44 0l-17 28h-11Z"/><path d="M114 69h14v9h-14z" fill="#834238"/></g>',
+   dream:'<path fill="#458ed2" d="M0 0h240v110H0z"/><g class="tpEast" fill="#ffb435"><path d="m86 59-31-21v42z"/><ellipse cx="111" cy="59" rx="33" ry="21"/><circle cx="129" cy="55" r="4" fill="#25264b"/></g><g class="tpUp" fill="none" stroke="#fff"><circle cx="165" cy="47" r="5"/><circle cx="178" cy="36" r="9"/></g>',
+   firevid:'<g class="tpZoom"><path fill="#1e2d4c" d="M0 0h240v110H0z"/><path d="m0 0 80 25v58L0 110m240 0-80-27V25l80-25" fill="#584356"/>'+lantern+'</g>',
+   runway:cup+'<path class="tpUp" d="M120 39q-9-6 0-13t0-13m19 26q-9-6 0-13t0-13" fill="none" stroke="#91aed6" stroke-width="4"/>'
+  };
+  return '<svg class="tpSketch" viewBox="0 0 240 110" aria-hidden="true"><defs><linearGradient id="tpSky" x2="0" y2="1"><stop stop-color="#7bbbef"/><stop offset="1" stop-color="#ffd7a5"/></linearGradient></defs><rect width="240" height="110" fill="url(#tpSky)"/>'+(art[id]||clouds)+'</svg>';
+ }
+
+ // Frames are indexed by narration part, with optional intermediate taps.
+ const shots={"upscayl":[["upscayl-0-0","upscayl-0-1"],[],[]],"krita":[["krita-0-0","krita-0-1"],[],[]],"comfy":[["comfy-0-0","comfy-0-1"],[],[]],"rembg":[["rembg-0-0","rembg-0-1"],[],[]],"video2x":[["video2x-0-0","video2x-0-1"],[],[]],"rvm":[["rvm-0-0","rvm-0-1"],[],[]],"wan":[["wan-0-0","wan-0-1"],[],[]],"ltx":[["ltx-0-0","ltx-0-1"],[],[]],"cog":[["cog-0-0","cog-0-1"],[],[]],"uvr":[["uvr-0-0","uvr-0-1"],[],[]],"piper":[["piper-0-0"],[],[]],"whisper":[["whisper-0-0","whisper-0-1"],[],[]],"music":[["music-0-0","music-0-1"],[],[]],"gallery":[["gallery-0-0","gallery-0-1"],[],[]],"gptall":[["gptall-0-0","gptall-0-1"],[],[]],"llama":[["llama-0-0","llama-0-1"],[],[]],"argos":[["argos-0-0","argos-0-1"],[],[]],"libre":[["libre-0-0","libre-0-1"],[],[]],"ocrmypdf":[["ocrmypdf-0-0","ocrmypdf-0-1"],[],[]],"docling":[["docling-0-0","docling-0-1"],[],[]],"paddle":[["paddle-0-0","paddle-0-1"],[],[]],"tabby":[["tabby-0-0","tabby-0-1"],[],[]],"transformers":[["transformers-0-0","transformers-0-1"],[],[]],"mlc":[["mlc-0-0","mlc-0-1"],[],[]],"anything":[["anything-0-0","anything-0-1"],[],[]],"localai":[["localai-0-0","localai-0-1"],[],[]],"tripo":[["tripo-0-0","tripo-0-1"],[],[]],"trellis":[["trellis-0-0","trellis-0-1"],[],[]],"bg0":[["bg0-0-0"],[],[]],"upscale":[["upscale-0-0"],[],[]],"cutout":[["cutout-0-0"],[],[]],"caption":[["caption-0-0"],[],[]],"depth":[["depth-0-0"],[],[]],"draw":[["draw-0-0"],[],[]],"cam":[["cam-0-0"],[],[]],"transcribe":[["transcribe-0-0"],[],[]],"kden":[["kden-0-0"],[],[]],"audacity":[["audacity-0-0"],[],[]],"webllm":[["webllm-0-0"],[],[]],"jan":[["jan-0-0"],[],[]],"ollama":[["ollama-0-0"],[],[]],"scribe":[["scribe-0-0"],[],[]],"translate":[["translate-0-0"],[],[]],"aider":[["aider-0-0"],[],[]],"continue":[["continue-0-0"],[],[]],"cost":[["cost-0-0"],[],[]],"prompts":[["prompts-0-0"],[],[]],"langflow":[["langflow-0-0"],[],[]],"machine":[["machine-0-0"],[],[]],"play":[["play-0-0"],[],[]],"orange":[["orange-0-0"],[],[]],"sklearn":[["sklearn-0-0"],[],[]],"course":[["course-0-0"],[],[]],"dezgo":[["dezgo-0-0"],["dezgo-1-0"],[]],"chatgpt":[["chatgpt-0-0"],[],["chatgpt-2-0"]],"bing":[["bing-0-0"],[],["bing-2-0"]],"gemini":[["gemini-0-0"],[],["gemini-2-0"]],"firepic":[["firepic-0-0"],["firepic-1-0"],["firepic-2-0"]],"leo":[["leo-0-0"],["leo-1-0"],["leo-2-0"]],"recraft":[["recraft-0-0"],["recraft-1-0"],["recraft-2-0"]],"venice":[["venice-0-0"],[],["venice-2-0"]],"flow":[["flow-0-0"],[],[]],"photos":[["photos-0-0"],[],["photos-2-0"]],"pix":[["pix-0-0"],[],["pix-2-0"]],"meta":[["meta-0-0"],[],[]],"dream":[["dream-0-0"],[],[]],"firevid":[["firevid-0-0"],[],["firevid-2-0"]],"runway":[["runway-0-0"],[],["runway-2-0"]],"bingvid":[["bingvid-0-0","bingvid-0-1"],["bingvid-1-0"],["bingvid-2-0"]]};
+ let album,albumRequest,practice;
+ async function pictures(){
+  if(window.markPictures)return window.markPictures;
+  if(location.protocol==="file:")return {};
+  if(!albumRequest)albumRequest=fetch("./screens.json").then(r=>{if(!r.ok)throw Error("screens");return r.json()});
+  try{return await albumRequest}catch{albumRequest=null;return {}}
+ }
+ const tapText=t("اضغط داخل الإطار الأزرق","Tap inside the blue frame","Mavi çerçeveye dokun");
+ const again=t("أعد التدريب","Try again","Tekrar dene");
+ const previous=t("الخطوة السابقة","Previous step","Önceki adım");
+ const repeat=t("اسمع الخطوة","Hear this step","Adımı dinle");
+ const safe=t("تدريب داخل مارك فقط. لا نرسل طلبًا ولا نخصم رصيدًا.","Practice only. No requests sent or credits used.","Yalnızca alıştırma. İstek gönderilmez, kredi harcanmaz.");
+ const preview=t("مثال توضيحي","Sample preview","Örnek önizleme");
+ const saveIt=t("احفظ نسخة","Save a copy","Kopyasını kaydet");
+ const typeIt=t("أدخل الوصف","Insert prompt","İstemi gir");
+ const generate=t("توليد","Generate","Üret");
+ function mountPractice([id,name,category,,,goals,source]){
+  const keys=lessonKeys(id),root=$("tpPractice");
+  const nextMark=t("شغّل مارك","Play Mark","Mark’ı dinle");
+  const stopMark=t("أوقف الصوت","Turn voice off","Sesi kapat");
+  const title=t("جرّب على الشاشة","Try it on screen","Ekranda dene");
+  const demo=t("محاكاة","Simulation","Simülasyon");
+  const siteShot=t("لقطة موقع بعرض هاتف","Mobile web capture","Mobil web görüntüsü");
+  const storeShot=t("لقطة من الناشر","Publisher capture","Yayıncı görüntüsü");
+  const done=t("أكملت التدريب","Practice complete","Alıştırma tamamlandı");
+  const watch=t("تابع مع مارك أو اضغط بنفسك","Follow Mark or tap to practise","Mark’ı izle veya dokun");
+  const focusText=t("جرّب داخل الإطار المضيء","Try the highlighted area","İşaretli alana dokun");
+  const loadText=t("تجهيز الصور","Loading images","Görseller yükleniyor");
+  const labels=[stepLabel[0],source?(id==="photos"?t("اختر صورة","Select","Fotoğraf"):t("الوصف","Prompt","İstem")):stepLabel[1],t("النتيجة","Result","Sonuç")];
+  root.innerHTML=`<div class="tpHead"><strong>${title}</strong><button type="button" id="tpSound" aria-pressed="false">${symbol("playVoice")}<span>${nextMark}</span></button></div>
+   <div id="tpFollow"><div class="tpRail">${labels.map((s,i)=>`<button type="button" data-tp-jump="${i}"><b>${i+1}</b>${s}</button>`).join("")}</div>
+    <div class="tpLine"><small id="tpSource"></small><bdi id="tpIndex" dir="ltr"></bdi></div>
+    <div id="tpStage"><div id="tpCanvas"></div><button type="button" id="tpOther" hidden></button><button type="button" id="tpHit" hidden></button></div>
+    <div id="tpHint" role="status" aria-atomic="true"></div></div>
+   <div class="tpBar"><button id="tpPrev" type="button" aria-label="${previous}">${icon("back")}</button>
+   <button id="tpReplay" type="button">${symbol("playVoice")} ${repeat}</button>
+   <button id="tpReset" type="button" aria-label="${again}" title="${again}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></i></button></div>
+   <small class="tpSafe">${safe} ${t("قد تختلف الأزرار حسب الإصدار واللغة.","Buttons may vary by version and language.","Düğmeler sürüm ve dile göre değişebilir.")}</small>`;
+  const other=$("tpOther"),stage=$("tpStage"),canvas=$("tpCanvas"),hit=$("tpHit"),hint=$("tpHint"),sound=$("tpSound"),follow=$("tpFollow");
+  const steps=[...root.parentNode.querySelectorAll(".tdStep")];
+  const rails=[...root.querySelectorAll("[data-tp-jump]")];
+  let part=0,sub=0,voiced=false,auto=false,finished=false,requested=false,seq=0,deck;
+  function prepare(){
+   deck=shots[id].map(list=>list.filter(key=>album?.[key]).map(key=>({key})));
+   if(!deck[0].length)deck[0].push({type:"open"});
+   deck[1].push({type:"task"});
+   // The publisher's final button may already be a download, not a generation.
+   const finalButton=["photos","runway","pix"].includes(id);
+   if(source&&(!deck[2].length||finalButton))deck[2].unshift({type:"create"});
+   if(id==="firevid"&&deck[2][0]?.key)deck[2].push({type:"create"});
+   if(id==="meta")deck[2].push({type:"choice"});
+   else if(id==="firevid")deck[2].splice(deck[2][0]?.key?1:0,0,{type:"choice"});
+   else if(["bing","leo"].includes(id))deck[2].unshift({type:"choice"});
+   else if(options[id])deck[0].push({type:"choice"});
+   if(!finalButton&&id!=="meta")deck[2].push({type:"check"});
+  }
+  function setSound(on){
+   voiced=on;sound.setAttribute("aria-pressed",String(on));sound.lastElementChild.textContent=on?stopMark:nextMark;
+  }
+  function promptHint(label,main){
+   hint.replaceChildren(document.createTextNode(main));
+   if(label){const b=document.createElement("bdi");b.textContent=label;hint.append(" ",b)}
+  }
+  function frame(){
+   const ticket=++seq;
+   stage.classList.remove("tpMiss");
+   root.dataset.part=part;root.dataset.frame=sub;root.dataset.done=String(finished);
+   rails.forEach((b,i)=>{
+    if(i===part&&!finished)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+    steps[i].classList.toggle("tpActive",i===part&&!finished);
+   });
+   $("tpPrev").disabled=!part&&!sub&&!finished;
+   const item=deck[part][sub],picture=album?.[item.key],real=picture&&!finished;
+   $("tpIndex").textContent=finished?"3 / 3":(part+1)+" / 3"+(deck[part].length>1?"  ·  "+(sub+1)+"/"+deck[part].length:"");
+   hit.className=real?"tpSpot":"tpAction";hit.style.cssText="";hit.disabled=false;
+   canvas.replaceChildren();hit.hidden=false;stage.dataset.screen=finished?"finished":item.key||item.type;
+   other.hidden=true;
+   if(!album&&!finished){
+    hit.hidden=true;$("tpSource").textContent=loadText;promptHint("",watch);canvas.textContent=loadText;return;
+   }
+   if(real){
+    const [data,x,y,w,h,label,kind]=picture;
+    $("tpSource").textContent=kind==="app"?storeShot:siteShot;
+    const img=document.createElement("img");
+    img.alt=name+" · "+label;img.width=390;img.height=310;
+    img.onload=()=>{if(ticket===seq)stage.removeAttribute("aria-busy")};
+    img.onerror=()=>{if(ticket!==seq)return;delete album[item.key];prepare();sub=0;frame()};
+    stage.setAttribute("aria-busy","true");img.src="data:image/jpeg;base64,"+data;canvas.append(img);
+    hit.textContent="";hit.setAttribute("aria-label",tapText+" · "+label);
+    hit.style.cssText=`--x:${100*x/390}%;--y:${100*y/310}%;--w:${100*w/390}%;--h:${100*h/310}%`;
+    const lead=kind==="topic"?t("حدّد عنوان القسم","Find the heading","Başlığı bul"):
+     label==="Readme"?t("افتح دليل المشروع","Open the project guide","Proje rehberini aç"):
+     part===0&&id==="bingvid"&&sub?t("اختر منشئ الفيديو","Choose Video Creator","Video Creator’ı seç"):
+     part===0&&practiceLead[id]?practiceLead[id][slot]:
+     part===1?t("حدّد خانة الوصف","Find the prompt field","İstem alanını bul"):
+     label==="Download"?t("ابحث عن التنزيل","Find download","İndirmeyi bul"):
+     label==="Save"?t("حدّد زر الحفظ","Find save","Kaydet düğmesini bul"):
+     label==="Aspect ratio"?t("حدّد أبعاد الفيديو","Find the aspect ratio","En boy oranını bul"):
+     part===2?t("بعد التأكد من المجاني اضغط","If free, tap","Ücretsizse dokun"):tapText;
+    promptHint(label,lead);
+   }else{
+    stage.removeAttribute("aria-busy");$("tpSource").textContent=demo;
+    const action=item.type;
+    const pick=action==="choice"&&!finished?options[id]:null;
+    if(pick){other.hidden=false;other.textContent=pick[2];stage.dataset.side=id.charCodeAt(1)%2?"left":"right"}
+    const complete=finished,inspect=action==="check",create=action==="create";
+    const label=pick?pick[1]:complete?again:inspect?(source?(id==="recraft"?t("افحص الوضوح","Check clarity","Netliği incele"):saveIt):practiceChecks[category][slot]):create?(id==="dezgo"?"Run":generate):
+     action==="open"?stepLabel[0]:source?(id==="photos"?t("اختر الوردة","Select flower","Çiçeği seç"):typeIt):practiceTasks[id][slot];
+    hit.textContent=label;hit.setAttribute("aria-label",demo+" · "+label);
+    const scene=source&&(inspect||complete||(pick&&["pix","meta","runway"].includes(id))||(id==="photos"&&action==="task"));
+    const sentence=pick?pick[0]:complete?done:inspect?voice[keys[2]]:create?t("تأكّد أن المحاولة مجانية قبل المتابعة.","Check that the attempt is free before continuing.","Devam etmeden önce ücretsiz olduğundan emin ol."):action==="open"?goals[slot]:example(id);
+    canvas.innerHTML=`<div class="tpMock">${scene?sketch(id):`<span class="tpMark">${badge(id)}<bdi>${name}</bdi></span>`}<span></span></div>`;
+    canvas.firstElementChild.lastElementChild.textContent=scene&&!complete&&!pick?preview:sentence;
+    promptHint("",complete?done:pick?tapText:inspect&&source?t("هذه معاينة مرسومة للتدريب","Illustrated practice preview","Alıştırma için örnek çizim"):create?tapText:action==="open"?tapText:source&&id!=="photos"?t("جرّب إدخال المثال الجاهز","Try the sample prompt","Hazır istemi dene"):tapText);
+   }
+  }
+  function speak(){
+   auto=false;
+   requested=true;
+   try{window.markTools.play?.(keys[part],steps[part])}finally{requested=false}
+  }
+  function move(i,j=0,read=voiced){
+   auto=false;finished=false;part=i;sub=j;frame();
+   if(read)speak();
+  }
+  function guided(key,el,all){
+   const i=keys.indexOf(key);
+   if(i<0||steps[i]!==el)return el;
+   setSound(true);
+   if(!requested){auto=all;part=i;sub=0;finished=false;frame()}
+   return follow;
+  }
+  function progress(ratio){
+   if(!auto||finished||!album)return;
+   // Keep the final illustration on screen while Mark explains what to check.
+   const position=part===2&&deck[part].length===2&&source&&deck[2][1]?.type==="check"?(ratio<.39?0:1):Math.floor(ratio*deck[part].length);
+   const desired=Math.max(0,Math.min(deck[part].length-1,position));
+   if(sub!==desired){sub=desired;frame()}
+  }
+  function mute(){auto=false;setSound(false)}
+  function stop(){mute();window.markTools.changed?.()}
+  sound.onclick=()=>{if(voiced)stop();else{if(finished)move(0);speak()}};
+  $("tpReplay").onclick=()=>{if(finished)move(0,0,false);speak()};
+  rails.forEach((b,i)=>b.onclick=()=>move(i));
+  $("tpReset").onclick=()=>move(0);
+  $("tpPrev").onclick=()=>{
+   if(finished)move(2,deck[2].length-1);else if(sub)move(part,sub-1);else if(part)move(part-1,deck[part-1].length-1);
+  };
+  stage.onclick=e=>{
+   if(!album||hit.contains(e.target))return;
+   promptHint("",other.hidden?focusText:t("جرّب الخيار المحدّد بالأزرق","Try the option marked in blue","Mavi seçeneği dene"));stage.classList.remove("tpMiss");void stage.offsetWidth;stage.classList.add("tpMiss");
+  };
+  hit.onclick=()=>{
+   if(finished){move(0);return}
+   const watching=auto;
+   if(sub+1<deck[part].length)move(part,sub+1,watching&&voiced);
+   else if(part<2)move(part+1);
+   else{finished=true;auto=false;frame()}
+  };
+  practice={guided,progress,mute};
+  if(album&&!Object.keys(album).length)album=null;
+  prepare();frame();
+  if(!album)pictures().then(data=>{
+   if(!root.isConnected)return;
+   album=data;prepare();frame();
+   if(!Object.keys(data).length){albumRequest=null;root.querySelector(".tpSafe").textContent=t("الصور غير متاحة حاليًا. أعد فتح الدرس مع اتصال بالإنترنت. ","Images unavailable. Reopen online. ","Görseller yüklenemedi. Çevrimiçi tekrar aç. ")+safe;}
+  });
+ }
+
  function show([id,name,category,run,url,goals,source]){
   title.textContent=name;
   const related=rows.filter(r=>r[2]===category&&r[0]!==id);
   const next=related.filter(r=>Boolean(r[6])===Boolean(source)).sort((a,b)=>Number(photoIds.has(a[0])!==photoIds.has(id))-Number(photoIds.has(b[0])!==photoIds.has(id))).slice(0,2);
-  const visit=source?t("افتح "+name,"Open "+name,name+" sayfasını aç"):t("افتح المصدر الرسمي","Open official source","Resmî kaynağı aç");
+  const visit=id==="bingvid"?t("دليل فيديو Bing الرسمي","Bing video guide","Bing video kılavuzu"):source?t("افتح "+name,"Open "+name,name+" sayfasını aç"):t("افتح المصدر الرسمي","Open official source","Resmî kaynağı aç");
   const how=requiresApp.has(id)?t("استخدم تطبيق الهاتف","Use the mobile app","Telefon uygulamasını kullan"):t("افتح من المتصفح","Use your browser","Tarayıcıda aç");
   const tip=t("استخدم ملفًا تجريبيًا بلا بيانات شخصية وراجع الرخصة قبل الاستخدام التجاري.","Try a file without personal data. Check the license before commercial use.","Kişisel veri içermeyen dosya kullan. Ticari kullanımdan önce lisansı incele.");
   box.innerHTML=`<div class="tdTrail"><a href="#tools">${icon("back")} ${toolsTitle}</a>${save(id)}</div>
@@ -133,19 +385,21 @@
    <article class="tdMain"><div class="tdIdentity">${badge(id)}<div><small>${groups[category][1]} · ${tag(id,category,run)}</small><h2>${goals[slot]}</h2></div></div>
    ${source?`<p class="tdTerms">${termsFor(id,category,run)}</p>`:special[id]?`<p class="tdTerms">${special[id]}</p>`:""}
    <button type="button" id="tdLesson">${symbol("playVoice")} ${speakSteps}</button>
+   <section id="tpPractice" aria-label="${t("تدريب مصوّر","Visual practice","Görsel alıştırma")}"></section>
    <div class="tdExercise">${steps(current)}</div>
    ${source?`<p class="tdTerms tdPrivacy">${t("إذا طلبت الأداة دفعًا، توقّف. لا ترفع صورًا خاصة.","Stop if asked to pay. Keep private photos off these services.","Ödeme istenirse dur. Özel fotoğraf yükleme.")}</p>`:""}
-   <div class="tdVisit"><a class="btn primary" href="${url}" rel="noreferrer">${visit} ${icon("external")}</a><bdi dir="ltr">${new URL(url).hostname}</bdi></div>
+   <div class="tdVisit"><a class="btn primary${id==="bingvid"?" tdSource":""}" href="${url}" rel="noreferrer">${visit} ${icon("external")}</a><bdi dir="ltr">${new URL(url).hostname}</bdi></div>
    ${storeLinks(id)}
    </article>
    <aside><h3>${icon("tools")} ${source?how:t("قبل ما تبدأ","Before you start","Başlamadan önce")}</h3>
    <p>${source?limits:price}</p>
-   ${source?`<a class="tdSource" href="${source}" rel="noreferrer">${sourceTitle} ${icon("external")}</a>`:`<p>${tip}</p>`}
+   ${id==="bingvid"?`<p>${t("للفيديو استخدم تطبيق Bing من المتجر أسفل الدرس. قد يفتح المتصفح صفحة الصور.","For video, use the Bing app linked below the lesson. The browser may show images.","Video için dersin altındaki Bing uygulamasını kullan. Tarayıcı görselleri açabilir.")}</p>`:source?`<a class="tdSource" href="${source}" rel="noreferrer">${sourceTitle} ${icon("external")}</a>`:`<p>${tip}</p>`}
    ${parents[id]?`<p>${brandText(id)}</p>`:""}
    <button id="tdCopy" type="button">${icon("link")} ${t("نسخ رابط الشرح","Copy lesson link","Ders bağlantısını kopyala")}</button>
    <span id="tdCopied" role="status"></span></aside>
   </div>
   <h3 class="tdRelated">${t("جرّب بديلًا","Try an alternative","Alternatif dene")}</h3><div id="tdList">${next.map(row).join("")}</div>`;
+  mountPractice(current);
   $("tdCopy").onclick=()=>copyValue("https://waelsefo360-ai.github.io/start-here-ar/"+(lang==="ar"?"":lang+".html")+detail(id),$("tdCopied"),"ltr");
   if($("tdPrompt"))$("tdPrompt").onclick=()=>copyValue(example(id),$("tdPromptStatus"),lang==="ar"?"rtl":"ltr");
   $("tdLesson").onclick=()=>window.markTools.lesson?.();
@@ -288,10 +542,14 @@
   }
  });
  window.markTools={
+  guided:(key,el,all)=>practice?.guided(key,el,all)||el,
+  progress:ratio=>practice?.progress(ratio),
+  mute:()=>practice?.mute(),
   entries:()=>current?Array.from(box.querySelectorAll(".tdStep"),el=>[el.dataset.part,el]):
     [[studio?"phoneIntro":cat==="All"?"toolIntro":"tool"+cat,box.querySelector(".tdHeading")],...visible.map(([id])=>["link"+id,$("td-"+id)])],
   sync:()=>{
    if(stateKey===location.hash)return;
+   practice=undefined;
    stateKey=location.hash;current=idMap.get(stateKey.split("/")[1]);
    if(current)show(current);else finder();
   }

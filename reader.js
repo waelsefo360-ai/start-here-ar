@@ -411,6 +411,11 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    }
    if(end<=top)return;
    let r=activeNode.getBoundingClientRect();
+   if(activeNode.id==="tpFollow"&&r.height>end-top){
+    const screen=$("tpStage"),hit=$("tpHit");
+    r=screen.getBoundingClientRect();
+    if(r.height>end-top&&!hit.hidden)r=hit.getBoundingClientRect();
+   }
    if(activeNode.matches("#test h2,#test .option")){
     const group=$("test").getBoundingClientRect();
     if(group.height<=end-top)r=group;
@@ -449,6 +454,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   activeNode?.classList.remove("mrCurrent");activeNode=null;
  }
  function close(){
+  window.markTools?.mute?.();
   revision++;serial++;clearTimeout(settle);clearTimeout(viewTask);clearTimeout(scrollDelay);
   if(enabled)mediaControls(false);
   drop();motion?.cancel();motion=null;placeX=.5;placeY=0;
@@ -528,6 +534,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   const now=Math.max(0,audio.currentTime-partStart)*1000;
   const progress=Math.min(1000,Math.round(now/partLength));
   if(progress!==lastPosition){
+   if(readView.startsWith("tools")&&activeNode?.id==="tpFollow")window.markTools?.progress?.(progress/1000);
    lastPosition=progress;bar.value=progress;bar.style.setProperty("--position",(progress/10)+"%");speech.style.setProperty("--elapsed",progress/1000);
   }
   const stamp=clock(now/1000);
@@ -599,7 +606,10 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   $("mr-count").textContent=(n+1)+" / "+session.length;
   bar.value=0;bar.style.setProperty("--position","0%");speech.style.setProperty("--elapsed",0);$("mr-time").textContent="0:00";
   timings=window.markBundles[loc].index[item.id][3];
-  showText(window.markTexts[loc][item.id]);frame();light(item.el);
+  showText(window.markTexts[loc][item.id]);frame();
+  const target=readView.startsWith("tools")?window.markTools?.guided?.(item.id,item.el,session.length>1):null;
+  light(target||item.el);
+  if(target?.id==="tpFollow")reveal();
  }
  function syncPart(){
   if(!timeline.length||!audio)return;

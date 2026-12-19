@@ -746,14 +746,14 @@ const audioPref="speaker."+lang;
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Keep the change notes available in Device after dismissing the home summary.
- const release="4.3";
+ const release="4.4";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["video",t("استوديو الهاتف","Mobile studio","Telefon stüdyosu"),t("جرّب 8 أدوات للصور و8 للفيديو. اعرف حدود المجاني قبل فتح الموقع.","Try 8 image and 8 video tools. See free limits before opening a site.","8 görsel ve 8 video aracı dene. Önce ücretsiz sınırlarını gör.")],
-  ["compass",t("69 أداة ومصدرًا","69 tools and resources","69 araç ve kaynak"),t("تعرّف على الشعار، انسخ الوصف وجرّب تغيير كلمة واحدة.","Recognize the logo, copy a prompt and try changing one word.","Logoyu tanı, istemi kopyala ve bir sözcüğü değiştir.")],
-  ["chat",t("اسمعها خطوة خطوة","Listen step by step","Adım adım dinle"),t("اسمع الدرس أو كرّر خطوة واحدة. حدّث ملف صوت مارك للاستماع بلا إنترنت.","Play a lesson or repeat one step. Update Mark’s voice file to listen offline.","Dersi dinle veya bir adımı tekrarla. Çevrimdışı dinlemek için Mark ses dosyasını güncelle.")]
+  ["compass",t("جرّب على الشاشة","Try it on screen","Ekranda dene"),t("في كل أداة، اضغط داخل الإطار الأزرق وتابع إلى الخطوة التالية دون مغادرة الدرس.","Tap the blue frame in any tool to advance without leaving the lesson.","Her araçta dersten çıkmadan ilerlemek için mavi çerçeveye dokun.")],
+  ["video",t("صور وفيديو من الهاتف","Images and videos on mobile","Telefonda görsel ve video"),t("تعرّف على مكان الوصف والتوليد والحفظ. ميّز لقطات المواقع والناشرين عن المحاكاة التدريبية.","Locate prompts, generation and saving. Labels distinguish real captures from practice screens.","İstem, üretim ve kayıt adımlarını bul. Etiketler gerçek görüntüleri alıştırmalardan ayırır.")],
+  ["chat",t("تابع مارك أو جرّب بنفسك","Watch Mark or practise","Mark’ı izle veya dene"),t("شغّل الدرس لتتبدّل الصور مع الشرح، أو اسمع خطوة واحدة وكرّرها من دون استهلاك رصيد.","Play the lesson for synced visuals or repeat a single step. Practice uses no credits.","Dersi eş zamanlı görsellerle dinle veya bir adımı tekrarla. Alıştırma kredi harcamaz.")]
  ];
- const moreText=t("دليل أدوات الذكاء","AI tool guide","Yapay zekâ rehberi");
+ const moreText=t("تدريب مصوّر مع مارك","Visual practice with Mark","Mark ile görsel alıştırma");
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  function releaseCard(target,id){

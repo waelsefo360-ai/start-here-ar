@@ -1118,3 +1118,63 @@ header nav a{touch-action:manipulation;min-width:44px}
 #aiFinder .tdStores a{display:flex;align-items:center;justify-content:center;min-height:46px;gap:6px;padding:6px;border-radius:14px;border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--accent);background:var(--tint);text-align:center}
 #aiFinder .tdStores i{width:15px;height:15px}
 @media(max-width:359px){#aiFinder .tdStores i{display:none}}
+
+/* Inline touch walkthrough. Coordinates use the uncropped 390:310 image area. */
+#aiFinder #tpPractice{position:relative;display:grid;gap:10px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,var(--tint),var(--paper) 65%);text-align:start}
+.tpHead,.tpLine,.tpBar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tpHead strong{font-size:1rem}
+#aiFinder #tpSound{background:var(--accent);color:var(--on);border:0;font-size:.82rem}
+#aiFinder #tpSound[aria-pressed=true]{background:var(--surface);border:1px solid var(--line);color:var(--accent)}
+#tpFollow,.tpBar{width:min(100%,390px);min-width:0;margin:auto}
+#tpFollow{border-radius:15px;scroll-margin-block:100px 240px}
+#aiFinder .tpRail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--surface);padding:3px;border-radius:16px;border:1px solid var(--line)}
+#aiFinder .tpRail button{gap:6px;border:0;background-color:transparent;border-radius:12px;padding:6px 2px;font-weight:500;font-size:.8rem;min-height:44px}
+#aiFinder .tpRail button[aria-current]{color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent),transparent 76%)}
+.tpRail b{font-family:system-ui;font-variant-numeric:tabular-nums;font-size:.8rem}
+.tpLine{min-height:37px;font-size:.88rem;color:var(--muted);padding:1px 4px}
+.tpLine bdi{font:600 .75rem system-ui;letter-spacing:.3px}
+#tpStage{width:100%;position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:var(--surface);outline:1px solid var(--line);container-type:inline-size}
+#tpStage:before{content:"";display:block;padding-block-start:79.48718%}
+#tpCanvas{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.6}
+#tpCanvas img{width:100%;height:100%;position:absolute;inset:0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#aiFinder #tpHit{position:absolute;min-height:44px;min-width:44px;margin:0;padding:0;z-index:1;box-shadow:0 0 0 2px #fff,0 0 0 5px #2361eb,0 3px 16px 5px #1c64ef44;translate:-50% -50%;border-radius:11px;border:none}
+#aiFinder #tpHit.tpSpot{left:clamp(27px,var(--x),100% - 27px);top:clamp(27px,var(--y),100% - 27px);width:min(var(--w),100% - 18px);height:var(--h);background:transparent;box-shadow:0 0 0 2px white,0 0 0 5px #2162ff,0 0 0 6px #fff9,0 0 0 600px #09193355}
+#aiFinder #tpOther,#aiFinder #tpStage[data-screen="choice"] #tpHit{position:absolute;top:80%;width:42%;translate:-50% -50%;border-radius:12px;padding:3px;min-height:44px;line-height:1.22;font-size:clamp(.72rem,3.94cqw,.92rem);font-variant-numeric:tabular-nums}
+#aiFinder #tpOther{background:var(--tint);color:var(--ink)}
+#aiFinder [data-screen="choice"][data-side="left"] #tpHit,#aiFinder [data-side="right"] #tpOther{left:26%}
+#aiFinder [data-screen="choice"][data-side="right"] #tpHit,#aiFinder [data-side="left"] #tpOther{left:74%}
+#aiFinder #tpHit:focus-visible{outline:3px solid #ffca54;outline-offset:6px}
+#tpHit:after{content:"";position:absolute;inset:-5px;pointer-events:none;border-radius:15px}
+#aiFinder #tpHit.tpAction{left:50%;top:81%;width:76%;color:#fff;background:#1d4ec3;padding:3px 5px;font-size:clamp(.74rem,4.2cqw,.95rem)}
+.tpMock{position:absolute;inset:5% 5% 32%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;font-size:.88rem;font-size:clamp(.74rem,4.36cqw,1rem);font-weight:500;line-height:1.55;text-wrap:pretty}
+#aiFinder .tpMark{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--accent);font-size:.86em;direction:ltr}
+#aiFinder .tpMark .tdBadge{width:27px;height:27px;border-radius:8px}
+#aiFinder .tpSketch{display:block;width:90%;max-height:78%;border-radius:12px;flex:1;overflow:hidden}
+#tpHint{font-weight:500;text-align:center;line-height:1.55;font-size:.86rem;padding-top:12px;min-height:3.8em;overflow-wrap:anywhere}
+#tpHint bdi{display:inline-block;color:var(--accent);font-weight:700;max-width:100%;overflow-wrap:anywhere}
+#aiFinder .tpBar button{font-size:.82rem;padding:6px;min-width:46px;color:var(--accent)}
+#aiFinder #tpReplay{flex:1}
+#aiFinder #tpPrev:disabled{opacity:.48;cursor:default}
+.tpSafe{color:var(--muted);text-align:center;font-size:.74rem;line-height:1.65}
+#aiFinder .tpActive .tdNum{background:var(--accent);color:var(--on)}
+@media(max-width:480px){
+ #aiFinder #tpPractice{padding:10px;margin-inline:-7px;gap:6px}
+ #aiFinder #tpSound{padding:6px 9px}
+ .tpHead strong{font-size:.9rem}
+ #aiFinder .tpRail button{font-size:.74rem;gap:4px}
+}
+@container (max-width:300px){.tpMock{gap:3px;line-height:1.4}.tpMock .tpMark bdi{display:none}#aiFinder .tpMark .tdBadge{width:22px;height:22px}}
+@media(prefers-reduced-motion:no-preference){
+ #tpHit:after{animation:tpGuide 1.55s ease-out 3}
+ #tpStage.tpMiss #tpHit:after{animation:tpNudge .55s ease-out 2}
+ #tpCanvas>:is(.tpMock,img){animation:tpOpen .18s ease-out}
+ .tpZoom,.tpLand,.tpUp,.tpEast{transform-origin:center;animation-duration:3.2s;animation-iteration-count:2;animation-timing-function:ease-in-out;animation-direction:alternate}
+ .tpZoom{animation-name:tpZoom}.tpEast{animation-name:tpEast}.tpLand{animation-name:tpLand}.tpUp{animation-name:tpUp}
+ @keyframes tpNudge{from{box-shadow:0 0 0 0 #ffcd65}to{box-shadow:0 0 0 15px transparent}}
+ @keyframes tpGuide{from{box-shadow:0 0 0 0 #3178ffcc}to{box-shadow:0 0 0 12px transparent}}
+ @keyframes tpOpen{from{opacity:.66}to{opacity:1}}
+ @keyframes tpEast{to{transform:translateX(31px)}}
+ @keyframes tpUp{to{transform:translateY(-15px)}}
+ @keyframes tpLand{to{transform:translateY(21px) rotate(6deg)}}
+ @keyframes tpZoom{to{transform:scale(1.15)}}
+}
