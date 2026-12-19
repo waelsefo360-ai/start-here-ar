@@ -29,30 +29,41 @@
 
 
 
+<script defer src="./tools.js"></script>
 <script defer src="./reader.js"></script>
 <script defer src="./access.js"></script>
 <script defer src="./catalog.js"></script>
 </head>
 <body>
+<svg id="markPaint" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="mkRim" x1=".12" y1="0" x2=".62" y2="1">
+  <stop stop-color="#396bd4"/><stop offset=".22" stop-color="#a1deff"/><stop offset=".32" stop-color="#538fff"/><stop offset=".55" stop-color="#254bb1"/><stop offset=".83" stop-color="#3873db"/><stop offset="1" stop-color="#163586"/>
+ </linearGradient>
+ <radialGradient id="mkGlaze" cx=".32" cy=".22" r=".8">
+  <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".66" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#849cce" stop-opacity=".08"/><stop offset="1" stop-color="#45619d" stop-opacity=".27"/>
+ </radialGradient>
+</defs></svg>
 <a href="#content" class="skip">Skip to content</a>
 <header><div class="wrap bar">
-<a href="#home" class="brand" aria-label="MarkLearn, home"><svg class="markFace" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke="none" fill="none">
+<a href="#home" class="brand" aria-label="MarkLearn, home"><svg class="markFace" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" stroke="none" fill="none">
  <g class="markShell">
-  <rect x="1" y="1" width="94" height="94" rx="31" fill="var(--mkEdge)"/>
-  <rect x="2.8" y="2.8" width="90.4" height="89.4" rx="29.2" fill="var(--mkBody)"/>
-  <path d="M11 28Q13 7 34 7H62Q80 7 85 23C64 14 36 24 11 28Z" fill="var(--mkLight)" opacity=".6"/>
-  <rect x="8" y="16" width="80" height="65" rx="25" fill="var(--mkTrim)"/>
-  <rect x="8" y="14" width="80" height="64" rx="25" fill="var(--mkGlass)"/>
-  <path d="M12 44V39Q12 18 34 18H62Q79 18 83 33Q49 26 12 44" fill="var(--mkGloss)"/>
+  <path d="M3 39C3 15 24 2 48 2C74 2 94 18 94 43C94 57 88 67 77 74L80 84C82 92 73 97 66 92L50 82C21 82 3 63 3 39Z" fill="url(#mkRim)" stroke="var(--mkEdge)" stroke-width="1.6"/>
+  <path d="M9 27C20 2 61-4 82 20C60 5 28 4 9 27Z" fill="#e4f6ff" opacity=".82"/>
+  <path class="mkPearl" d="M4 40C4 20 20 6 42 6C69 6 85 22 85 43C85 56 79 65 68 71L72 85Q73 90 68 87L51 77C25 77 4 64 4 40Z" fill="var(--mkBody)" stroke="var(--mkTrim)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M6 40C6 20 21 7 42 7C68 7 83 23 83 43C83 55 77 64 66 70L70 86L52 75C29 75 6 64 6 40Z" fill="url(#mkGlaze)"/>
+  <path d="M10 30Q20 5 50 10" stroke="white" stroke-width="1.7" opacity=".7" stroke-linecap="round"/>
  </g>
- <g class="eyeMarks">
-  <g fill="var(--mkIris)">
-   <rect x="24" y="34" width="13.5" height="21.5" rx="6.75"/><rect x="58.5" y="34" width="13.5" height="21.5" rx="6.75"/>
+ <g transform="rotate(5 43 40)">
+  <g class="mkBrow" stroke="var(--mkIris)" stroke-width="2.55" stroke-linecap="round">
+   <path d="M22 26Q27 22 33 25"/><path d="M48 25Q53 22 60 26"/>
   </g>
-  <g fill="var(--mkSpark)"><circle cx="29" cy="39.8" r="3.1"/><circle cx="63.5" cy="39.8" r="3.1"/></g>
+  <g class="eyeMarks">
+   <g fill="var(--mkIris)"><ellipse cx="28.2" cy="41" rx="6.9" ry="10.4"/><ellipse cx="54.1" cy="41" rx="6.9" ry="10.4"/></g>
+   <g fill="#fff"><ellipse cx="26.1" cy="36.9" rx="2.2" ry="2.9"/><ellipse cx="52" cy="36.9" rx="2.2" ry="2.9"/></g>
+   <g fill="var(--mkSpark)"><circle cx="30.9" cy="44" r="1"/><circle cx="56.8" cy="44" r="1"/></g>
+  </g>
+  <path class="mkSmile" d="M35.3 56C38.4 60.7 44.9 60.7 48.2 56" stroke="var(--mkIris)" stroke-width="2.9" stroke-linecap="round" fill="none"/>
  </g>
- <g fill="var(--mkCheek)" opacity=".8"><rect x="20" y="59" width="9" height="3.5" rx="1.75"/><rect x="67" y="59" width="9" height="3.5" rx="1.75"/></g>
- <path class="mkSmile" d="M39.5 59Q48 68 56.5 59" stroke="var(--mkGold)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
 </svg>MarkLearn</a>
 <nav aria-label="Main navigation">
 <a href="#home"><i data-icon="route"></i>My path</a>
@@ -265,6 +276,7 @@
 <button data-query="Where is my site link?">Where is my site link?</button>
 </aside></div>
 </section>
+<section class="view" id="tools" hidden><h1 tabindex="-1"></h1><div id="aiFinder"></div></section>
 <section class="view" id="library" hidden><h1 tabindex="-1"></h1><div id="libraryBody"></div></section>
 <section class="view" id="preferences" hidden><h1 tabindex="-1"></h1><div id="prefsBody"></div></section>
 <section class="view" id="install" hidden><h1 tabindex="-1"></h1><div id="installBody"></div></section>

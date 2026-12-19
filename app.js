@@ -189,6 +189,7 @@ function goBack(){
   returning=true;clearTimeout(backTimeout);backTimeout=setTimeout(()=>{returning=false;},650);
   history.back();return;
  }
+ if(activeView==="tools"&&location.hash.startsWith("#tools/")){record("#tools",true);route();return;}
  if(activeView==="preferences"&&location.hash.startsWith("#settings/")){record("#settings",true);route();return;}
  if(activeView==="journey"&&window.journey?.step?.()>1){record("#journey/"+(window.journey.step()-1),true);route();return;}
  if(activeView==="publish"&&training.at>0){record("#publish/"+training.at,true);route();return;}
@@ -254,7 +255,9 @@ function route(event){
  const finished=hash==="publish/done";
  const prefPath=/^settings(?:\/(?:audio|downloads|appearance|motion|device))?$/.test(hash);
  if(prefPath)positions.delete("preferences");
- const id=prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
+ const toolPath=/^tools(?:\/[a-z0-9]+)?$/.test(hash);
+ if(toolPath)positions.delete("tools");
+ const id=toolPath?"tools":prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
  if(activeView && activeView!==id)positions.set(activeView,window.scrollY);
  if(activeView!==id)document.querySelectorAll(".shareResult").forEach(el=>el.replaceChildren());
  if(id==="helper"&&activeView!=="helper"){
@@ -296,7 +299,7 @@ function route(event){
   }
  }
  document.querySelectorAll(".view").forEach(el=>{el.hidden=el.id!==id;});
- const parent=id==="library"?"guide":id==="journey"?"ai":["edit","branch","markdown","quiz","lab"].includes(id)?"home":id==="platform"?"build":id==="real"?"publish":id;
+ const parent=id==="library"?"guide":id==="journey"||id==="tools"?"ai":["edit","branch","markdown","quiz","lab"].includes(id)?"home":id==="platform"?"build":id==="real"?"publish":id;
  document.querySelectorAll("nav a,#ask").forEach(link=>{
   const active=link.id==="ask"?id==="helper":link.hash==="#"+parent;
   if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
@@ -337,6 +340,9 @@ document.addEventListener("click",e=>{
  e.preventDefault();
  if(link.matches("#returnTo,.coach-return")&&history.state?.mark?.parent?.split("/")[0]==="#"+helperFrom){goBack();return;}
  if(link.matches(".brand,nav a[href='#home']"))positions.delete("home");
+ if(link.hash==="#tools"&&location.hash.startsWith("#tools/")){
+  if(history.state?.mark?.parent==="#tools")goBack();else navigate("#tools");return;
+ }
  if(link.matches("header nav a")&&link.hash==="#"+activeView&&location.hash!==link.hash){
   navigate(link.hash);return;
  }

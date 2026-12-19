@@ -146,10 +146,10 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
  const settings=t("الإعدادات","Settings","Ayarlar");
  $("preferences").querySelector("h1").textContent=settings;
  $("utility").insertAdjacentHTML("beforeend",`<a id="prefs" href="#settings" aria-label="${settings}" title="${settings}">${icon("settings")}<span>${settings}</span></a>`);
- const bundle=window.markBundles;
+ const bundle={...window.markBundles,tools:window.markArchive.tools};
 const audioPref="speaker."+lang;
  let selected=pref(audioPref,lang);
- if(!Object.hasOwn(bundle,selected))selected=lang;
+ if(!Object.hasOwn(window.markBundles,selected))selected=lang;
  const versionedCache="marklearn-audio-v1";
  const packFile=k=>"./speak-"+k+".zip?v="+bundle[k].hash.slice(0,12);
  const spec=window.markArchive,keys=Object.keys(spec.lang),embedded=!!window.markEmbedded;
@@ -218,9 +218,22 @@ const audioPref="speaker."+lang;
   const record=await read(savedKey).catch(()=>null);
   voiceBlob=record?.id===namespace&&record.file?.size===spec.size?record.file:null;
   if(record?.id===namespace&&record.bytes?.byteLength===spec.size)voiceBlob=new Blob([record.bytes],{type:zipType});
+  // The first three members are unchanged from version 4.1.
+  const reuse=file=>{
+   if(file?.size!==60541826)return;
+   for(const k of ["ar","tr","en"]){
+    const start=spec.lang[k].offset;
+    localCopies.set(k,file.slice(start,start+bundle[k].bytes,zipType));
+   }
+  };
+  if(record?.id==="031039019d6ec8f6")reuse(record.file||(record.bytes&&new Blob([record.bytes])));
   if(voiceBlob||!window.caches)return;
   // Retain previous user downloads until the new file has been committed.
   const cache=await caches.open(versionedCache);
+  if(!localCopies.size){
+   const previous=await cache.match("./MarkLearn.zip?pack=031039019d6ec8f6");
+   if(previous)reuse(await previous.blob());
+  }
   const fallback=await cache.match(fullPath);
   if(fallback){
    const file=await fallback.blob();
@@ -271,6 +284,7 @@ const audioPref="speaker."+lang;
   return data.slice(0,data.size,audioType);
  }
  function clip(k,id){
+  if(Object.hasOwn(bundle.tools.index,k+id)){id=k+id;k="tools";}
   const saved=bundled(k,id);
   if(saved)return saved;
   const name=k+"/"+id;
@@ -313,7 +327,7 @@ const audioPref="speaker."+lang;
  <p>${t("ملف واحد لكل الدروس. يُحفظ داخل التطبيق ويعمل تلقائيًا بعد التنزيل.","One file for every lesson. Saved in the app and used automatically.","Tüm dersler tek dosyada. Uygulamaya kaydedilir ve otomatik kullanılır.")}</p>
  <div class="packTile">
  <div class="packTop"><strong>${t("اللغات الثلاث","All languages","Üç dil")}</strong><bdi dir="ltr">${(spec.size/1e6).toFixed(1)} MB</bdi></div>
- <div class="packLangs">${keys.map(k=>`<span lang="${k}">${flags[k]}${langs[k]}</span>`).join("")}</div>
+ <div class="packLangs">${keys.filter(k=>k!=="tools").map(k=>`<span lang="${k}">${flags[k]}${langs[k]}</span>`).join("")}</div>
  <div class="packRead"><bdi id="packRatio" dir="ltr">0%</bdi><progress id="packProgress" max="100" value="0" aria-label="${t("تقدّم التنزيل","Download progress","İndirme ilerlemesi")}"></progress></div>
  <div class="packTop"><span role="status" id="packStatus"></span><bdi id="packSize" dir="ltr"></bdi></div>
  <button class="primary" id="voiceSave" disabled></button>
@@ -496,7 +510,7 @@ const audioPref="speaker."+lang;
   await Promise.all(Array.from({length:navigator.connection?.saveData?1:2},worker));
   if(failure||task.stop.signal.aborted)throw failure||Error("paused");
   task.finishing=true;paintDownload(total,confirmText);
-  const parts={ar:[],en:[],tr:[]};
+  const parts=Object.fromEntries(keys.map(k=>[k,[]]));
   for(const item of partList){
    const part=await read(item.key);
    if(part?.byteLength!==item.length||await hash(part)!==item.digest){
@@ -555,6 +569,7 @@ const audioPref="speaker."+lang;
    if(window.caches){
     const cache=await caches.open(versionedCache);
     await cache.delete(fullPath);
+    await cache.delete("./MarkLearn.zip?pack=031039019d6ec8f6");
     for(const k of keys)await cache.delete(packFile(k));
    }
    job=null;await update();$("voiceSave").focus({preventScroll:true});
@@ -567,7 +582,7 @@ const audioPref="speaker."+lang;
   try{
    if(file.size===spec.size){
     // Check the exact headers and every audio range without allocating a full-file buffer.
-    const parts={ar:[],en:[],tr:[]};let count=0;
+    const parts=Object.fromEntries(keys.map(k=>[k,[]]));let count=0;
     for(const item of partList){
      const start=spec.lang[item.k].offset+item.from;
      const piece=file.slice(start,start+item.length);
@@ -622,7 +637,7 @@ const audioPref="speaker."+lang;
  const topLeft=document.createElement("div");topLeft.className="sectionHead";
  brand.before(topLeft);topLeft.append(backButton,brand);
  const sectionTitles={
-  home:mark,preferences:settings,library:shortLib,journey:t("رحلة تطبيقك","App journey","İlk uygulamam"),
+  home:mark,tools:t("دليل الأدوات","Tool guide","Araç rehberi"),preferences:settings,library:shortLib,journey:t("رحلة تطبيقك","App journey","İlk uygulamam"),
   publish:t("النشر","Publish","Yayınla"),real:t("النشر الفعلي","Go live","Yayına al"),
   guide:t("الدليل","Guide","Rehber"),helper:t("اسأل مارك","Ask Mark","Mark’a sor"),
   ai:t("الذكاء","AI tools","Yapay zekâ"),budget:t("الكلفة","Costs","Bütçe"),platform:t("المنصّات","Platforms","Platformlar"),
@@ -708,6 +723,7 @@ const audioPref="speaker."+lang;
  }
 
  window.markRefresh=()=>{
+  if(activeView==="tools")window.markTools.sync();
   headerContext();
   if(activeView==="preferences")settingsTab();
   motionUpdate();
@@ -722,20 +738,20 @@ const audioPref="speaker."+lang;
    if(a.hash==="#"+(activeView==="preferences"?"settings":activeView))a.setAttribute("aria-current","page");
    else a.removeAttribute("aria-current");
   }
-  if(["library","install","preferences"].includes(activeView))document.title=$(activeView).querySelector("h1").textContent+" · "+mark;
+  if(["library","install","preferences","tools"].includes(activeView))document.title=$(activeView).querySelector("h1").textContent+" · "+mark;
   const video=videos.find(v=>v[3]==="#journey/"+window.journey.step());
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Keep the change notes available in Device after dismissing the home summary.
- const release="4.1";
+ const release="4.2";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["video",t("8 مسارات صوتية","8 audio courses","8 sesli ders"),t("من الرئيسية اختر مسارًا واسمعه كاملًا. يحفظ مارك مكانك على جهازك لتكمل لاحقًا.","Choose a course on the home screen. Listen straight through or resume later on this device.","Ana ekrandan bir ders seç. Aralıksız dinle veya bu cihazda kaldığın yerden devam et.")],
-  ["phone",t("استمع والشاشة مقفلة","Listen with the screen locked","Ekran kilitliyken dinle"),t("ابدأ الشرح واترك التطبيق بالخلفية. جرّب الإيقاف والمتابعة من شاشة القفل إذا كان جهازك يدعمهما.","Start listening and leave the app in the background. Pause or resume from the lock screen on supported devices.","Dinlemeyi başlat ve uygulamayı arka planda açık bırak. Desteklenen cihazlarda kilit ekranından duraklatıp devam edebilirsin.")],
-  ["chat",t("درس بصوت متواصل","Continuous narration","Kesintisiz anlatım"),t("مع تشغيل المقاطع تباعًا، يجمع مارك فقرات الدرس في تسجيل واحد. عند الرجوع سترى الكلمات التي تسمعها الآن.","With sequential playback on, Mark joins the lesson parts into one track. Return to see the words you’re hearing.","Sıralı oynatma açıkken Mark ders bölümlerini tek kayıtta birleştirir. Geri döndüğünde o an duyduğun sözcükleri görürsün.")],
-  ["download",t("قبل انقطاع الإنترنت","Before going offline","Çevrimdışı dinleme"),t("نزّل الصوت مرة واحدة من الإعدادات لتستمع بدون إنترنت. إغلاق التطبيق بالكامل يوقف الصوت.","Download audio once in Settings to listen offline. Closing the app completely ends playback.","Çevrimdışı dinlemek için sesleri ayarlardan bir kez indir. Uygulamayı tamamen kapatmak sesi durdurur.")]
+  ["chat",t("وجه مارك الجديد","Mark’s new face","Mark’ın yeni yüzü"),t("فقاعة محادثة زرقاء تبتسم وتتحرّك مع الصوت. يمكنك تخفيف الحركة من الإعدادات.","A blue speech bubble smiles and moves with narration. Reduce motion in Settings.","Mavi konuşma balonu sesle hareket eder. Ayarlardan hareketi azaltabilirsin.")],
+  ["compass",t("53 أداة في 9 مجالات","53 tools in 9 fields","9 alanda 53 araç"),t("من الرئيسية افتح دليل الأدوات. اختر صورًا أو فيديو أو محادثة، وحدّد جهازك.","Open the tool guide from Home. Pick a task and filter by device.","Ana sayfadan rehberi aç. Görevi ve cihazı seç.")],
+  ["Bookmark",t("قائمتك الخاصة","Your shortlist","Kendi listen"),t("احفظ أدواتك على هذا الجهاز وشارك رابط أي شرح.","Save favorites on this device and share any tool lesson.","Bu cihazda favori kaydet ve her dersin bağlantısını paylaş.")],
+  ["chat",t("جرّب مع مارك","Try it with Mark","Mark ile dene"),t("اسمع مثالًا لكل أداة. حدّث ملف الصوت من التنزيلات لتسمع الشرح بلا إنترنت.","Hear an example for every tool. Update your voice file in Downloads for offline listening.","Her araca özel örneği dinle. Çevrimdışı dinlemek için ses dosyanı güncelle.")]
  ];
- const moreText=t("صوت مارك وشاشة القفل","Audio and lock screen","Ses ve kilit ekranı");
+ const moreText=t("دليل أدوات الذكاء","AI tool guide","Yapay zekâ rehberi");
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  function releaseCard(target,id){
@@ -748,7 +764,7 @@ const audioPref="speaker."+lang;
    <div class="releaseContents" id="${id}Body" hidden>
     <div class="releaseLabel">MarkLearn <bdi dir="ltr">${release}</bdi></div>
     <ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>
-    <div class="buttons"><a class="btn primary" href="#settings/downloads">${icon("download")}${t("تنزيل الصوت","Get audio","Sesleri indir")}</a>${home?`<button class="hideRelease">${okay}</button>`:""}</div>
+    <div class="buttons"><a class="btn primary" href="#tools">${icon("compass")}${moreText}</a><a class="btn" href="#settings/downloads">${icon("download")}${t("تنزيل الصوت","Get audio","Sesleri indir")}</a>${home?`<button class="hideRelease">${okay}</button>`:""}</div>
    </div></section>`);
   const section=$(id),toggle=section.querySelector("button"),body=$(id+"Body");
   toggle.onclick=()=>{

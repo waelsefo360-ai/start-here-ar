@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="start-here-ar-v12cd28980fe698a7";
+const CACHE="start-here-ar-v8a2d357fe295bf88";
 const root=new URL("./",self.location.href);
-const assets=["experience.css","reader.js", "access.js", "catalog.js", "startup.js", "en.html", "tr.html", "en.js", "tr.js","journey.css","journey.js","index.html","app.js","ai.js","budget.js","coach.js","maker.js","motion.js","platforms.js","slides.js","style.css","ai.css","budget.css","coach.css","maker.css","platforms.css","slides.css","alexandria-ar.woff2","alexandria-latin.woff2","manifest.webmanifest","icon-192.png","icon-512.png"];
+const assets=["tools.js","experience.css","reader.js", "access.js", "catalog.js", "startup.js", "en.html", "tr.html", "en.js", "tr.js","journey.css","journey.js","index.html","app.js","ai.js","budget.js","coach.js","maker.js","motion.js","platforms.js","slides.js","style.css","ai.css","budget.css","coach.css","maker.css","platforms.css","slides.css","alexandria-ar.woff2","alexandria-latin.woff2","manifest.webmanifest","icon-192.png","icon-512.png"];
 const files=new Set(assets.map(file=>new URL(file,root).href));
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([...files].map(url=>new Request(url,{cache:"reload"})))).then(()=>self.skipWaiting()));
@@ -25,5 +25,5 @@ self.addEventListener("fetch",event=>{
 });
 
 self.addEventListener("message",event=>{
- if(event.data?.type==="mark-release")event.source?.postMessage({type:"mark-release",version:"4.1"});
+ if(event.data?.type==="mark-release")event.source?.postMessage({type:"mark-release",version:"4.2"});
 });
