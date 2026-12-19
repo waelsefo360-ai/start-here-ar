@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="start-here-ar-v81c5087441f868ad";
+const CACHE="start-here-ar-v64bf93dccc21b6d6";
 const root=new URL("./",self.location.href);
 const assets=["course.html","course-en.html","course-tr.html","course.css","course.js","course.pdf","hello-ar.mp3","hello-en.mp3","hello-tr.mp3","qr-reader.js", "app-ar.html", "app-tr.html", "app-en.html","mark-cut.js","mark-depth.js","mark-codes.js","mark-practice.js","mark-utils.js","mark-study.js","mark-icons.js","mark-art.js","mark-engine.js","mark-lab.js","mark-hash.js","mark-motion.css","mark-motion.js","mentor.js","makers.js","speak-replies.zip","screens.json","brands.png","tools.js","experience.css","reader.js", "access.js", "catalog.js", "startup.js", "en.html", "tr.html", "en.js", "tr.js","journey.css","journey.js","index.html","app.js","ai.js","budget.js","coach.js","maker.js","motion.js","platforms.js","slides.js","style.css","ai.css","budget.css","coach.css","maker.css","platforms.css","slides.css","alexandria-ar.woff2","alexandria-latin.woff2","manifest.webmanifest","icon-192.png","icon-512.png"];
 const files=new Set(assets.map(file=>new URL(file,root).href));
@@ -86,5 +86,5 @@ self.addEventListener("fetch",event=>{
 });
 
 self.addEventListener("message",event=>{
- if(event.data?.type==="mark-release")event.source?.postMessage({type:"mark-release",version:"4.6.3"});
+ if(event.data?.type==="mark-release")event.source?.postMessage({type:"mark-release",version:"4.6.4"});
 });

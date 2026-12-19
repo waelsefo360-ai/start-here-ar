@@ -816,18 +816,18 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Show changes once on upgrade and keep them in Device settings.
- const release="4.6.3";
+ const release="4.6.4";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["globe",t("رابط الموقع في متناولك","Browser link","Tarayıcı bağlantısı"),t("من الإعدادات، افتح الجهاز ثم «رابط المتصفح». انسخ الرابط العام حتى من التطبيق، واعرف كيف تغيّر سلوك الروابط القديمة على أندرويد.","In Settings → Device, copy the public browser link, even from the app. Find help for Android devices still opening old links.","Uygulamadayken bile Ayarlar → Cihaz bölümünden site adresini kopyala. Eski Android bağlantı ayarlarını nasıl değiştireceğini öğren.")],
-  ["phone",t("حالة التثبيت أوضح","Clearer install status","Kurulum durumu"),t("قبول طلب التثبيت وحده لا يعني أنه اكتمل. يعرض مارك الآن حالة الطلب، ويمكنك إظهار تعليمات التثبيت مجددًا.","Accepting the prompt can leave installation pending. Mark now shows the request status and lets you restore install instructions.","Kurulum isteği ile tamamlanan kurulum ayrıldı. Kurulum yönergelerini tekrar gösterebilirsin.")],
+  ["phone",t("ثبات الصفحة عند اللمس","Steadier touch navigation","Daha kararlı dokunma"),t("عالجنا التكبير غير المقصود عند فتح صفحة الكورس على أندرويد. مرّر بإصبع واحد، واستخدم إصبعين على المجسّم لتغيير حجمه داخل الدرس.","Fixed accidental zoom when opening the course on Android. Scroll with one finger or pinch a 3D model to resize it within the lesson.","Android’de kursu açarken yanlışlıkla yakınlaştırma sorununu giderdik. Tek parmakla kaydırabilir, dersteki 3B modeli iki parmağınızla büyütebilirsiniz.")],
+  ["globe",t("رابط المتصفح وحالة التثبيت","Browser link and installation","Tarayıcı bağlantısı ve kurulum"),t("من الإعدادات افتح «الجهاز» لنسخ رابط الموقع أو معرفة حالة طلب التثبيت. يظهر تأكيد التثبيت بعد التحقّق منه.","Open Device in Settings to copy the website link or check the installation request. Installation is confirmed only when detected.","Site bağlantısını kopyalamak veya kurulum isteğini kontrol etmek için Ayarlar → Cihaz bölümünü açın. Kurulum algılandığında onay gösterilir.")],
   ["download",t("دليل الكورس بدون إنترنت","Offline course guide","Çevrimdışı kurs rehberi"),t("بعد اكتمال التحديث، يمكنك فتح صفحة الكورس ودليل PDF وسماع عيّنة مارك دون اتصال.","After the update finishes, the course page, PDF guide and voice sample are available offline.","Güncelleme tamamlanınca kurs sayfası, PDF kılavuzu ve ses örneği çevrimdışı kullanılabilir.")],
   ["code",t("فريق مارك ليرن","Meet the team","Ekiple tanış"),t("تعرّف إلى دور م. محمد كل في البرمجة والتنفيذ، وتعاون م. معتز بالله حاج شعبان في تصميم رحلة التعلّم.","See how Eng. Muhammad Kul built the interactive lessons with Eng. Moataz Bellah Haj Shaaban’s help shaping the learning path.","Müh. Muhammed Kul’un etkileşimli dersleri nasıl geliştirdiğini ve Müh. Mutaz Billah Hac Şaban’ın öğrenme yoluna katkısını keşfet.")]
  ];
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  const listMarkup=`<ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>`;
- const stamp="2026-12-20T02:14:24+03:00";
+ const stamp="2026-12-20T02:37:27+03:00";
  const releaseDate=`<time class="releaseTime" datetime="${stamp}"><bdi dir="ltr">${stamp.slice(0,10).split("-").reverse().join("/")} · ${stamp.slice(11,16)}</bdi> · ${t("توقيت تركيا","Türkiye time","Türkiye saati")}</time>`;
  const versionLabel=`<bdi dir="ltr">MarkLearn ${release}</bdi>`;
  $("deviceSettings").insertAdjacentHTML("beforeend",`<section id="newDevice" class="releaseNote">
