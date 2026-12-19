@@ -219,11 +219,11 @@ ${plan()}
  async function copy(text){
   const result=$("jCopied");
   result.replaceChildren();
-  try{await navigator.clipboard.writeText(text);result.textContent="تم النسخ.";}
+  try{await navigator.clipboard.writeText(text);result.textContent="تم النسخ.";if(result.isConnected&&activeView==="journey")window.markClipFeedback?.("copied",result);}
   catch{
    const area=document.createElement("textarea");area.value=text;area.readOnly=true;area.rows=4;
    area.setAttribute("aria-label","نص جاهز للنسخ");result.append("حدّد النص واختر نسخ.",area);
-   if(result.isConnected){area.focus();area.select();}
+   if(result.isConnected){area.focus();area.select();if(activeView==="journey")window.markClipFeedback?.("copyHelp",result);}
   }
  }
  function open(n,focus=false){

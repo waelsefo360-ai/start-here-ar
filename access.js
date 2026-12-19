@@ -71,7 +71,7 @@
   $("pinApp").hidden=installed;
   $("installBody").innerHTML=`<div class="box installPanel">${document.querySelector(".brand svg").outerHTML}<div><h2>${mark}</h2><p>${installed?t("التطبيق مثبّت على هذا الجهاز.","Already installed here.","Bu cihazda kurulu."):t("افتح دروسك من أيقونة مارك. بعد التحميل الأول، تعمل التمارين دون اتصال. تحتاج المواقع والفيديوهات الخارجية إلى الإنترنت.","Open lessons from Mark’s icon. Practice works offline after the first full load. External sites and videos need a connection.","Dersleri Mark simgesinden aç. İlk tam yüklemeden sonra çevrimdışı çalışabilirsin. Dış siteler ve videolar internet gerektirir.")}</p></div>
   ${local?`<a class="btn primary" href="${siteURL}#install">${t("افتح الموقع للتثبيت","Open live site to install","Kurulum için siteye git")}</a>`:pending&&!installed?`<button id="installNow" class="primary">${icon("install")}${install}</button>`:""}</div>
-  ${[preferred,...[0,1,2].filter(i=>i!==preferred)].map(i=>`<details class="device" ${i===preferred?"open":""}><summary>${devices[i][0]}</summary><p>${devices[i][1]}</p></details>`).join("")}
+  ${[preferred,...[0,1,2].filter(i=>i!==preferred)].map(i=>`<details class="device" data-device="${i}" ${i===preferred?"open":""}><summary>${devices[i][0]}</summary><p>${devices[i][1]}</p></details>`).join("")}
   <a class="go" href="#home">${start}${icon("arrow")}</a>`;
   if($("installNow"))$("installNow").onclick=async()=>{
    const prompt=pending;if(!prompt)return;
@@ -100,16 +100,7 @@
  if(ar)media.insertAdjacentHTML("beforeend",`<div class="sourceStrip"><a href="https://elzero.org/courses/html" rel="noreferrer">${icon("code")} أساسيات HTML بالعربية · الزيرو</a><a href="https://github.com/EbookFoundation/free-programming-books/blob/main/courses/free-courses-ar.md" rel="noreferrer">${icon("book")} دورات عربية مجانية على GitHub</a></div>`);
  const extra=document.createElement("div");extra.id="currentVideo";
  $("course").after(extra);
- const channel=() => activeView==="journey"?"journey"+window.journey.step():activeView==="publish"?"publish"+(training.at+1):activeView;
  const speech=$("spoken"),hear=$("hearMark");
- let voice,version=0;
- function silent(){
-  version++;document.body.classList.remove("isVoicing");
-  if(voice){dispose(voice);voice=null;}
-
-  hear.setAttribute("aria-expanded","false");hear.lastElementChild.textContent=listen;
-  speech.hidden=true;speech.replaceChildren();
- }
 const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}catch{return fallback;}};
  const remember=(k,v)=>{try{localStorage.setItem("mark."+k,v);}catch{/* Optional storage */}};
  const settings=t("الإعدادات","Settings","Ayarlar");
@@ -120,7 +111,7 @@ const audioPref="speaker."+lang;
  let selected=pref(audioPref,lang);
  if(!Object.hasOwn(bundle,selected))selected=lang;
  const versionedCache="marklearn-audio-v1";
- const packFile=k=>"./voice-"+k+".zip?v="+bundle[k].hash.slice(0,12);
+ const packFile=k=>"./speak-"+k+".zip?v="+bundle[k].hash.slice(0,12);
  const stored=async k=>{
   if(window.markEmbedded)return true;
   if(!window.caches||local)return false;
@@ -177,11 +168,12 @@ const audioPref="speaker."+lang;
  const speakerOptions=()=>Object.entries(langs).map(([k,label])=>`<option value="${k}" ${k===selected?"selected":""}>${label}</option>`).join("");
 
  $("prefsBody").innerHTML=`<section class="box prefGroup"><h2>${icon("chat")} ${voiceText}</h2>
- <p>${t("30 شرحًا قصيرًا بصوت اصطناعي. احفظ الحزمة هنا لتسمعها بلا إنترنت، أو نزّل ملفها لاستعادتها لاحقًا.","30 short explanations with a synthetic voice. Save for offline playback or export a backup file.","Yapay sesle anlatılan 30 kısa Türkçe dersi çevrimdışı kullanım için kaydet ya da yedekle.")}</p>
+ <p>${t("اضغط «اسمع مارك» ليتابع معك الشرح والتمارين بصوت اصطناعي. تتوفر 286 مقطعًا لكل لغة تشمل الأسئلة والتلميحات والأرقام.","Tap Listen for guided narration. Each language has 286 synthetic voice clips including questions, hints and digits.","Sesli rehber için Dinle’ye dokun. Her dilde sorular, ipuçları ve rakamlar dahil 286 yapay ses kaydı var.")}</p>
  <label>${t("لغة الشرح","Audio language","Anlatım dili")}<select id="voiceName">${speakerOptions()}</select></label>
  <label>${t("سرعة الكلام","Speech speed","Konuşma hızı")}<select id="voiceRate" lang="en" dir="ltr">${rates()}</select></label>
  <div class="buttons"><button id="voiceTry">${icon("video")} ${t("اسمع عيّنة","Preview","Dene")}</button><button class="primary" id="voiceSave">${icon("download")} ${t("حفظ بلا إنترنت","Save offline","Çevrimdışı kaydet")}</button></div>
  <div id="voiceSample"></div><p class="note" role="status" id="packStatus"></p>
+ <div id="readerPrefs"></div>
  <details><summary>${t("ملف الصوت والنسخ الاحتياطي","Audio file and backup","Ses dosyası ve yedek")}</summary>
  <button id="voiceFile">${t("تنزيل ملفات MP3 في ZIP","Download MP3 files · ZIP","MP3 paketini indir · ZIP")}</button>
  <label>${t("استعادة ملف مارك ليرن","Restore MarkLearn file","MarkLearn dosyasını geri yükle")}<input id="voiceImport" type="file" accept=".zip,application/zip"></label>
@@ -236,10 +228,10 @@ const audioPref="speaker."+lang;
  $("appMode").value=state.theme||"auto";
  $("appMode").onchange=e=>{state.theme=e.target.value==="auto"?null:e.target.value;theme();persist();};
  $("autoPlay").onchange=()=>{if($("autoPlay").checked!==window.slidesRunning())$("slidePlay").click();};
- $("voiceName").onchange=e=>{stopSample();selected=e.target.value;remember(audioPref,selected);update();};
- $("voiceRate").onchange=e=>{speed=Number(e.target.value);remember("rate",speed);const a=$("voiceSample").querySelector("audio");if(a)a.playbackRate=speed;};
+ $("voiceName").onchange=e=>{stopSample();selected=e.target.value;remember(audioPref,selected);update();guide.changeLanguage();};
+ $("voiceRate").onchange=e=>{speed=Number(e.target.value);remember("rate",speed);const a=$("voiceSample").querySelector("audio");if(a)a.playbackRate=speed;guide.setSpeed(speed);};
  $("voiceTry").onclick=async()=>{
-  stopSample();const k=selected,request=sampleId;
+  guide.close();stopSample();const k=selected,request=sampleId;
   try{
    const data=await clip(k,"journey1");
    if(request!==sampleId||k!==selected||activeView!=="preferences")return;
@@ -252,12 +244,20 @@ const audioPref="speaker."+lang;
   const cache=await window.caches.open(versionedCache);
   await cache.put(packFile(k),new window.Response(data,{headers:{"Content-Type":"application/zip"}}));
   await update();
+  // Drop a superseded local pack only after its replacement is saved.
+  const currentURL=new URL(packFile(k),location.href);
+  for(const request of await cache.keys()){
+   const oldURL=new URL("./voice-"+k+".zip",location.href);
+   const savedURL=new URL(request.url);
+   if(savedURL.origin!==currentURL.origin)continue;
+   if((savedURL.pathname===currentURL.pathname||savedURL.pathname===oldURL.pathname)&&request.url!==currentURL.href)await cache.delete(request);
+  }
  };
  $("voiceSave").onclick=async()=>{
   const k=selected;
   $("voiceSave").disabled=true;
   status.textContent=t("جارٍ حفظ الشروح…","Saving…","Kaydediliyor…");
-  try{await save(k,await fetchPack(k));}catch{status.textContent=failed;}
+  try{await save(k,await fetchPack(k));if(k===selected)guide.feedback("savedAudio","#packStatus");}catch{status.textContent=failed;guide.feedback("rateError","#packStatus");}
   finally{$("voiceSave").disabled=false;}
  };
  $("voiceFile").onclick=async()=>{
@@ -271,7 +271,7 @@ const audioPref="speaker."+lang;
  $("voiceImport").onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   try{
-   if(file.size>10000000)throw Error();
+   if(!Object.values(bundle).some(v=>v.bytes===file.size))throw Error();
    const data=await file.arrayBuffer();
    const key=await hash(data);
    const k=Object.keys(bundle).find(name=>bundle[name].hash===key);
@@ -283,30 +283,10 @@ const audioPref="speaker."+lang;
   e.target.value="";
  };
 
- hear.onclick=async()=>{
-  if(!speech.hidden){silent();return;}
-  const run=++version;
-  const k=channel();
-  speech.hidden=false;
-  hear.setAttribute("aria-expanded","true");
-  hear.lastElementChild.textContent=t("إغلاق","Close","Kapat");
-  speech.innerHTML=`<div class="narration"><span>${t("مارك · صوت اصطناعي","Mark · synthetic voice","Mark · yapay ses")}</span><button class="plain" aria-label="${t("إغلاق","Close","Kapat")}">${icon("close")}</button></div><p></p><small role="status"></small>`;
-  speech.querySelector("button").onclick=()=>{silent();hear.focus();};
-  const p=speech.querySelector("p");
-  p.textContent=window.markTexts[selected][k];p.lang=selected;p.dir=selected==="ar"?"rtl":"ltr";
-  try{
-   {
-    const pack=await clip(selected,k);
-    if(run!==version)return;
-    voice=document.createElement("audio");voice.controls=true;speakState(voice);
-    voice.src=URL.createObjectURL(pack);voice.playbackRate=speed;
-    voice.setAttribute("aria-label",voiceText);
-    speech.querySelector(".narration").after(voice);
-    await voice.play();
-   }
-  }catch{if(run===version)speech.querySelector("small").textContent=t("إن لم يبدأ الصوت، اقرأ الشرح هنا أو اضغط تشغيل إن ظهر.","Check your connection or press Play.","Bağlantıyı kontrol et veya Oynat’a bas.");}
- };
- window.addEventListener("pagehide",()=>{silent();stopSample();});
+ const guide=window.makeMarkGuide({
+  speech,hear,clip,t,pref,remember,stopSample,dispose,lang:()=>selected,rate:()=>speed,listen
+ });
+ window.addEventListener("pagehide",()=>{guide.close();stopSample();});
 // Keep the selected nav shape on the real tab, including resized & RTL layouts.
  const navigation=document.querySelector("header nav");
  let lastView="";
@@ -344,7 +324,7 @@ const audioPref="speaker."+lang;
  // Short, interrupted feedback only. The next click never waits for a transition.
  function speakState(a){
   for (const name of ["playing","waiting","pause","ended","error","emptied"])a.addEventListener(name,()=>{
-   if(a!==voice&&!a.isConnected)return;
+   if(!a.isConnected)return;
    document.body.classList.toggle("isVoicing",name==="playing");
   });
  }
@@ -373,13 +353,11 @@ const audioPref="speaker."+lang;
 
  window.markRefresh=()=>{
   motionUpdate();
-  silent();stopSample();
+  stopSample();guide.refresh();
   if(activeView==="preferences"){
    $("autoPlay").checked=window.slidesRunning();$("appMode").value=state.theme||"auto";update();
   }
   window.scheduleSlides?.();
-  const k=channel();
-  hear.hidden=["library","install","preferences"].includes(k);
   $("pageBack").hidden=activeView==="home";
   $("pinApp").hidden=installed||activeView!=="home";
   for(const a of $("utility").querySelectorAll("a")){

@@ -222,13 +222,14 @@ async function copyLesson(button){
  result.replaceChildren();
  try{
   await navigator.clipboard.writeText(url);
+  if(activeView===id)window.markClipFeedback?.("copied",result);
   result.textContent="نُسخ الرابط. يمكنك إرساله الآن.";
  }catch{
   const input=document.createElement("input");
   input.readOnly=true;input.dir="ltr";input.value=url;
   input.setAttribute("aria-label","رابط المشاركة");
   result.append("انسخ هذا الرابط لمشاركته",input);
-  if(activeView===id){input.focus();input.select();}
+  if(activeView===id){input.focus();input.select();window.markClipFeedback?.("copyHelp",result);}
  }
 }
 function clearReset(){
@@ -419,6 +420,7 @@ let step=0,branchName="";
 const original="حديقتي الصغيرة";
 function branch(){
  const [title,desc,label]=branchSteps[step];
+ $("branchTitle").dataset.stage=String(step+1);
  $("branchTitle").textContent=title;$("branchDirection").textContent=desc;
  $("branchAction").textContent=label;$("retryBranch").hidden=step===0;
  $("branchStep").textContent=num(step)+" من 4";
@@ -508,6 +510,7 @@ function startTest(indexes=questions.map((_,i)=>i)){
 }
 function drawQuestion(){
  const [target,text,options,right,why]=questions[round[pos]];
+ $("test").dataset.question=String(round[pos]+1);
  $("test").innerHTML=`<p>السؤال ${num(pos+1)} من ${num(round.length)}</p><progress aria-label="الأسئلة المجابة" max="${round.length}" value="${pos}"></progress><h2 tabindex="-1">${text}</h2>${options.map(a=>`<button class="option"><bdi>${escapeText(a)}</bdi></button>`).join("")}<div role="status" id="feedback"></div><button id="next" hidden class="primary">${pos===round.length-1?"اعرض النتيجة":"السؤال التالي"}</button>`;
  const buttons=[...document.querySelectorAll(".option")];
  buttons.forEach((b,i)=>{
@@ -581,7 +584,7 @@ const linkTo=id=>`<a class="go" href="#${id}">${(lesson(id)?.[2]||workshops[id][
 function glossary(){
  const list=rank($("search").value);
  $("matches").textContent=list.length?"عدد النتائج "+num(list.length):"لم نجد تطابقًا. جرّب كلمة مثل فرع أو حفظ أو HTML.";
- $("glossary").innerHTML=list.map(([title,en,,answer,id],i)=>`<details ${i===0&&$("search").value?"open":""}><summary>${title} <bdi>${en}</bdi></summary><p>${answer}</p>${linkTo(id)}</details>`).join("");
+ $("glossary").innerHTML=list.map(([title,en,,answer,id],i)=>`<details data-voice-topic="coach${topics.findIndex(topic=>topic[0]===title)+1}" ${i===0&&$("search").value?"open":""}><summary>${title} <bdi>${en}</bdi></summary><p>${answer}</p>${linkTo(id)}</details>`).join("");
 }
 $("search").oninput=glossary;glossary();
 function ask(input){
@@ -648,28 +651,28 @@ function simulate(next=training.at,focus=true){
  $("prevStep").disabled=next===0;
  const label=next===0?"github.com/new":next===7?"معاينة الزائر":next>5?"معاينة محلية":"your-name / "+t.name+(next===4||next===5?" / Pages":"");
  stage.innerHTML=`<div class="coach"><h2 tabindex="-1" id="taskTitle"><span aria-hidden="true">${icon(stepsIcons[next])}</span> ${title}</h2><p>${tip}</p><details><summary>${why}</summary><p>${explain}</p></details></div><div class="box mock"><div class="mockbar"><span aria-hidden="true"></span><bdi>${label}</bdi></div><div class="screen">${panels[next]()}<p id="coachError" role="alert" class="error"></p></div></div>`;
- const warn=text=>{$("coachError").textContent=text;$("coachError").scrollIntoView({block:"nearest"});};
+ const warn=(clipId,text)=>{$("coachError").dataset.narrate=clipId;$("coachError").textContent=text;$("coachError").scrollIntoView({block:"nearest"});};
  const bind=(id,action)=>{if($(id))$(id).onclick=action;};
  const sub=n=>{t.sub=n;simulate(t.at,false);const el=stage.querySelector(".screen button.primary")||stage.querySelector(".screen input,.screen button");el?.focus({preventScroll:true});el?.scrollIntoView({block:"nearest"});};
  bind("createRepo",()=>{
   const name=$("repoName").value.trim();
-  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,31}$/.test(name))return warn("اختر اسمًا بسيطًا من حروف إنجليزية وأرقام وشرطات، مثل my-site. اترك المسافات خارج الاسم.");
-  if(stage.querySelector('input[name="visibility"]:checked').value!=="public")return warn("الخاص مناسب لمعلوماتك الشخصية. لهذه التجربة المجانية اختر عامًّا لمشروع المثال فقط.");
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,31}$/.test(name))return warn("repoNameTip","اختر اسمًا بسيطًا من حروف إنجليزية وأرقام وشرطات، مثل my-site. اترك المسافات خارج الاسم.");
+  if(stage.querySelector('input[name="visibility"]:checked').value!=="public")return warn("publicOnly","الخاص مناسب لمعلوماتك الشخصية. لهذه التجربة المجانية اختر عامًّا لمشروع المثال فقط.");
   t.name=name;simulate(1);
  });
  bind("startUpload",()=>sub(1));bind("pickFiles",()=>sub(2));
  bind("openFiles",()=>{
   t.pick=[...stage.querySelectorAll("input:checked")].map(el=>Number(el.value));
-  if(t.pick.includes(2))return warn("توقّف. الملاحظات الشخصية ستصبح متاحة للجميع. أزل علامة الاختيار بجوار private-notes.txt.");
-  if(t.pick.includes(3))return warn("أزل اختيار website.zip. الملف المضغوط يحتاج إلى فكّه أولًا، وقد جهّزنا محتوياته لك.");
-  if(!t.pick.includes(0))return warn("اختر index.html حتى يجد المتصفح صفحة البداية.");
-  if(!t.pick.includes(1))return warn("أضف style.css أيضًا حتى تظهر ألوان الصفحة في هذا المثال.");
+  if(t.pick.includes(2))return warn("privateFile","توقّف. الملاحظات الشخصية ستصبح متاحة للجميع. أزل علامة الاختيار بجوار private-notes.txt.");
+  if(t.pick.includes(3))return warn("zipFile","أزل اختيار website.zip. الملف المضغوط يحتاج إلى فكّه أولًا، وقد جهّزنا محتوياته لك.");
+  if(!t.pick.includes(0))return warn("indexFile","اختر index.html حتى يجد المتصفح صفحة البداية.");
+  if(!t.pick.includes(1))return warn("cssFile","أضف style.css أيضًا حتى تظهر ألوان الصفحة في هذا المثال.");
   simulate(2);
  });
  if($("commitNote"))$("commitNote").value=t.summary;
  bind("commitFiles",()=>{
   const note=$("commitNote").value.trim();
-  if(!note)return warn("اكتب وصفًا قصيرًا لتتذكر سبب الحفظ، مثل إضافة أول صفحة.");
+  if(!note)return warn("saveNote","اكتب وصفًا قصيرًا لتتذكر سبب الحفظ، مثل إضافة أول صفحة.");
   t.summary=note;simulate(3);
  });
  if($("noteText"))$("noteText").textContent=t.summary;
@@ -678,13 +681,13 @@ function simulate(next=training.at,focus=true){
   $(field).value=t[field];$(field).onchange=()=>{t[field]=$(field).value;$("coachError").textContent="";};
  }
  bind("savePages",()=>{
-  if(t.mode!=="branch")return warn("اختر Deploy from a branch. خيار Actions يحتاج إعدادًا آخر لا نحتاجه لملف جاهز.");
-  if(t.ref!=="main")return warn("None تعني أنك لم تحدّد فرعًا بعد. اختر main حيث حفظت الملفين.");
-  if(t.folder!=="root")return warn("لا يوجد مجلد docs في مثالنا. اختر /(root) لأن الملفين في المستوى الأول.");
+  if(t.mode!=="branch")return warn("pageSource","اختر Deploy from a branch. خيار Actions يحتاج إعدادًا آخر لا نحتاجه لملف جاهز.");
+  if(t.ref!=="main")return warn("pageBranch","None تعني أنك لم تحدّد فرعًا بعد. اختر main حيث حفظت الملفين.");
+  if(t.folder!=="root")return warn("pageRoot","لا يوجد مجلد docs في مثالنا. اختر /(root) لأن الملفين في المستوى الأول.");
   simulate(5);
  });
  bind("buildStatus",()=>sub(1));bind("visit",()=>simulate(6));
- bind("codeURL",()=>warn("هذا عنوان المستودع. سيشاهد صديقك قائمة الملفات. اختر العنوان الذي يحتوي على github.io لعرض الموقع."));
+ bind("codeURL",()=>warn("badLink","هذا عنوان المستودع. سيشاهد صديقك قائمة الملفات. اختر العنوان الذي يحتوي على github.io لعرض الموقع."));
  bind("siteURL",()=>simulate(7));bind("paste",()=>sub(1));
  bind("openLink",()=>{finish("publish");simulate(8);});
  bind("redoPublish",()=>{resetWalk();simulate(0);});

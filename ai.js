@@ -101,11 +101,12 @@
     const unchanged=()=>index===current && field.value.trim()===text && !root.closest("[hidden]");
     try {
       await navigator.clipboard.writeText(text);
+      if (unchanged())window.markClipFeedback?.("copied","#aiCopied");
       if (unchanged()) get("aiCopied").textContent="نُسخ الطلب. افتح الأداة والصقه في خانة الرسالة، ثم راجعه قبل الإرسال.";
     } catch {
       if (!unchanged()) return;
       field.focus();
-      field.select();
+      field.select();window.markClipFeedback?.("copyHelp","#aiCopied");
       get("aiCopied").textContent="تعذّر النسخ التلقائي. اختر «نسخ» للنص المحدّد.";
     }
   };

@@ -147,6 +147,7 @@
     for (const button of panel.querySelectorAll(".quick button")) {
       button.hidden=followups.some(label=>normal(label)===normal(button.dataset.query))||normal(button.dataset.query)===normal(title);
     }
+    response.dataset.narrate=topic?"coach"+(topics.indexOf(topic)+1):!explain&&!guidance?"helperFallback":view==="publish"?(explain?"pubWhy":"publish")+(training.at+1):view==="journey"?(explain?"jWhy":"journey")+window.journey.step():view;
     response.innerHTML = `${message}<div class="answer"><h3 tabindex="-1">${title}</h3><p>${text}</p>${action}</div><div class="coach-prompts"></div>`;
     for (const label of followups) {
       const button = document.createElement("button");

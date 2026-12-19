@@ -222,7 +222,7 @@ form input{min-width:0}
  .box{padding:1rem}
  nav a{font-size:.71rem}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}*:not(svg *){transform:none!important}}
 @media(forced-colors:active){.swatch[aria-pressed="true"],nav a[aria-current]{outline:2px solid Highlight}}
 /* شريط ثابت ومسار عملي للتدريب */
 :root{--bar-height:84px}

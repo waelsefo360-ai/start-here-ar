@@ -109,7 +109,7 @@
   try{if(localStorage.getItem("mark.slides")==="off")running=false;}catch{/* Optional preference */}
   function schedule(){
     clearTimeout(timer);
-    if(running&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
+    if(running&&!document.body.classList.contains("markReading")&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
       timer=setTimeout(()=>show(active+1,true),6900);
   }
   function playback(on) {

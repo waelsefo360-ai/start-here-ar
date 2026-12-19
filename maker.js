@@ -129,6 +129,7 @@
   const result=nearest(examples,q);
   $("reply").firstElementChild.textContent=result.answer;
   $("reason").textContent=result.reason;
+  $("reply").dataset.matched=String(examples.some(pair=>pair[1]===result.answer));
   enter($("reply"),0,5);
   if(examples.length&&q.trim()){tested=revision;progress(2);}
   $("reason").scrollIntoView({block:"nearest"});
@@ -149,6 +150,7 @@
   }
  }
  $("downloadBot").onclick=()=>{
+  $("saveHint").dataset.exported="no";
   if($("botQuestion").value.trim()||$("botReply").value.trim()){$("saveHint").textContent="لديك مثال غير محفوظ. أكمل حفظه أولًا.";$("botQuestion").focus();return;}
   if(!examples.length){$("saveHint").textContent="أضف مثالًا أولًا.";return;}
   if(tested!==revision){$("saveHint").textContent="جرّب سؤالًا بعد آخر تعديل للتأكد من النتيجة قبل التنزيل.";$("probe").focus();return;}
@@ -160,7 +162,7 @@
   <body><main><h1>${name}</h1><form id="questions"><label for="q">بماذا أساعدك؟</label><input id="q" maxlength="200" required autocomplete="off"><button>اسأل</button></form>
   <div aria-live="polite"><p id="result">أجيب من أمثلة محفوظة على جهازك.</p><small id="explanation"></small></div><details><summary>جرّب سؤالًا</summary><div id="examples"></div></details>
   <small>صُنع في ورشة مارك ليرن · برمجة وتنفيذ محمد كل</small></main><script>${tokens.toString()}\n${nearest.toString()}\n(${portableApp.toString()})(${data});<\/script></body></html>`;
-  download("index.html",file,"text/html");progress(3);
+  download("index.html",file,"text/html");progress(3);$("saveHint").dataset.exported="yes";
   $("saveHint").textContent="افتح index.html من تنزيلاتك. لن يراه الآخرون حتى تشاركه أو تنشره.";
  };
  render();

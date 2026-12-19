@@ -223,13 +223,14 @@ async function copyLesson(button){
  result.replaceChildren();
  try{
   await navigator.clipboard.writeText(url);
+  if(activeView===id)window.markClipFeedback?.("copied",result);
   result.textContent="Link copied. You can share it now.";
  }catch{
   const input=document.createElement("input");
   input.readOnly=true;input.dir="ltr";input.value=url;
   input.setAttribute("aria-label","Share link");
   result.append("Copy this link to share it",input);
-  if(activeView===id){input.focus();input.select();}
+  if(activeView===id){input.focus();input.select();window.markClipFeedback?.("copyHelp",result);}
  }
 }
 function clearReset(){
@@ -420,6 +421,7 @@ let step=0,branchName="";
 const original="My little garden";
 function branch(){
  const [title,desc,label]=branchSteps[step];
+ $("branchTitle").dataset.stage=String(step+1);
  $("branchTitle").textContent=title;$("branchDirection").textContent=desc;
  $("branchAction").textContent=label;$("retryBranch").hidden=step===0;
  $("branchStep").textContent=num(step)+" of 4";
@@ -509,6 +511,7 @@ function startTest(indexes=questions.map((_,i)=>i)){
 }
 function drawQuestion(){
  const [target,text,options,right,why]=questions[round[pos]];
+ $("test").dataset.question=String(round[pos]+1);
  $("test").innerHTML=`<p>Question ${num(pos+1)} of ${num(round.length)}</p><progress aria-label="Questions answered" max="${round.length}" value="${pos}"></progress><h2 tabindex="-1">${text}</h2>${options.map(a=>`<button class="option"><bdi>${escapeText(a)}</bdi></button>`).join("")}<div role="status" id="feedback"></div><button id="next" hidden class="primary">${pos===round.length-1?"See results":"Next question"}</button>`;
  const buttons=[...document.querySelectorAll(".option")];
  buttons.forEach((b,i)=>{
@@ -582,7 +585,7 @@ const linkTo=id=>`<a class="go" href="#${id}">${(lesson(id)?.[2]||workshops[id][
 function glossary(){
  const list=rank($("search").value);
  $("matches").textContent=list.length?"Results found "+num(list.length):"No matches. Try branch, save or HTML.";
- $("glossary").innerHTML=list.map(([title,en,,answer,id],i)=>`<details ${i===0&&$("search").value?"open":""}><summary>${title} <bdi>${en}</bdi></summary><p>${answer}</p>${linkTo(id)}</details>`).join("");
+ $("glossary").innerHTML=list.map(([title,en,,answer,id],i)=>`<details data-voice-topic="coach${topics.findIndex(topic=>topic[0]===title)+1}" ${i===0&&$("search").value?"open":""}><summary>${title} <bdi>${en}</bdi></summary><p>${answer}</p>${linkTo(id)}</details>`).join("");
 }
 $("search").oninput=glossary;glossary();
 function ask(input){
@@ -649,28 +652,28 @@ function simulate(next=training.at,focus=true){
  $("prevStep").disabled=next===0;
  const label=next===0?"github.com/new":next===7?"Visitor preview":next>5?"Local preview":"your-name / "+t.name+(next===4||next===5?" / Pages":"");
  stage.innerHTML=`<div class="coach"><h2 tabindex="-1" id="taskTitle"><span aria-hidden="true">${icon(stepsIcons[next])}</span> ${title}</h2><p>${tip}</p><details><summary>${why}</summary><p>${explain}</p></details></div><div class="box mock"><div class="mockbar"><span aria-hidden="true"></span><bdi>${label}</bdi></div><div class="screen">${panels[next]()}<p id="coachError" role="alert" class="error"></p></div></div>`;
- const warn=text=>{$("coachError").textContent=text;$("coachError").scrollIntoView({block:"nearest"});};
+ const warn=(clipId,text)=>{$("coachError").dataset.narrate=clipId;$("coachError").textContent=text;$("coachError").scrollIntoView({block:"nearest"});};
  const bind=(id,action)=>{if($(id))$(id).onclick=action;};
  const sub=n=>{t.sub=n;simulate(t.at,false);const el=stage.querySelector(".screen button.primary")||stage.querySelector(".screen input,.screen button");el?.focus({preventScroll:true});el?.scrollIntoView({block:"nearest"});};
  bind("createRepo",()=>{
   const name=$("repoName").value.trim();
-  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,31}$/.test(name))return warn("Choose a simple name like my-site. Use English letters, digits and hyphens without spaces.");
-  if(stage.querySelector('input[name="visibility"]:checked').value!=="public")return warn("Use Private for personal material. Choose Public only for this free sample project.");
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,31}$/.test(name))return warn("repoNameTip","Choose a simple name like my-site. Use English letters, digits and hyphens without spaces.");
+  if(stage.querySelector('input[name="visibility"]:checked').value!=="public")return warn("publicOnly","Use Private for personal material. Choose Public only for this free sample project.");
   t.name=name;simulate(1);
  });
  bind("startUpload",()=>sub(1));bind("pickFiles",()=>sub(2));
  bind("openFiles",()=>{
   t.pick=[...stage.querySelectorAll("input:checked")].map(el=>Number(el.value));
-  if(t.pick.includes(2))return warn("Stop. Your personal notes would be visible to everyone. Uncheck private-notes.txt.");
-  if(t.pick.includes(3))return warn("Uncheck website.zip. You need to extract archives first. The files are already available here.");
-  if(!t.pick.includes(0))return warn("Select index.html so the browser can find the home page.");
-  if(!t.pick.includes(1))return warn("Select style.css too so the sample page shows its colors.");
+  if(t.pick.includes(2))return warn("privateFile","Stop. Your personal notes would be visible to everyone. Uncheck private-notes.txt.");
+  if(t.pick.includes(3))return warn("zipFile","Uncheck website.zip. You need to extract archives first. The files are already available here.");
+  if(!t.pick.includes(0))return warn("indexFile","Select index.html so the browser can find the home page.");
+  if(!t.pick.includes(1))return warn("cssFile","Select style.css too so the sample page shows its colors.");
   simulate(2);
  });
  if($("commitNote"))$("commitNote").value=t.summary;
  bind("commitFiles",()=>{
   const note=$("commitNote").value.trim();
-  if(!note)return warn("Describe the change briefly so you remember it later. Try Add home page.");
+  if(!note)return warn("saveNote","Describe the change briefly so you remember it later. Try Add home page.");
   t.summary=note;simulate(3);
  });
  if($("noteText"))$("noteText").textContent=t.summary;
@@ -679,13 +682,13 @@ function simulate(next=training.at,focus=true){
   $(field).value=t[field];$(field).onchange=()=>{t[field]=$(field).value;$("coachError").textContent="";};
  }
  bind("savePages",()=>{
-  if(t.mode!=="branch")return warn("Select Deploy from a branch. Actions requires extra setup that this example does not need.");
-  if(t.ref!=="main")return warn("None means no branch is selected. Choose main where you saved both files.");
-  if(t.folder!=="root")return warn("This example has no docs folder. Choose /(root) because both files are at the top level.");
+  if(t.mode!=="branch")return warn("pageSource","Select Deploy from a branch. Actions requires extra setup that this example does not need.");
+  if(t.ref!=="main")return warn("pageBranch","None means no branch is selected. Choose main where you saved both files.");
+  if(t.folder!=="root")return warn("pageRoot","This example has no docs folder. Choose /(root) because both files are at the top level.");
   simulate(5);
  });
  bind("buildStatus",()=>sub(1));bind("visit",()=>simulate(6));
- bind("codeURL",()=>warn("That is the repository address. Your friend would see a list of files. Choose the github.io address to show your site."));
+ bind("codeURL",()=>warn("badLink","That is the repository address. Your friend would see a list of files. Choose the github.io address to show your site."));
  bind("siteURL",()=>simulate(7));bind("paste",()=>sub(1));
  bind("openLink",()=>{finish("publish");simulate(8);});
  bind("redoPublish",()=>{resetWalk();simulate(0);});
@@ -831,7 +834,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   try{if(localStorage.getItem("mark.slides")==="off")running=false;}catch{/* Optional preference */}
   function schedule(){
     clearTimeout(timer);
-    if(running&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
+    if(running&&!document.body.classList.contains("markReading")&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
       timer=setTimeout(()=>show(active+1,true),6900);
   }
   function playback(on) {
@@ -1046,6 +1049,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
     for (const button of panel.querySelectorAll(".quick button")) {
       button.hidden=followups.some(label=>normal(label)===normal(button.dataset.query))||normal(button.dataset.query)===normal(title);
     }
+    response.dataset.narrate=topic?"coach"+(topics.indexOf(topic)+1):!explain&&!guidance?"helperFallback":view==="publish"?(explain?"pubWhy":"publish")+(training.at+1):view==="journey"?(explain?"jWhy":"journey")+window.journey.step():view;
     response.innerHTML = `${message}<div class="answer"><h3 tabindex="-1">${title}</h3><p>${text}</p>${action}</div><div class="coach-prompts"></div>`;
     for (const label of followups) {
       const button = document.createElement("button");
@@ -1166,11 +1170,12 @@ if(location.protocol==="https:"||location.protocol==="http:"){
     const unchanged=()=>index===current && field.value.trim()===text && !root.closest("[hidden]");
     try {
       await navigator.clipboard.writeText(text);
+      if (unchanged())window.markClipFeedback?.("copied","#aiCopied");
       if (unchanged()) get("aiCopied").textContent="Prompt copied. Open the tool, paste it in the message box and review before sending.";
     } catch {
       if (!unchanged()) return;
       field.focus();
-      field.select();
+      field.select();window.markClipFeedback?.("copyHelp","#aiCopied");
       get("aiCopied").textContent="Automatic copy failed. Choose Copy for the selected text.";
     }
   };
@@ -1592,6 +1597,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   const result=nearest(examples,q);
   $("reply").firstElementChild.textContent=result.answer;
   $("reason").textContent=result.reason;
+  $("reply").dataset.matched=String(examples.some(pair=>pair[1]===result.answer));
   enter($("reply"),0,5);
   if(examples.length&&q.trim()){tested=revision;progress(2);}
   $("reason").scrollIntoView({block:"nearest"});
@@ -1612,6 +1618,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   }
  }
  $("downloadBot").onclick=()=>{
+  $("saveHint").dataset.exported="no";
   if($("botQuestion").value.trim()||$("botReply").value.trim()){$("saveHint").textContent="Save your unfinished example first.";$("botQuestion").focus();return;}
   if(!examples.length){$("saveHint").textContent="Add an example first.";return;}
   if(tested!==revision){$("saveHint").textContent="Test a question after your latest change before downloading.";$("probe").focus();return;}
@@ -1623,7 +1630,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   <body><main><h1>${name}</h1><form id="questions"><label for="q">How can I help?</label><input id="q" maxlength="200" required autocomplete="off"><button>Ask</button></form>
   <div aria-live="polite"><p id="result">I answer from examples saved on your device.</p><small id="explanation"></small></div><details><summary>Try a question</summary><div id="examples"></div></details>
   <small>Made in the MarkLearn workshop · Developed by Muhammad Kul</small></main><script>${tokens.toString()}\n${nearest.toString()}\n(${portableApp.toString()})(${data});<\/script></body></html>`;
-  download("index.html",file,"text/html");progress(3);
+  download("index.html",file,"text/html");progress(3);$("saveHint").dataset.exported="yes";
   $("saveHint").textContent="Open index.html from Downloads. Others can see it only when you share or publish it.";
  };
  render();
@@ -1852,11 +1859,11 @@ If possible, test the main actions and empty input at phone and desktop widths. 
  async function copy(text){
   const result=$("jCopied");
   result.replaceChildren();
-  try{await navigator.clipboard.writeText(text);result.textContent="Copied.";}
+  try{await navigator.clipboard.writeText(text);result.textContent="Copied.";if(result.isConnected&&activeView==="journey")window.markClipFeedback?.("copied",result);}
   catch{
    const area=document.createElement("textarea");area.value=text;area.readOnly=true;area.rows=4;
    area.setAttribute("aria-label","Text ready to copy");result.append("Select the text and choose Copy.",area);
-   if(result.isConnected){area.focus();area.select();}
+   if(result.isConnected){area.focus();area.select();if(activeView==="journey")window.markClipFeedback?.("copyHelp",result);}
   }
  }
  function open(n,focus=false){

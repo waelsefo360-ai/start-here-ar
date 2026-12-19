@@ -223,13 +223,14 @@ async function copyLesson(button){
  result.replaceChildren();
  try{
   await navigator.clipboard.writeText(url);
+  if(activeView===id)window.markClipFeedback?.("copied",result);
   result.textContent="Bağlantı kopyalandı. Şimdi paylaşabilirsin.";
  }catch{
   const input=document.createElement("input");
   input.readOnly=true;input.dir="ltr";input.value=url;
   input.setAttribute("aria-label","Paylaşım bağlantısı");
   result.append("Paylaşmak için bağlantıyı kopyala",input);
-  if(activeView===id){input.focus();input.select();}
+  if(activeView===id){input.focus();input.select();window.markClipFeedback?.("copyHelp",result);}
  }
 }
 function clearReset(){
@@ -420,6 +421,7 @@ let step=0,branchName="";
 const original="Küçük bahçem";
 function branch(){
  const [title,desc,label]=branchSteps[step];
+ $("branchTitle").dataset.stage=String(step+1);
  $("branchTitle").textContent=title;$("branchDirection").textContent=desc;
  $("branchAction").textContent=label;$("retryBranch").hidden=step===0;
  $("branchStep").textContent=num(step)+" / 4";
@@ -509,6 +511,7 @@ function startTest(indexes=questions.map((_,i)=>i)){
 }
 function drawQuestion(){
  const [target,text,options,right,why]=questions[round[pos]];
+ $("test").dataset.question=String(round[pos]+1);
  $("test").innerHTML=`<p>Soru ${num(pos+1)} / ${num(round.length)}</p><progress aria-label="Cevaplanan sorular" max="${round.length}" value="${pos}"></progress><h2 tabindex="-1">${text}</h2>${options.map(a=>`<button class="option"><bdi>${escapeText(a)}</bdi></button>`).join("")}<div role="status" id="feedback"></div><button id="next" hidden class="primary">${pos===round.length-1?"Sonucu gör":"Sonraki soru"}</button>`;
  const buttons=[...document.querySelectorAll(".option")];
  buttons.forEach((b,i)=>{
@@ -582,7 +585,7 @@ const linkTo=id=>`<a class="go" href="#${id}">${(lesson(id)?.[2]||workshops[id][
 function glossary(){
  const list=rank($("search").value);
  $("matches").textContent=list.length?"Sonuç sayısı "+num(list.length):"Sonuç yok. Şunları dene · dal, kaydet veya HTML.";
- $("glossary").innerHTML=list.map(([title,en,,answer,id],i)=>`<details ${i===0&&$("search").value?"open":""}><summary>${title} <bdi>${en}</bdi></summary><p>${answer}</p>${linkTo(id)}</details>`).join("");
+ $("glossary").innerHTML=list.map(([title,en,,answer,id],i)=>`<details data-voice-topic="coach${topics.findIndex(topic=>topic[0]===title)+1}" ${i===0&&$("search").value?"open":""}><summary>${title} <bdi>${en}</bdi></summary><p>${answer}</p>${linkTo(id)}</details>`).join("");
 }
 $("search").oninput=glossary;glossary();
 function ask(input){
@@ -649,28 +652,28 @@ function simulate(next=training.at,focus=true){
  $("prevStep").disabled=next===0;
  const label=next===0?"github.com/new":next===7?"Ziyaretçi önizlemesi":next>5?"Yerel önizleme":"your-name / "+t.name+(next===4||next===5?" / Pages":"");
  stage.innerHTML=`<div class="coach"><h2 tabindex="-1" id="taskTitle"><span aria-hidden="true">${icon(stepsIcons[next])}</span> ${title}</h2><p>${tip}</p><details><summary>${why}</summary><p>${explain}</p></details></div><div class="box mock"><div class="mockbar"><span aria-hidden="true"></span><bdi>${label}</bdi></div><div class="screen">${panels[next]()}<p id="coachError" role="alert" class="error"></p></div></div>`;
- const warn=text=>{$("coachError").textContent=text;$("coachError").scrollIntoView({block:"nearest"});};
+ const warn=(clipId,text)=>{$("coachError").dataset.narrate=clipId;$("coachError").textContent=text;$("coachError").scrollIntoView({block:"nearest"});};
  const bind=(id,action)=>{if($(id))$(id).onclick=action;};
  const sub=n=>{t.sub=n;simulate(t.at,false);const el=stage.querySelector(".screen button.primary")||stage.querySelector(".screen input,.screen button");el?.focus({preventScroll:true});el?.scrollIntoView({block:"nearest"});};
  bind("createRepo",()=>{
   const name=$("repoName").value.trim();
-  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,31}$/.test(name))return warn("my-site gibi basit bir ad seç. İngilizce harf, sayı ve kısa çizgi kullan. Boşluk bırakma.");
-  if(stage.querySelector('input[name="visibility"]:checked').value!=="public")return warn("Kişisel bilgiler için Özel uygundur. Bu ücretsiz alıştırmada yalnızca örnek projeyi Herkese açık yap.");
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,31}$/.test(name))return warn("repoNameTip","my-site gibi basit bir ad seç. İngilizce harf, sayı ve kısa çizgi kullan. Boşluk bırakma.");
+  if(stage.querySelector('input[name="visibility"]:checked').value!=="public")return warn("publicOnly","Kişisel bilgiler için Özel uygundur. Bu ücretsiz alıştırmada yalnızca örnek projeyi Herkese açık yap.");
   t.name=name;simulate(1);
  });
  bind("startUpload",()=>sub(1));bind("pickFiles",()=>sub(2));
  bind("openFiles",()=>{
   t.pick=[...stage.querySelectorAll("input:checked")].map(el=>Number(el.value));
-  if(t.pick.includes(2))return warn("Dur. Kişisel notların herkese görünür. Şu dosyanın işaretini kaldır private-notes.txt.");
-  if(t.pick.includes(3))return warn("website.zip seçimini kaldır. Önce arşivi açman gerekir. İçindeki dosyaları burada hazırladık.");
-  if(!t.pick.includes(0))return warn("Tarayıcının ana sayfayı bulması için index.html dosyasını seç.");
-  if(!t.pick.includes(1))return warn("Sayfanın renklerini görmek için style.css dosyasını da seç.");
+  if(t.pick.includes(2))return warn("privateFile","Dur. Kişisel notların herkese görünür. Şu dosyanın işaretini kaldır private-notes.txt.");
+  if(t.pick.includes(3))return warn("zipFile","website.zip seçimini kaldır. Önce arşivi açman gerekir. İçindeki dosyaları burada hazırladık.");
+  if(!t.pick.includes(0))return warn("indexFile","Tarayıcının ana sayfayı bulması için index.html dosyasını seç.");
+  if(!t.pick.includes(1))return warn("cssFile","Sayfanın renklerini görmek için style.css dosyasını da seç.");
   simulate(2);
  });
  if($("commitNote"))$("commitNote").value=t.summary;
  bind("commitFiles",()=>{
   const note=$("commitNote").value.trim();
-  if(!note)return warn("Daha sonra hatırlamak için kısa bir açıklama yaz. Örneğin İlk sayfayı ekle.");
+  if(!note)return warn("saveNote","Daha sonra hatırlamak için kısa bir açıklama yaz. Örneğin İlk sayfayı ekle.");
   t.summary=note;simulate(3);
  });
  if($("noteText"))$("noteText").textContent=t.summary;
@@ -679,13 +682,13 @@ function simulate(next=training.at,focus=true){
   $(field).value=t[field];$(field).onchange=()=>{t[field]=$(field).value;$("coachError").textContent="";};
  }
  bind("savePages",()=>{
-  if(t.mode!=="branch")return warn("Deploy from a branch seçeneğini seç. Actions bu örnekte gerek olmayan ek ayarlar ister.");
-  if(t.ref!=="main")return warn("None henüz dal seçmediğini gösterir. İki dosyayı kaydettiğin main dalını seç.");
-  if(t.folder!=="root")return warn("Burada docs klasörü yok. İki dosya da ana dizinde olduğu için /(root) seç.");
+  if(t.mode!=="branch")return warn("pageSource","Deploy from a branch seçeneğini seç. Actions bu örnekte gerek olmayan ek ayarlar ister.");
+  if(t.ref!=="main")return warn("pageBranch","None henüz dal seçmediğini gösterir. İki dosyayı kaydettiğin main dalını seç.");
+  if(t.folder!=="root")return warn("pageRoot","Burada docs klasörü yok. İki dosya da ana dizinde olduğu için /(root) seç.");
   simulate(5);
  });
  bind("buildStatus",()=>sub(1));bind("visit",()=>simulate(6));
- bind("codeURL",()=>warn("Bu depo adresi. Arkadaşın bir dosya listesi görür. Siteyi göstermek için github.io içeren adresi seç."));
+ bind("codeURL",()=>warn("badLink","Bu depo adresi. Arkadaşın bir dosya listesi görür. Siteyi göstermek için github.io içeren adresi seç."));
  bind("siteURL",()=>simulate(7));bind("paste",()=>sub(1));
  bind("openLink",()=>{finish("publish");simulate(8);});
  bind("redoPublish",()=>{resetWalk();simulate(0);});
@@ -831,7 +834,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   try{if(localStorage.getItem("mark.slides")==="off")running=false;}catch{/* Optional preference */}
   function schedule(){
     clearTimeout(timer);
-    if(running&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
+    if(running&&!document.body.classList.contains("markReading")&&visible&&!document.hidden&&!hero.closest("[hidden]")&&!hero.querySelector(".welcome a:focus"))
       timer=setTimeout(()=>show(active+1,true),6900);
   }
   function playback(on) {
@@ -1046,6 +1049,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
     for (const button of panel.querySelectorAll(".quick button")) {
       button.hidden=followups.some(label=>normal(label)===normal(button.dataset.query))||normal(button.dataset.query)===normal(title);
     }
+    response.dataset.narrate=topic?"coach"+(topics.indexOf(topic)+1):!explain&&!guidance?"helperFallback":view==="publish"?(explain?"pubWhy":"publish")+(training.at+1):view==="journey"?(explain?"jWhy":"journey")+window.journey.step():view;
     response.innerHTML = `${message}<div class="answer"><h3 tabindex="-1">${title}</h3><p>${text}</p>${action}</div><div class="coach-prompts"></div>`;
     for (const label of followups) {
       const button = document.createElement("button");
@@ -1166,11 +1170,12 @@ if(location.protocol==="https:"||location.protocol==="http:"){
     const unchanged=()=>index===current && field.value.trim()===text && !root.closest("[hidden]");
     try {
       await navigator.clipboard.writeText(text);
+      if (unchanged())window.markClipFeedback?.("copied","#aiCopied");
       if (unchanged()) get("aiCopied").textContent="İstek kopyalandı. Aracı aç, mesaj kutusuna yapıştır ve göndermeden önce kontrol et.";
     } catch {
       if (!unchanged()) return;
       field.focus();
-      field.select();
+      field.select();window.markClipFeedback?.("copyHelp","#aiCopied");
       get("aiCopied").textContent="Otomatik kopyalama başarısız oldu. Seçili metin için Kopyala’yı seç.";
     }
   };
@@ -1592,6 +1597,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   const result=nearest(examples,q);
   $("reply").firstElementChild.textContent=result.answer;
   $("reason").textContent=result.reason;
+  $("reply").dataset.matched=String(examples.some(pair=>pair[1]===result.answer));
   enter($("reply"),0,5);
   if(examples.length&&q.trim()){tested=revision;progress(2);}
   $("reason").scrollIntoView({block:"nearest"});
@@ -1612,6 +1618,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   }
  }
  $("downloadBot").onclick=()=>{
+  $("saveHint").dataset.exported="no";
   if($("botQuestion").value.trim()||$("botReply").value.trim()){$("saveHint").textContent="Önce yarım kalan örneği kaydet.";$("botQuestion").focus();return;}
   if(!examples.length){$("saveHint").textContent="Önce bir örnek ekle.";return;}
   if(tested!==revision){$("saveHint").textContent="İndirmeden önce son değişikliği bir soruyla dene.";$("probe").focus();return;}
@@ -1623,7 +1630,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
   <body><main><h1>${name}</h1><form id="questions"><label for="q">Nasıl yardımcı olabilirim?</label><input id="q" maxlength="200" required autocomplete="off"><button>Sor</button></form>
   <div aria-live="polite"><p id="result">Cihazındaki kayıtlı örneklere göre yanıt veririm.</p><small id="explanation"></small></div><details><summary>Örnek soru dene</summary><div id="examples"></div></details>
   <small>MarkLearn atölyesinde oluşturuldu · Yazılım ve geliştirme · Muhammed Kul</small></main><script>${tokens.toString()}\n${nearest.toString()}\n(${portableApp.toString()})(${data});<\/script></body></html>`;
-  download("index.html",file,"text/html");progress(3);
+  download("index.html",file,"text/html");progress(3);$("saveHint").dataset.exported="yes";
   $("saveHint").textContent="İndirilenler klasöründen index.html dosyasını aç. Başkaları dosyayı ancak sen paylaştığında veya yayımladığında görebilir.";
  };
  render();
@@ -1851,11 +1858,11 @@ Mümkünse temel işlemleri ve boş girişi telefon ve bilgisayar genişliklerin
  async function copy(text){
   const result=$("jCopied");
   result.replaceChildren();
-  try{await navigator.clipboard.writeText(text);result.textContent="Kopyalandı.";}
+  try{await navigator.clipboard.writeText(text);result.textContent="Kopyalandı.";if(result.isConnected&&activeView==="journey")window.markClipFeedback?.("copied",result);}
   catch{
    const area=document.createElement("textarea");area.value=text;area.readOnly=true;area.rows=4;
    area.setAttribute("aria-label","Kopyalanacak metin");result.append("Metni seç ve Kopyala’ya dokun.",area);
-   if(result.isConnected){area.focus();area.select();}
+   if(result.isConnected){area.focus();area.select();if(activeView==="journey")window.markClipFeedback?.("copyHelp",result);}
   }
  }
  function open(n,focus=false){
