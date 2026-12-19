@@ -1,0 +1,29 @@
+.coach-bot{width:1.85rem;height:1.72rem;transition:transform .18s ease-out}
+#helperTitle .coach-bot{width:3.3rem;height:3.1rem}
+#helperTitle{display:flex;align-items:center;gap:.8rem}
+#helper>p{margin-top:.5rem;font-size:.86rem}
+#questionForm{margin:0}#ask[aria-current]{box-shadow:inset 0 0 0 2px var(--accent)}
+#questionForm{gap:.5rem}
+#question{font-size:1rem;flex:1}
+#helper #response .answer{white-space:normal}
+#helper #response .answer p{margin-top:.35rem}
+#helper #response .go{min-height:46px}
+#helper #response .coach-return{width:auto;margin:.65rem 0 0;color:var(--accent)}
+.coach-prompts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+#helper #response .coach-prompts button{width:auto;margin:0;padding:.52rem .82rem;font-size:.85rem;color:var(--accent)}
+@media(max-width:410px){
+  #ask{gap:.25rem;padding-inline:.5rem}
+  #ask .coach-bot{width:1.38rem}
+  #questionForm button{padding-inline:.78rem}
+  #question{padding-inline:.6rem}
+  #helperTitle .coach-bot{width:2.52rem}
+}
+@media(max-width:350px){#ask{font-size:0;gap:0;min-width:46px}#ask .coach-bot{width:1.8rem}}
+@media(prefers-reduced-motion:no-preference){
+  #ask:is(:hover,:focus-visible) .coach-bot{transform:rotate(-8deg) translateY(-2px)}
+  #helper:not([hidden]) .coach-eyes{transform-box:fill-box;transform-origin:center;animation:coach-blink .55s ease-out}
+  #helper:not([hidden]).coach-reply .coach-eyes{animation-name:coach-nod}
+  #helper:not([hidden]) .answer{animation:show .2s ease-out}
+  @keyframes coach-blink{30%{transform:scaleY(.12)}55%{transform:scaleY(1)}}
+  @keyframes coach-nod{30%{transform:translateY(2px) scaleY(.3)}70%{transform:translateY(-1px)}}
+}

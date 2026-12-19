@@ -1,0 +1,52 @@
+.hero.showcase {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  row-gap:0;
+  touch-action:pan-y pinch-zoom;
+  padding-bottom:.65rem;
+}
+.showcase .welcome {grid-area:1/1;min-width:0;padding-block:1rem}
+.showcase .eyeline {display:inline-flex;align-items:center;gap:.4rem}
+.showcase .art {grid-area:1/2;min-width:0;align-self:center;user-select:none}
+.showcase .slideHidden {visibility:hidden;pointer-events:none}
+.showcase .slideControls {
+  grid-area:2/1/3/-1;
+  display:flex;align-items:center;justify-content:center;
+  gap:.22rem;
+}
+.showcase .slideControls button {
+  display:grid;place-items:center;
+  padding:0;min-height:44px;min-width:44px;
+  color:#fffefa;background:transparent;border:0;
+  border-radius:100%;box-shadow:none;
+  touch-action:manipulation;
+}
+.showcase .slideControls button > * {pointer-events:none}
+.showcase .slideControls svg {
+  width:20px;height:20px;
+  fill:none;stroke:currentColor;stroke-width:2.5;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.showcase .slidePick span {
+  width:9px;height:9px;border-radius:10px;
+  background:#c1ddd0;
+  transition:width .22s ease,background-color .2s;
+}
+.showcase .slidePick[aria-current=true] span {width:33px;background:#ffda78}
+.showcase #slidePlay {background:#ffffff18;color:#ffda78}
+@media (hover:hover){
+  .showcase .slideControls button:hover,.showcase #slidePlay:hover {background:#ffffff26}
+}
+@media(max-width:760px){
+  .hero.showcase {grid-template-columns:minmax(0,1fr)}
+  .showcase .art {grid-area:1/1}
+  .showcase .welcome {grid-area:2/1;padding-block:0;align-self:center}
+  .showcase .slideControls {grid-area:3/1;margin:.8rem -10px 0;gap:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .showcase .slidePick span {transition:none}
+}
+
+@media(max-width:350px){
+ .showcase #slidePlay{position:absolute;top:8px;left:8px}
+}

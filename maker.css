@@ -1,0 +1,108 @@
+/* Shared section navigation */
+.workshops,.lessonTrail{display:grid;gap:.85rem;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1.15rem}
+.workshops a,.lessonTrail a{display:flex;min-width:0;align-items:center;justify-content:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:1rem;color:var(--ink);gap:.5rem;min-height:46px;transition:transform .17s,border-color .15s,background .18s}
+.workshops a{display:grid;grid-template-columns:auto 1fr;gap:0 .72rem;line-height:1.75}
+.workshops b{font-size:.98rem;font-weight:615}
+.workshops small{font-size:.77rem;color:var(--muted);text-align:right}
+.workshops span{grid-row:span 2;background:var(--tint);border-radius:15px;display:grid;place-items:center;width:2.9rem;height:2.9rem;font-size:1.45rem}
+.workshops a:first-child span{background:#ffedbb}
+.workshops a:nth-child(3) span{background:#dceaff}
+.workshops a:nth-child(4) span{background:#ffe3d8}
+.lessonTrail{grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;margin-top:2rem;padding-top:1.35rem;border-top:1px solid var(--line)}
+.tracks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lessonTrail a{font-size:.87rem;font-weight:550;padding:.52rem .25rem;border-radius:12px}
+.lessonTrail a[aria-current]{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.lessonEmoji{font-size:1.45rem;font-style:normal}
+.shareResult:not(:empty){font-size:.86rem;color:var(--accent);padding:.6rem 1rem;background:var(--tint);border-radius:12px;margin-bottom:1rem}
+.shareResult input{margin-top:.5rem}
+#resetInline{width:100%;color:var(--ink)}
+footer strong{color:var(--ink);font-weight:600}
+header nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--accent)}
+header nav a{min-width:44px}
+a,button,summary{touch-action:manipulation}
+@media(hover:hover){
+ .workshops a:hover,.lessonTrail a:hover{transform:translateY(-3px);border-color:var(--accent)}
+}
+@media(min-width:761px) and (max-width:1150px){
+ nav a{padding-inline:.55rem;font-size:.85rem;gap:.3rem}
+ .bar{gap:.3rem}
+}
+@media(min-width:761px) and (max-width:940px){
+ nav a i{display:none}
+ nav a{font-size:.79rem;padding-inline:.39rem}
+ .help{padding-inline:.55rem}
+ .brand{font-size:1.1rem}
+ .brand svg{width:2.12rem;height:2.12rem}
+}
+@media(max-width:1090px){
+ .workshops{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ :root{--bar-height:calc(119px + env(safe-area-inset-top))}
+ nav{gap:1px}
+ nav a{font-size:clamp(.66rem,2.86vw,.78rem);min-height:48px;border-radius:10px}
+ .lessonTrail{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+ .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lessonTrail a{font-size:.8rem;gap:.28rem}
+ .workshops{gap:.66rem;margin-top:.85rem}
+ .workshops a{padding:.75rem;gap:.12rem .5rem;border-radius:15px}
+ .workshops b{font-size:.88rem}
+ .workshops span{width:2.25rem;height:2.25rem;border-radius:10px;font-size:1.2rem}
+ .workshops small{font-size:.72rem}
+ footer strong{width:100%;margin-bottom:.44rem}
+}
+@media(max-width:520px){
+ .workshops a{grid-template-columns:auto 1fr;align-items:center;gap:.25rem .4rem;padding:.68rem .55rem}
+ .workshops span{grid-row:auto;width:1.9rem;height:1.9rem;font-size:1.1rem}
+ .workshops small{grid-column:1/-1;font-size:.68rem}
+ .workshops b{font-size:clamp(.72rem,3.1vw,.84rem)}
+ .workshops{gap:.48rem}
+ .shareLesson,.crumb{font-size:.74rem;gap:.28rem}
+ .shareLesson{padding-inline:.48rem}
+}
+@media(max-height:490px) and (max-width:910px){
+ .bar{padding:0;min-height:0}
+ .brand,.tools{margin:0}
+ .bar .brand svg{height:1.85rem;width:1.85rem}
+ nav a{flex-direction:row;padding-block:0;min-height:44px}
+ nav{padding-block:0}
+ nav a i{display:none}
+ :root{--bar-height:94px}
+}
+/* Personal assistant lab */
+#maker .box{min-width:0}
+#maker h2 small{font-weight:500;margin-inline-start:auto;font-size:.77rem;color:var(--accent)}
+#maker input,#maker textarea{font-size:1rem}
+#maker form{display:block}
+#maker .between{gap:.5rem}
+#maker .sampleButtons{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.65rem}
+#maker .sampleButtons button{font-size:.8rem;padding:.48rem .65rem;text-align:start}
+#maker .trainingRow{display:flex;gap:.5rem;align-items:center;padding:.58rem 0;border-block-end:1px solid var(--line)}
+#maker .trainingRow>span{flex:1;min-width:0;font-size:.85rem}
+#maker .trainingRow button{min-width:44px;padding:.45rem;font-size:.78rem}
+#maker .botFace{background:var(--hero);color:white;border-radius:18px;padding:1.15rem;display:flex;align-items:center;gap:1rem}
+#maker .botFace p{font-size:.8rem;color:#bbebd3;margin:0}
+#maker .botFace .coach-bot{width:3.5rem;height:3.5rem}
+#maker .botFace h3{font-size:1.25rem}
+#maker #reply{margin-block:1rem .5rem;white-space:normal}
+#maker #reply p{white-space:pre-wrap}
+#maker .buttons{margin-top:.8rem}
+#maker .buttons button{flex-grow:1}
+#maker .guideRefs{margin-block:1.05rem;font-size:.87rem}
+#maker .guideRefs p{font-size:.9rem}
+#maker .guideRefs a{display:inline-block;min-height:44px;padding:.5rem .2rem}
+#maker .note{font-size:.82rem}
+#maker #botHint:not(:empty){margin-top:.6rem}
+#maker #botHint{color:var(--accent)}
+#maker .miniSteps{display:flex;gap:.55rem;align-items:center;margin-top:1.1rem;flex-wrap:wrap}
+#maker .miniSteps span{font-size:.8rem;color:var(--muted)}
+#maker .miniSteps span.done{color:var(--accent);font-weight:600}
+#maker #trainingSet{margin-top:.9rem}
+#maker .guideRefs summary{font-size:.93rem}
+#maker #downloadBot{width:100%}
+#maker #probeForm{margin-bottom:0}
+#maker .seed{margin:.9rem 0}
+#maker .seed summary{font-size:.88rem}
+#maker .seed p{white-space:pre-line}
+#maker #botReply{min-height:5rem}
+@media(max-width:420px){#maker .trainingRow{gap:.26rem}#maker .trainingRow button{font-size:.72rem}#maker h2{flex-wrap:wrap}}

@@ -1,0 +1,37 @@
+#aiLessons .aiChooser {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.5rem;margin-top:1.4rem;
+  padding:.38rem;border:1px solid var(--line);
+  border-radius:19px;background:var(--surface);
+}
+#aiLessons .aiChooser button {min-width:0;padding:.6rem .25rem;border-color:transparent;gap:.45rem}
+#aiLessons .aiChooser button[aria-pressed=true] {background:var(--accent);color:var(--on)}
+#aiLessons .aiChooser span {font-size:1.16rem;line-height:1.4}
+#aiLessons .split {margin-top:1rem}
+#aiLessons .aiSources {display:flex;align-items:center;flex-wrap:wrap;gap:0 1rem;color:var(--accent)}
+#aiLessons .aiSource {display:inline-flex;align-items:center;min-height:44px;font-size:.83rem;font-weight:550}
+#aiLessons label {margin-top:.5rem}
+#aiLessons .buttons {margin-top:1rem}
+#aiLessons .buttons > * {flex:auto}
+#aiPrompt {line-height:1.9;background:var(--paper)}
+#aiPrivacy {font-size:.8rem}
+#aiTry {margin-top:.8rem;width:100%;color:var(--accent);border-color:transparent;background:var(--tint)}
+#aiTry[aria-expanded=true] {border-color:var(--accent)}
+#aiLessons #aiReply {font-size:.9rem;white-space:normal}
+#aiReply p + b {display:block;margin-top:.8rem}
+#aiLessons #aiQuiz {margin-top:1rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+#aiQuiz button {width:100%;justify-content:flex-start;text-align:start;margin-top:.7rem;font-weight:450}
+#aiQuiz button[aria-pressed=true] {color:var(--accent);background:var(--tint);border-color:currentColor}
+#aiQuiz button:first-of-type[aria-pressed=true] {color:var(--rust);background:var(--old)}
+#aiFeedback,#aiCopied {color:var(--accent);font-size:.88rem;font-weight:500}
+#aiFeedback.aiRetry {color:var(--rust)}
+#aiFeedback:empty,#aiCopied:empty {margin:0}
+@media(max-width:540px){
+  #aiLessons .aiChooser {gap:.2rem}
+  #aiLessons .aiChooser button {flex-direction:column;gap:.2rem;font-size:.81rem;padding:.44rem .12rem}
+  #aiLessons .aiSources {gap:0 .6rem}
+  #aiLessons .buttons {gap:.6rem}
+}
+@media(forced-colors:active){
+  #aiLessons [aria-pressed=true] {outline:2px solid Highlight;outline-offset:-3px}
+}
