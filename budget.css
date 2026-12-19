@@ -7,7 +7,7 @@
 #costs dl div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .65rem;padding:.6rem 0;border-top:1px solid var(--line)}
 #costs dd{margin:0;direction:ltr;font-weight:650;font-variant-numeric:tabular-nums}
 #costs .cost-total dl div{border-color:#ffffff40}
-#costs .cost-total p{color:#e0f3ea;font-size:.84rem}
+#costs .cost-total p{color:#e0e8ff;font-size:.84rem}
 #costs .picker label{transition:background-color .2s,border-color .2s}
 #costs .picker label b{margin-inline-start:auto;font-size:.84rem;font-weight:550;color:var(--accent)}
 #costs .picker label span{min-width:0}

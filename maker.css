@@ -81,7 +81,7 @@ a,button,summary{touch-action:manipulation}
 #maker .trainingRow>span{flex:1;min-width:0;font-size:.85rem}
 #maker .trainingRow button{min-width:44px;padding:.45rem;font-size:.78rem}
 #maker .botFace{background:var(--hero);color:white;border-radius:18px;padding:1.15rem;display:flex;align-items:center;gap:1rem}
-#maker .botFace p{font-size:.8rem;color:#bbebd3;margin:0}
+#maker .botFace p{font-size:.8rem;color:#c2d5ff;margin:0}
 #maker .botFace .coach-bot{width:3.5rem;height:3.5rem}
 #maker .botFace h3{font-size:1.25rem}
 #maker #reply{margin-block:1rem .5rem;white-space:normal}

@@ -1,19 +1,24 @@
 (() => {
   "use strict";
   const panel = $("helper"), response = $("response"), field = $("question");
-  const bot = `<svg class="coach-bot" viewBox="0 0 56 52" aria-hidden="true" focusable="false">
-    <g stroke="#103e34" stroke-width="2.5">
-      <path d="M28 14V7" /><circle cx="28" cy="6" r="4" fill="var(--gold)"/>
-      <rect x="2" y="23" width="52" height="13" rx="6" fill="var(--gold)"/>
-      <rect x="7" y="12" width="42" height="35" rx="14" fill="#a6ebcd"/>
-      <rect x="12" y="18" width="32" height="22" rx="10" fill="#103e34"/>
+  const bot = `<svg class="markFace coach-bot" viewBox="60 -70 480 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(174 147.84)">
+      <path d="M -29 -70 Q 0 -80 29 -70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <ellipse rx="34" ry="50" fill="currentColor"/>
+      <ellipse cx="-10" cy="-18" rx="10" ry="13" fill="var(--shine,#fff)"/>
+      <circle cx="13" cy="19" r="4" fill="var(--shine,#fff)"/>
     </g>
-    <g class="coach-eyes" fill="#fff"><rect x="19" y="23" width="4" height="7" rx="2"/>
-      <rect x="33" y="23" width="4" height="7" rx="2"/></g>
-    <path d="M24 33q4 4 8 0" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
-  </svg>`;
-  for (const id of ["ask", "helperTitle"]) $(id).querySelector("i").outerHTML = bot;
-  $("ask").setAttribute("aria-label", "اسأل الدليل");
+  <g transform="translate(426 147.84)">
+      <path d="M -29 -70 Q 0 -80 29 -70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <ellipse rx="34" ry="50" fill="currentColor"/>
+      <ellipse cx="-10" cy="-18" rx="10" ry="13" fill="var(--shine,#fff)"/>
+      <circle cx="13" cy="19" r="4" fill="var(--shine,#fff)"/>
+    </g>
+  <path d="M 274 252.72 Q 300 273.72 326 252.72" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+</svg>`;
+  $("helperTitle").querySelector("i").outerHTML=bot;
+  $("ask").querySelector("i").outerHTML=icon("chat");
+  $("ask").setAttribute("aria-label", "اسأل مارك");
   panel.querySelector("p").textContent = "أقترح إجابات من دروسك على هذا الجهاز. لا أرسل سؤالك ولا أدخل حسابك.";
   field.placeholder = "كيف أنشر موقعي؟";
   field.autocomplete = "off";
@@ -82,6 +87,7 @@
   }
 
   function current(view) {
+    if (view==="journey"&&window.journey?.hint) return {...window.journey.hint(),target:view,suggestions:["Codex","Upload files","Visit site"]};
     if (Object.hasOwn(workshops,view)) return {title:workshops[view][0],text:workshops[view][1],target:view,suggestions:["Assistant","Codex","Costs"]};
     if (view === "publish") {
       const {at, sub} = training;
@@ -135,7 +141,7 @@
     const action = target === view ? '<a href="#'+view+'" class="go coach-return">متابعة من حيث توقفت</a>' :
       target === "real" ? '<a class="go" href="#real">خطوات النشر الحقيقي</a>' :
       topic ? linkTo(target) : '<a class="go" href="#' + target + '">ابدأ التمرين ' + icon("arrow") + '</a>';
-    const followups = (related[name] || context.suggestions).filter(key => key !== name).map(key => byName.get(key)[0]);
+    const followups = (related[name] || context.suggestions).filter(key => key !== name).map(key => byName.get(key)?.[0]).filter(Boolean);
     if (topic || explain) followups.unshift("ماذا أفعل الآن؟");
     else if (context.why) followups.unshift(context.why);
     for (const button of panel.querySelectorAll(".quick button")) {

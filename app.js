@@ -1,33 +1,111 @@
 "use strict";
 const $ = id => document.getElementById(id);
+/* Lucide icons
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 const icons={
- route:'<path d="M6 18V9a4 4 0 0 1 4-4h4M18 6v9a4 4 0 0 1-4 4h-4"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/>',
- code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
- book:'<path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0ZM12 6v14"/>',
- quiz:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zm0 11 2 2 4-5"/>',
- spark:'<path d="M10 4Q10 12 2 13q8 1 8 9 1-8 9-9-8-1-9-9Zm9-3q0 4-4 5 4 0 4 4 0-4 4-4-4-1-4-5Z"/>',
- moon:'<path d="M20.5 14.2A9 9 0 1 1 9.8 3.5a8.2 8.2 0 0 0 10.7 10.7Z"/>',
- sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5"/>',
- up:'<path d="M5 15v5h14v-5M12 15V3m-5 5 5-5 5 5"/>',
- calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8m-8 5h.5m3.5 0h.5m3.5 0h.5M8 17h.5m3.5 0h.5m3.5 0h.5"/>',
- link:'<path d="M9 15l6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 0 1-6-6l2-2"/>',
- branch:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m12-7c0 7-12 3-12 7"/>',
- edit:'<path d="m14 5 5 5M4 20l4.5-1L21 6.5 17.5 3 5 15.5ZM12 20h9"/>',
- markdown:'<path d="M5 9h14M5 15h14M10 4 7 20M17 4l-3 16"/>',
- eye:'<path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/>',
- check:'<path d="m5 13 4 4L19 6"/>',
- clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/>',
- download:'<path d="M12 3v12m5-5-5 5-5-5M4 16v5h16v-5"/>',
- next:'<path d="m15 6-6 6 6 6"/>',
- arrow:'<path d="M21 12H3m7-7-7 7 7 7"/>'
+"Bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"></path>", "BookmarkCheck": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"></path><path d=\"m9 10 2 2 4-4\"></path>",
+ "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\"></path><circle cx=\"18\" cy=\"19\" r=\"3\"></circle><circle cx=\"6\" cy=\"5\" r=\"3\"></circle>",
+ "code": "<path d=\"m18 16 4-4-4-4\"></path><path d=\"m6 8-4 4 4 4\"></path><path d=\"m14.5 4-5 16\"></path>",
+ "book": "<path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"></path>",
+ "quiz": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"></rect><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"></path><path d=\"m9 14 2 2 4-4\"></path>",
+ "spark": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle>",
+ "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"></path>",
+ "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path>",
+ "up": "<path d=\"M12 3v12\"></path><path d=\"m17 8-5-5-5 5\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path>",
+ "calc": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"></line><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"></line><path d=\"M16 10h.01\"></path><path d=\"M12 10h.01\"></path><path d=\"M8 10h.01\"></path><path d=\"M12 14h.01\"></path><path d=\"M8 14h.01\"></path><path d=\"M12 18h.01\"></path><path d=\"M8 18h.01\"></path>",
+ "link": "<path d=\"M9 17H7A5 5 0 0 1 7 7h2\"></path><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"></path><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"></line>",
+ "branch": "<path d=\"M15 6a9 9 0 0 0-9 9V3\"></path><circle cx=\"18\" cy=\"6\" r=\"3\"></circle><circle cx=\"6\" cy=\"18\" r=\"3\"></circle>",
+ "edit": "<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"></path><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"></path>",
+ "markdown": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path>",
+ "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>",
+ "check": "<path d=\"M20 6 9 17l-5-5\"></path>",
+ "clock": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path><path d=\"M12 7v5l4 2\"></path>",
+ "download": "<path d=\"M12 15V3\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m7 10 5 5 5-5\"></path>",
+ "next": "<path d=\"m15 18-6-6 6-6\"></path>",
+ "arrow": "<path d=\"m12 19-7-7 7-7\"></path><path d=\"M19 12H5\"></path>",
+ "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><circle cx=\"12\" cy=\"12\" r=\"6\"></circle><circle cx=\"12\" cy=\"12\" r=\"2\"></circle>",
+ "checked": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect><path d=\"m16 9-5.5 5.5L8 12\"></path>",
+ "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"></rect>",
+ "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"></path><path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"></path><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"></path><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"></path>",
+ "folder": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"></path>",
+ "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"></path><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"></path><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"></path>",
+ "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle>",
+ "search": "<path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle>",
+ "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"></path>",
+ "award": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"></path><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"></path><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"></path><path d=\"M4 22h16\"></path><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"></path><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"></path>",
+ "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"></path><path d=\"M2 12h20\"></path>",
+ "bot": "<path d=\"M12 8V4H8\"></path><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"></rect><path d=\"M2 14h2\"></path><path d=\"M20 14h2\"></path><path d=\"M15 13v2\"></path><path d=\"M9 13v2\"></path>",
+ "phone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"></rect><path d=\"M12 18h.01\"></path>",
+ "monitor": "<path d=\"M10 14v4\"></path><path d=\"M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7\"></path><path d=\"M7 18h4\"></path><rect x=\"15\" y=\"9\" width=\"7\" height=\"12\" rx=\"2\"></rect>",
+ "wallet": "<path d=\"M3 11h3.75a2 2 0 0 1 1.6.8l.45.6a4 4 0 0 0 6.4 0l.45-.6a2 2 0 0 1 1.6-.8H21\"></path><path d=\"M3 7h18\"></path><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"></rect>",
+ "idea": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"></path><path d=\"M9 18h6\"></path><path d=\"M10 22h4\"></path>",
+ "chat": "<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"></path><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"></path>",
+ "tools": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"></path>",
+ "brain": "<path d=\"M12 13h4\"></path><path d=\"M12 18h6a2 2 0 0 1 2 2v1\"></path><path d=\"M12 8h8\"></path><path d=\"M12 9a4.17 4.17 0 0 1-3 4\"></path><path d=\"M16 8V5a2 2 0 0 1 2-2\"></path><path d=\"M6 18a4 4 0 0 1-2-7.465\"></path><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"></path><path d=\"M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518\"></path><circle cx=\"16\" cy=\"13\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"18\" cy=\"3\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"20\" cy=\"21\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"20\" cy=\"8\" r=\".5\" fill=\"currentColor\"></circle>",
+ "shopping": "<path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\"></path><path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\"></path><circle cx=\"18\" cy=\"20\" r=\"2\"></circle><circle cx=\"8\" cy=\"20\" r=\"2\"></circle>",
+ "test": "<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"></path><path d=\"M6.453 15h11.094\"></path><path d=\"M8.5 2h7\"></path>",
+ "palette": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"></path><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"></circle><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle>",
+ "list": "<path d=\"M13 5h8\"></path><path d=\"M13 12h8\"></path><path d=\"M13 19h8\"></path><path d=\"m3 17 2 2 4-4\"></path><path d=\"m3 7 2 2 4-4\"></path>",
+ "laptop": "<path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\"></path><path d=\"M20.054 15.987H3.946\"></path>",
+ "back": "<path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path>",
+ "video": "<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"></path><circle cx=\"12\" cy=\"12\" r=\"10\"></circle>",
+ "install": "<path d=\"M12 13V7\"></path><path d=\"m15 10-3 3-3-3\"></path><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"></rect><path d=\"M12 17v4\"></path><path d=\"M8 21h8\"></path>",
+ "languages": "<path d=\"m5 8 6 6\"></path><path d=\"m4 14 6-6 2-3\"></path><path d=\"M2 5h12\"></path><path d=\"M7 2h1\"></path><path d=\"m22 22-5-10-5 10\"></path><path d=\"M14 18h6\"></path>",
+ "phoneAdd": "<rect width=\"7\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"></rect><path d=\"M13 8.32a7.43 7.43 0 0 1 0 7.36\"></path><path d=\"M16.46 6.21a11.76 11.76 0 0 1 0 11.58\"></path><path d=\"M19.91 4.1a15.91 15.91 0 0 1 .01 15.8\"></path>",
+ "close": "<path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path>",
+ "external": "<path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path>",
+ "library": "<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><path d=\"M7 3v18\"></path><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"></path>"
 };
-const icon=name=>`<i aria-hidden="true"><svg viewBox="0 0 24 24">${icons[name]}</svg></i>`;
+const icon=name=>`<i aria-hidden="true" class="ic-${name}"><svg viewBox="0 0 24 24">${icons[name]}</svg></i>`;
 document.querySelectorAll("[data-icon]").forEach(e=>{e.outerHTML=icon(e.dataset.icon);});
 const num=n=>String(n);
 const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
 const moving=new WeakMap();
 function enter(el,dx=0,dy=6){
- if(!el||reduceMotion.matches||!window.Motion?.animate)return;
+ if(!el||reduceMotion.matches||document.documentElement.classList.contains("calm")||!window.Motion?.animate)return;
  moving.get(el)?.stop();
  const animation=window.Motion.animate(el,{x:[dx,0],y:[dy,0]},{duration:.22,ease:[.2,.74,.23,1]});
  moving.set(el,animation);
@@ -61,6 +139,7 @@ try{
 function theme(){
  const dark=state.theme?state.theme==="dark":media.matches;
  document.documentElement.classList.toggle("dark",dark);
+ document.querySelector('meta[name="theme-color"]').content=dark?"#090e18":"#f4f6fc";
  $("theme").innerHTML=icon(dark?"sun":"moon");
  $("theme").setAttribute("aria-label",dark?"استخدم المظهر الفاتح":"استخدم المظهر الداكن");
 }
@@ -80,7 +159,7 @@ function home(){
  
  $("lessons").innerHTML=lessons.map(([id,,title,sub,term],idx)=>{
   const done=state.done.includes(id);
-  return `<li class="${done?"done":first[0]===id?"current":""}"><span class="num">${done?icon("check")+'<span class="sr">مكتمل</span>':num(idx+1)}</span><a class="lesson" href="#${id}"><i class="lessonEmoji" aria-hidden="true">${lessonEmoji[id]}</i><span><b>${title}</b><small>${sub}</small></span><bdi class="meta">${term|| (state.score===null?"":num(state.score)+" / 9")}</bdi>${icon("next")}</a></li>`;
+  return `<li class="${done?"done":first[0]===id?"current":""}"><span class="num">${done?icon("check")+'<span class="sr">مكتمل</span>':num(idx+1)}</span><a class="lesson" href="#${id}">${icon(lessonSymbols[id])}<span><b>${title}</b><small>${sub}</small></span><bdi class="meta">${term|| (state.score===null?"":num(state.score)+" / 9")}</bdi>${icon("next")}</a></li>`;
  }).join("");
  $("count").textContent=num(state.done.length)+" من 6 مكتملة";
  $("segments").innerHTML=lessons.map(([id])=>state.done.includes(id)?'<span class="passed"></span>':'<span></span>').join("");
@@ -89,10 +168,24 @@ function home(){
  const target=(!review&&!left.length)?lesson("lab"):recommended;
  $("suggest").href="#"+target[0];$("suggest").innerHTML=target[2]+icon("arrow");
 }
-const lessonEmoji={publish:"🚀",edit:"✍️",markdown:"📝",branch:"🌿",lab:"🎨",quiz:"🏆",real:"🌐",guide:"📚",ai:"✨",build:"🤖",platform:"📱",budget:"🧮"};
-const stepsIcons=["📁","📤","💾","⚙️","🌿","🔎","🔗","🧭","🎉"];
+const lessonSymbols={publish:"rocket",edit:"edit",markdown:"markdown",branch:"branch",lab:"palette",quiz:"award",real:"globe",guide:"book",journey:"compass",ai:"spark",build:"bot",platform:"monitor",budget:"calc"};
+const stepsIcons=["folder","up","save","settings","branch","search","link","compass","award"];
 const siteURL="https://waelsefo360-ai.github.io/start-here-ar/";
 const positions=new Map();
+function record(hash,replace=false){
+ const current=history.state?.mark;
+ const parent=location.hash||"#home";
+ const next=replace?current:{parent,depth:(current?.depth||0)+1};
+ if(hash===parent&&!replace)return;
+ try {history[replace?"replaceState":"pushState"]({mark:next},"",hash);}
+ catch{location.hash=hash;}
+}
+function goBack(){
+ if(history.state?.mark?.depth){history.back();return;}
+ if(activeView==="journey"&&window.journey?.step?.()>1){record("#journey/"+(window.journey.step()-1),true);route();return;}
+ if(activeView==="publish"&&training.at>0){record("#publish/"+training.at,true);route();return;}
+ record("#home",true);route();
+}
 let activeView="", helperFrom="home", currentLesson="", pendingQuestion="";
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 // Use the same digits when the keyboard inserts Arabic-Indic numerals.
@@ -105,6 +198,7 @@ document.addEventListener("input",e=>{
  }
 },true);
 const workshops={
+ journey:["من فكرتك إلى رابط تطبيقك","جرّب المثال هنا أو اتبع الخطوات على حساباتك. لا يُرسل الدليل نصوصك ولا ينشر شيئًا بالنيابة عنك."],
  ai:["تعلّم أدوات الذكاء الاصطناعي","اختر أداة، جرّب صياغة طلب واضح، ثم اختبر ما فهمت."],
  build:["اصنع مساعدك الخاص","سمِّ مساعدك، علّمه بأمثلة من اختيارك، ثم جرّبه ونزّله."],
  budget:["كم يكلّف تطبيقك؟","ابدأ بالمثال المجاني، ثم غيّر الأرقام لتقدّر مصاريف مشروعك."],
@@ -113,22 +207,22 @@ const workshops={
 for(const [id,,title,,,description] of [...lessons,...Object.entries(workshops).map(([key,[name,detail]])=>[key,null,name,null,null,detail]),["real",null,"دليل النشر على حسابك",null,null,"طبّق الخطوات على مشروع جديد بملفات عامة فقط. إذا لم تكن لديك صفحة بعد، نزّل المثال الجاهز."],["guide",null,"دليل GitHub بالعربية",null,null,"ابحث باسم الزر أو بالمشكلة التي واجهتها. تجد مع كل إجابة تمرينًا مناسبًا."]]){
  $(id).insertAdjacentHTML("afterbegin",`<div class="subhead">
  <div class="between"><a class="crumb" href="#home">${icon("arrow")} العودة إلى المسار</a>
- <button class="shareLesson" data-share="${id}">${icon("link")} نسخ رابط ${id==="publish"?"الخطوة":"الدرس"}</button></div>
+ <button class="shareLesson" data-share="${id}">${icon("link")} نسخ رابط ${id==="publish"||id==="journey"?"الخطوة":"الدرس"}</button></div>
  <div class="shareResult" role="status"></div>
- <h1 tabindex="-1"><span aria-hidden="true">${lessonEmoji[id]}</span> ${title}</h1><p>${description}</p></div>`);
- if(workshops[id])$(id).insertAdjacentHTML("beforeend",`<div class="lessonTrail tracks" role="navigation" aria-label="ورش بناء التطبيقات">${["ai","build","platform","budget"].map((to,i)=>`<a href="#${to}" ${to===id?'aria-current="page"':''}><span aria-hidden="true">${lessonEmoji[to]}</span>${["الأدوات","مساعدي","المنصّة","الكلفة"][i]}</a>`).join("")}</div>`);
- if(lesson(id))$(id).insertAdjacentHTML("beforeend",`<div class="lessonTrail" role="navigation" aria-label="دروس المسار">${lessons.map(([to],i)=>`<a href="#${to}" ${to===id?'aria-current="page"':''}><span aria-hidden="true">${lessonEmoji[to]}</span>${["النشر","التعديل","التنسيق","الفروع","المختبر","الاختبار"][i]}</a>`).join("")}</div>`);
+ <h1 tabindex="-1"><span aria-hidden="true">${icon(lessonSymbols[id])}</span> ${title}</h1><p>${description}</p></div>`);
+ if(workshops[id])$(id).insertAdjacentHTML("beforeend",`<div class="lessonTrail tracks" role="navigation" aria-label="ورش بناء التطبيقات">${["ai","build","platform","budget"].map((to,i)=>`<a href="#${to}" ${to===id?'aria-current="page"':''}><span aria-hidden="true">${icon(lessonSymbols[to])}</span>${["الأدوات","مساعدي","المنصّة","الكلفة"][i]}</a>`).join("")}</div>`);
+ if(lesson(id))$(id).insertAdjacentHTML("beforeend",`<div class="lessonTrail" role="navigation" aria-label="دروس المسار">${lessons.map(([to],i)=>`<a href="#${to}" ${to===id?'aria-current="page"':''}><span aria-hidden="true">${icon(lessonSymbols[to])}</span>${["النشر","التعديل","التنسيق","الفروع","المختبر","الاختبار"][i]}</a>`).join("")}</div>`);
 }
 async function copyLesson(button){
  const id=button.dataset.share;
  const result=$(id).querySelector(".shareResult");
  const selected=$(id).querySelector("[data-tool][aria-pressed=true],[data-platform][aria-pressed=true]");
- const step=id==="publish"&&training.at<8?training.at+1:selected?.dataset.tool||selected?.dataset.platform;
- const url=siteURL+"#"+id+(step?"/"+step:"");
+ const step=id==="journey"?window.journey?.step?.():id==="publish"&&training.at<8?training.at+1:selected?.dataset.tool||selected?.dataset.platform;
+ const url=siteURL+(document.documentElement.lang==="ar"?"":document.documentElement.lang+".html")+"#"+id+(step?"/"+step:"");
  result.replaceChildren();
  try{
   await navigator.clipboard.writeText(url);
-  result.textContent="✓ نُسخ الرابط. يمكنك إرساله الآن.";
+  result.textContent="نُسخ الرابط. يمكنك إرساله الآن.";
  }catch{
   const input=document.createElement("input");
   input.readOnly=true;input.dir="ltr";input.value=url;
@@ -143,28 +237,41 @@ function clearReset(){
 }
 function route(){
  const hash=location.hash.slice(1);
+ 
  const deep=/^publish\/([1-8])$/.exec(hash);
  const part=/^(ai)\/(chatgpt|claude|codex)$/.exec(hash)||/^(platform)\/(web|android|ios|desktop)$/.exec(hash);
- const id=part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper",...Object.keys(workshops)].includes(hash)?hash:"home";
+ const trip=/^journey\/([1-8])$/.exec(hash);
+ const finished=hash==="publish/done";
+ const id=hash==="settings"?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
  if(activeView && activeView!==id)positions.set(activeView,window.scrollY);
  if(activeView!==id)document.querySelectorAll(".shareResult").forEach(el=>el.replaceChildren());
  if(id==="helper"&&activeView!=="helper"){
   helperFrom=activeView||"home";
   $("returnTo").href="#"+helperFrom;
-  const names={guide:"الدليل",real:"خطوات النشر",home:"المسار",ai:"أدوات الذكاء",build:"ورشة المساعد",budget:"الحاسبة",platform:"المنصّات"};
+  const names={journey:"رحلة تطبيقك",guide:"الدليل",real:"خطوات النشر",home:"المسار",ai:"أدوات الذكاء",build:"ورشة المساعد",budget:"الحاسبة",platform:"المنصّات"};
   $("returnLabel").textContent="العودة إلى "+(names[helperFrom]||"التمرين");
  }
  clearReset();
+ if(finished)simulate(8,false);
+ if(hash==="publish"&&activeView==="publish"&&training.at!==0)simulate(0,false);
  if(deep && (training.at!==Number(deep[1])-1||!activeView)){
   const at=Number(deep[1])-1;
   Object.assign(training,{pick:at>=2?[0,1]:[],sub:0,ref:at>=5?"main":"none",mode:"branch",folder:"root"});
   simulate(at,false);
   positions.delete(id);
  }
- if(part){
-  const select=()=>$(id).querySelector(`[data-${id==="ai"?"tool":"platform"}="${part[2]}"]`)?.click();
+ if(part||((id==="ai"||id==="platform")&&activeView===id)){
+  const select=()=>{
+   const button=$(id).querySelector(`[data-${id==="ai"?"tool":"platform"}="${part?part[2]:id==="ai"?"chatgpt":"web"}"]`);
+   if(button&&button.getAttribute("aria-pressed")!=="true"){button.dataset.history="true";button.click();delete button.dataset.history;}
+  };
   if(document.readyState==="loading"||!$(id).querySelector("button[aria-pressed]"))document.addEventListener("DOMContentLoaded",select,{once:true});else select();
   positions.delete(id);
+ }
+ if(id==="journey"&&window.journey?.open){
+  if(trip)window.journey.open(Number(trip[1]));
+  else if(activeView===id)window.journey.open(1);
+  if(trip)positions.delete("journey");
  }
  if(lesson(id))currentLesson=id;
  if(id==="home")home();
@@ -177,12 +284,14 @@ function route(){
   }
  }
  document.querySelectorAll(".view").forEach(el=>{el.hidden=el.id!==id;});
- const parent=["edit","branch","markdown","quiz","lab"].includes(id)?"home":id==="platform"?"build":id==="real"?"publish":id;
+ const parent=id==="library"?"guide":id==="journey"?"ai":["edit","branch","markdown","quiz","lab"].includes(id)?"home":id==="platform"?"build":id==="real"?"publish":id;
  document.querySelectorAll("nav a,#ask").forEach(link=>{
   const active=link.id==="ask"?id==="helper":link.hash==="#"+parent;
   if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
  });
  activeView=id;
+ if($("pageBack"))$("pageBack").hidden=id==="home";
+ window.markRefresh?.();
  if(id==="helper"&&window.answer){
   $("question").value=pendingQuestion;
   window.answer(pendingQuestion,false);
@@ -190,32 +299,32 @@ function route(){
  }
  const title=$(id).querySelector(".welcome:not(.slideHidden) h1")||$(id).querySelector("h1");
  if(id!=="home"&&!title.hasAttribute("tabindex"))title.tabIndex=-1;
- document.title=title.textContent.trim()+" • ابدأ هنا";
+ document.title=title.textContent.trim()+" • مارك ليرن";
  window.scrollTo(0,id==="helper"?0:positions.get(id)||0);
  title.focus({preventScroll:true});
 }
 // Keep hash links shareable while swapping sections without a page reload.
 function navigate(hash){
- try{history.pushState(null,"",hash);}
- catch{location.hash=hash;return;}
+ record(hash);
  route();
 }
 addEventListener("hashchange",route);
 document.addEventListener("click",e=>{
  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  const option=e.target.closest("[data-tool],[data-platform]");
- if(option&&["ai","platform"].includes(activeView)){
+ if(option&&!option.dataset.history&&["ai","platform"].includes(activeView)){
   $(activeView).querySelector(".shareResult").replaceChildren();
   const hash="#"+activeView+"/"+(option.dataset.tool||option.dataset.platform);
-  if(location.hash!==hash)try{history.replaceState(null,"",hash);}catch{/* ملف محلي */}
+  record(hash);window.markRefresh?.();
  }
  const share=e.target.closest("[data-share]");
  if(share){copyLesson(share);return;}
  const link=e.target.closest('a[href^="#"]');
  if(!link||link.classList.contains("skip"))return;
  e.preventDefault();
+ if(link.matches("#returnTo,.coach-return")&&history.state?.mark?.parent?.split("/")[0]==="#"+helperFrom){goBack();return;}
  if(link.matches(".brand,nav a[href='#home']"))positions.delete("home");
- if(link.hash==="#"+activeView){
+ if(link.hash==="#"+activeView||link.hash==="#settings"&&activeView==="preferences"){
   window.scrollTo({top:0,behavior:reduceMotion.matches?"auto":"smooth"});
   return;
  }
@@ -284,7 +393,7 @@ function previewMD(){
   const task=text.match(/^- \[([ xX])\]\s+(.+)/);
   if(task){
    const done=task[1]!==" ";checked=checked||done;
-   return `<p class="${done?"checked":""}">${done?"☑":"☐"} ${escapeText(task[2])}</p>`;
+   return `<p class="${done?"checked":""}">${icon(done?"checked":"square")} ${escapeText(task[2])}</p>`;
   }
   return "<p>"+escapeText(text.replace(/^[-*] /,"• "))+"</p>";
  }).join("")||"<p>ستظهر المعاينة عند الكتابة.</p>";
@@ -332,7 +441,7 @@ $("branchAction").onclick=()=>{
 };
 $("retryBranch").onclick=()=>{step=0;$("newTitle").value="";branch();$("branchTitle").focus();};
 branch();
-const tones=[["أخضر","#106451"],["أزرق","#2158a1"],["نحاسي","#994223"],["عنّابي","#95244a"],["كحلي","#27344c"]];
+const tones=[["نيلي","#405bc4"],["أزرق","#2862ac"],["نحاسي","#994223"],["عنّابي","#95244a"],["كحلي","#27344c"]];
 let tone=tones[0][1];
 const originalBody=$("cardText").value;
 function updateCard(){
@@ -345,9 +454,9 @@ function updateCard(){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeText(name)}</title>
 <style>
-body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6ef;color:#14372e;font:1.16rem/1.85 Tahoma,sans-serif}
+body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f4f6fc;color:#182849;font:1.16rem/1.85 Tahoma,sans-serif}
 main{background:white;width:min(88%,32rem);box-sizing:border-box;border-radius:20px;padding:2rem;border-top:9px solid ${tone};overflow-wrap:anywhere}
-b{color:${tone}}p{white-space:pre-wrap;color:#36534c}
+b{color:${tone}}p{white-space:pre-wrap;color:#465776}
 </style>
 <main>
   <b>هوايتي</b>
@@ -410,7 +519,7 @@ function drawQuestion(){
    buttons[right].insertAdjacentHTML("afterbegin",icon("check"));
    if(i!==right)b.classList.add("wrong");
    $("feedback").className="answer";
-   $("feedback").textContent=(i===right?"✅ إجابة صحيحة. ":"💡 الإجابة الصحيحة هي "+options[right]+". ")+why;
+   $("feedback").textContent=(i===right?"إجابة صحيحة. ":"الإجابة الصحيحة هي "+options[right]+". ")+why;
    $("next").hidden=false;$("next").focus();
    $("test").querySelector("progress").value=pos+1;
   };
@@ -421,12 +530,13 @@ function report(){
  const mistakes=results.filter(r=>!r.correct);
  const errors=[...new Set(mistakes.map(r=>r.target))];
  state.score=questions.length-mistakes.length;state.missed=errors;finish("quiz");
- $("test").innerHTML=`<h2 tabindex="-1">${mistakes.length?"نتيجة المراجعة":"🎉 أحسنت، جميع إجاباتك صحيحة"}</h2><p>أجبت بشكل صحيح عن ${num(round.length-mistakes.length)} من ${num(round.length)} في هذه الجولة.</p>${errors.length?"<p>راجع هذه الدروس بناءً على أخطائك.</p>":""}${errors.map(id=>`<a class="go" href="#${id}">${(lesson(id)?.[2]||workshops[id][0])} ${icon("arrow")}</a>`).join("")}<div class="buttons">${errors.length?'<button class="primary" id="retry">أعد الأسئلة التي أخطأت فيها</button>':'<a class="btn primary" href="#home">شاهد تقدّمك</a>'}<button id="restart">اختبار كامل جديد</button></div>`;
+ $("test").innerHTML=`<h2 tabindex="-1">${mistakes.length?"نتيجة المراجعة":"أحسنت، جميع إجاباتك صحيحة"}</h2><p>أجبت بشكل صحيح عن ${num(round.length-mistakes.length)} من ${num(round.length)} في هذه الجولة.</p>${errors.length?"<p>راجع هذه الدروس بناءً على أخطائك.</p>":""}${errors.map(id=>`<a class="go" href="#${id}">${(lesson(id)?.[2]||workshops[id][0])} ${icon("arrow")}</a>`).join("")}<div class="buttons">${errors.length?'<button class="primary" id="retry">أعد الأسئلة التي أخطأت فيها</button>':'<a class="btn primary" href="#home">شاهد تقدّمك</a>'}<button id="restart">اختبار كامل جديد</button></div>`;
  if($("retry"))$("retry").onclick=()=>{startTest(mistakes.map(m=>m.index));$("test").querySelector("h2").focus();};
  $("restart").onclick=()=>{startTest();$("test").querySelector("h2").focus();};
 }
 startTest();
 const topics=[
+ ["كيف أحوّل فكرتي إلى تطبيق؟","Idea to app","فكرتي فكره طلب برومبت مشروع كيف ابدا اصمم ابرمج تطبيق بنفسي من الصفر رابط تطبيقي","اكتب مَن سيستخدمه وماذا يريد إنجازه. اطلب من ChatGPT خطة صغيرة، راجعها واطلب من Codex بناء ملف index.html واختباره. في الرحلة ستجرّب مثالًا وتنشر ملفك خطوة خطوة.","journey"],
  ["كيف أصنع مساعدي؟","Assistant","مساعد ذكي اصطناعي روبوت بوت اصنع انشئ ابني تدريب درب مساعدي","ابدأ بسؤال وجواب تعرفهما. أضف مثالًا آخر، ثم اسأل بصياغة مختلفة فيها كلمات مشتركة. جرّب سؤالًا بعيدًا حتى تعرف حدود المساعد.","build"],
  ["ما الفرق بين ChatGPT وCodex؟","Codex","كودكس كودس شات جي بي تي شاتجبت جبت شاتجبتي برمجه محادثه","اطلب من ChatGPT شرح الفكرة واقتراح الشيفرة. عند العمل على ملفات مشروع متاح، يمكن أن ينفّذ Codex التعديل ويشغّل الاختبارات ضمن صلاحياته. راجع النتيجة في الحالتين.","ai"],
  ["كيف أسأل Claude؟","Claude","كلود انثروبيك سؤال تلخيص","حدّد الهدف والجمهور وشكل النتيجة. جرّب طلب تلخيص نصّ عام في 3 نقاط، ثم قارنها بالأصل.","ai"],
@@ -504,11 +614,13 @@ const choice=(id,ar,en="")=>`<button id="${id}" class="primary">${ar} ${en?`<bdi
 function simulate(next=training.at,focus=true){
  const t=training;
  $("publish").querySelector(".shareResult").replaceChildren();
- if(t.at!==next&&activeView==="publish"&&location.hash.includes("/")){
-  try{history.replaceState(null,"","#publish");}catch{/* بعض المتصفحات تقيد سجل الملفات المحلية */}
+ if(activeView==="publish"&&focus){
+  const dest=next===8?"#publish/done":"#publish/"+(next+1);
+  record(dest,next===0);
  }
  if(t.at!==next)t.sub=0;
  t.at=next;
+ if(activeView==="publish")window.markRefresh?.();
  const [title,tip,why,explain]=phases[next];
  const visitor=`https://your-name.github.io/${t.name}/`;
  const repository=`https://github.com/your-name/${t.name}`;
@@ -521,7 +633,7 @@ function simulate(next=training.at,focus=true){
  ${choice("createRepo","إنشاء","Create repository")}`,
  ()=>t.sub===0?`<div class="empty">${icon("download")}<h3>المستودع جاهز وفارغ</h3><p>في صفحة الإعداد السريع اختر رفع ملف موجود.</p>${choice("startUpload","رفع ملف موجود","uploading an existing file")}</div>`:t.sub===1?`<div class="empty">${icon("download")}<h3>إضافة الملفات</h3><p>سيفتح مجلدًا افتراضيًا داخل التدريب.</p>${choice("pickFiles","اختر ملفاتك","choose your files")}</div>`:`<h3>مجلد الموقع التجريبي</h3><div class="picker">${samples.map(([name,info],i)=>`<label><input type="checkbox" value="${i}" ${t.pick.includes(i)?"checked":""}><bdi>${name}</bdi><small>${info}</small></label>`).join("")}</div>${choice("openFiles","فتح المحدّد","Open")}`,
  ()=>`<h3>ملفّان جاهزان للحفظ</h3>${fileList}<label for="commitNote">رسالة الحفظ <bdi>Commit message</bdi></label><input id="commitNote" maxlength="80" placeholder="إضافة أول صفحة"><p class="note">سيُحفظ التعديل في الفرع الأساسي <bdi>main</bdi>.</p>${choice("commitFiles","حفظ التغييرات","Commit changes")}`,
- ()=>`<div class="mocktabs"><button id="showCode" aria-pressed="${!t.sub}">الملفات <bdi>Code</bdi></button><button id="settings" aria-pressed="${!!t.sub}">الإعدادات <bdi>Settings</bdi></button></div>${t.sub?`<h3>إعدادات المستودع</h3><p>خدمة الصفحات تحوّل ملفات الموقع إلى صفحة يمكن فتحها بالرابط.</p>${choice("pages","الصفحات","Pages")}`:`<p>✓ <bdi>main</bdi> · <span id="noteText"></span></p>${fileList}`}`,
+ ()=>`<div class="mocktabs"><button id="showCode" aria-pressed="${!t.sub}">الملفات <bdi>Code</bdi></button><button id="settings" aria-pressed="${!!t.sub}">الإعدادات <bdi>Settings</bdi></button></div>${t.sub?`<h3>إعدادات المستودع</h3><p>خدمة الصفحات تحوّل ملفات الموقع إلى صفحة يمكن فتحها بالرابط.</p>${choice("pages","الصفحات","Pages")}`:`<p><bdi>main</bdi> · <span id="noteText"></span></p>${fileList}`}`,
  ()=>`<h3>البناء والنشر <bdi>Build and deployment</bdi></h3>
  <label for="mode">مصدر النشر <bdi>Source</bdi></label>
  <select id="mode" dir="ltr"><option value="branch">Deploy from a branch</option><option value="actions">GitHub Actions</option></select>
@@ -535,7 +647,7 @@ function simulate(next=training.at,focus=true){
  $("stations").innerHTML=phases.slice(0,8).map((_,i)=>`<span class="${i<next?"passed":i===next?"here":""}"></span>`).join("");
  $("prevStep").disabled=next===0;
  const label=next===0?"github.com/new":next===7?"معاينة الزائر":next>5?"معاينة محلية":"your-name / "+t.name+(next===4||next===5?" / Pages":"");
- stage.innerHTML=`<div class="coach"><h2 tabindex="-1" id="taskTitle"><span aria-hidden="true">${stepsIcons[next]}</span> ${title}</h2><p>${tip}</p><details><summary>${why}</summary><p>${explain}</p></details></div><div class="box mock"><div class="mockbar"><span aria-hidden="true"></span><bdi>${label}</bdi></div><div class="screen">${panels[next]()}<p id="coachError" role="alert" class="error"></p></div></div>`;
+ stage.innerHTML=`<div class="coach"><h2 tabindex="-1" id="taskTitle"><span aria-hidden="true">${icon(stepsIcons[next])}</span> ${title}</h2><p>${tip}</p><details><summary>${why}</summary><p>${explain}</p></details></div><div class="box mock"><div class="mockbar"><span aria-hidden="true"></span><bdi>${label}</bdi></div><div class="screen">${panels[next]()}<p id="coachError" role="alert" class="error"></p></div></div>`;
  const warn=text=>{$("coachError").textContent=text;$("coachError").scrollIntoView({block:"nearest"});};
  const bind=(id,action)=>{if($(id))$(id).onclick=action;};
  const sub=n=>{t.sub=n;simulate(t.at,false);const el=stage.querySelector(".screen button.primary")||stage.querySelector(".screen input,.screen button");el?.focus({preventScroll:true});el?.scrollIntoView({block:"nearest"});};
@@ -579,7 +691,7 @@ function simulate(next=training.at,focus=true){
  enter(stage.querySelector(".mock"),-7,0);
  if(focus){
   $("taskTitle").focus({preventScroll:true});
-  $("publish").querySelector(".wizard").scrollIntoView({block:"start"});
+  window.scrollTo(0,0);
  }
 }
 function resetWalk(){
@@ -590,10 +702,11 @@ $("prevStep").onclick=()=>{
  const t=training;
  if(t.sub>0){t.sub--;simulate();return;}
  if(t.at>0){
+  if(["#publish/"+t.at,t.at===1?"#publish":"-"].includes(history.state?.mark?.parent)){goBack();return;}
   t.at--;t.sub=({1:2,3:1,5:1,7:1})[t.at]||0;simulate();
  }
 };
-$("sample").onclick=()=>download("index.html",'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أول موقع لي</title><style>body{min-height:100vh;display:grid;place-items:center;background:#f6f6ef;color:#153d34;font:18px/1.9 Tahoma,Arial;margin:0}main{max-width:30rem;padding:2rem;margin:1rem;border:1px solid #bedfce;border-top:8px solid #14614f;background:white;border-radius:22px}span{color:#106451}</style><main><span>أول موقع لي</span><h1>أهلًا بك في صفحتي!</h1><p>تعلّمت كيف أنشر ملفًا وأشارك رابطًا.</p></main></html>',"text/html");
+$("sample").onclick=()=>download("index.html",'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أول موقع لي</title><style>body{min-height:100vh;display:grid;place-items:center;background:#f4f6fc;color:#192e59;font:18px/1.9 Tahoma,Arial;margin:0}main{max-width:30rem;padding:2rem;margin:1rem;border:1px solid #c8d6f4;border-top:8px solid #3856bf;background:white;border-radius:22px}span{color:#405bc4}</style><main><span>أول موقع لي</span><h1>أهلًا بك في صفحتي!</h1><p>تعلّمت كيف أنشر ملفًا وأشارك رابطًا.</p></main></html>',"text/html");
 simulate(0,false);
 
 route();
@@ -602,5 +715,5 @@ route();
 if(location.protocol==="https:"||location.protocol==="http:"){
  const manifest=document.createElement("link");
  manifest.rel="manifest";manifest.href="./manifest.webmanifest";document.head.append(manifest);
- if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});
 }

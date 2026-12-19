@@ -25,11 +25,11 @@
   ["ما تكلفة التسجيل؟","التسجيل مجاني في هذا المثال."]
  ];
  const root=$("maker");
- const bot=$("helperTitle").querySelector("svg")?.outerHTML||"🤖";
+ const bot=$("helperTitle").querySelector("svg")?.outerHTML||icon("bot");
  root.innerHTML=`
  <div class="miniSteps" aria-label="تقدّم الورشة"><span>1 أضف مثالًا</span><span>←</span><span>2 اختبر</span><span>←</span><span>3 نزّل</span></div>
  <div class="split">
- <article class="box"><h2>📚 علِّم مساعدك <small id="botSize"></small></h2>
+ <article class="box"><h2>${icon("book")} علِّم مساعدك <small id="botSize"></small></h2>
  <p>ابدأ بنادٍ خيالي أو غيّر الأمثلة لمشروعك. لكل سؤال جواب تكتبه بنفسك.</p>
  <label for="botName">اسم المساعد</label><input maxlength="50" id="botName" value="رفيق النادي" autocomplete="off">
  <form id="teachBot" novalidate>
@@ -52,11 +52,11 @@
  <p id="saveHint" class="note" role="status">يحتوي الملف على كل الأمثلة. يمكنك فتحه دون إنترنت.</p>
  <a class="go" href="#platform">أين سيعمل تطبيقي؟ ${icon("arrow")}</a>
  </article></div>
- <details class="guideRefs"><summary>🧠 كيف يختار الجواب؟</summary>
+ <details class="guideRefs"><summary>${icon("brain")} كيف يختار الجواب؟</summary>
  <p>نحوّل كلمات كل سؤال إلى قائمة، ونقارنها بكلمات سؤالك. نستخدم طريقة «أقرب جار» لاختيار الإجابة المحفوظة الأكثر تشابهًا. إذا كان التشابه ضعيفًا أو تقاربت إجابتان مختلفتان يطلب المساعد توضيحًا. قد يخطئ إذا تغيّر المعنى بكلمة واحدة.</p>
  <p>جرّب «أين يقع النادي؟» ثم «أين مكان التجمّع؟». أضف السؤال الثاني مع الجواب المناسب وأعد الاختبار. هكذا توسّع ما يعرفه مساعدك من أمثلة.</p>
  <a href="https://scikit-learn.org/stable/modules/neighbors.html">مرجع أقرب جار</a><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html">قياس التشابه</a></details>
- <details class="guideRefs"><summary>💬 كيف أجعله يكتب إجابات جديدة؟</summary>
+ <details class="guideRefs"><summary>${icon("chat")} كيف أجعله يكتب إجابات جديدة؟</summary>
  <p>تستخدم ورشتنا أجوبتك كما كتبتها. لتوليد نص جديد، تستطيع ربط تطبيقك بنموذج لغوي جاهز. يرسل التطبيق السؤال إلى خادمك، ويتصل الخادم بالنموذج ثم يعيد الرد. احتفظ بمفتاح الخدمة على الخادم وحدّد سقفًا للاستخدام.</p>
  <p>ابدأ بتجربة التعليمات التالية في محادثة جديدة، مع أمثلة عامة فقط.</p>
  <p class="answer">أنت مساعد لنادٍ تعليمي. استند إلى المعلومات التالية فقط. نفتح الساعة 9 صباحًا والتسجيل مجاني. أجب في جملة، واطلب توضيحًا عند نقص المعلومات. سؤالي الأول، أين يقع النادي؟</p>
@@ -121,7 +121,7 @@
   }
   if(editing<0&&examples.length>=60){$("botHint").textContent="وصلت إلى 60 مثالًا. عدّل أحدها أو احذف مثالًا.";return;}
   examples[editing<0?examples.length:editing]=[question,answer];
-  resetForm();changed("✓ تعلّم المساعد المثال. جرّب سؤالك بصيغة مختلفة.");
+  resetForm();changed("تعلّم المساعد المثال. جرّب سؤالك بصيغة مختلفة.");
   $("probe").value=question;$("probe").focus();$("probe").select();
  };
  function probe(q){
@@ -156,10 +156,10 @@
   const name=escapeText(botName());
   const file=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'"><title>${name}</title>
-  <style>*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#103e34;font:1.08rem/1.9 Tahoma,Arial,sans-serif}main{width:min(94%,38rem);margin:5vh auto;background:white;padding:clamp(1rem,4vw,2rem);border-radius:23px;border-top:7px solid #106451;overflow-wrap:anywhere}button,input{font:inherit;min-height:46px;border:1px solid #769386;border-radius:13px;padding:.4rem .75rem;color:inherit;background:#fff;max-width:100%}input{display:block;width:100%}button{margin:.5rem 0 0 .4rem;cursor:pointer}form button{background:#106451;color:white;border:none}p{background:#dff3e9;padding:1rem;border-radius:14px;white-space:pre-wrap}small{display:block;margin:1rem 0}summary{cursor:pointer}</style></head>
-  <body><main><h1>🤖 ${name}</h1><form id="questions"><label for="q">بماذا أساعدك؟</label><input id="q" maxlength="200" required autocomplete="off"><button>اسأل</button></form>
+  <style>*{box-sizing:border-box}body{margin:0;background:#f4f6fc;color:#1c315f;font:1.08rem/1.9 Tahoma,Arial,sans-serif}main{width:min(94%,38rem);margin:5vh auto;background:white;padding:clamp(1rem,4vw,2rem);border-radius:23px;border-top:7px solid #405bc4;overflow-wrap:anywhere}button,input{font:inherit;min-height:46px;border:1px solid #637ba5;border-radius:13px;padding:.4rem .75rem;color:inherit;background:#fff;max-width:100%}input{display:block;width:100%}button{margin:.5rem 0 0 .4rem;cursor:pointer}form button{background:#405bc4;color:white;border:none}p{background:#e4edff;padding:1rem;border-radius:14px;white-space:pre-wrap}small{display:block;margin:1rem 0}summary{cursor:pointer}</style></head>
+  <body><main><h1>${name}</h1><form id="questions"><label for="q">بماذا أساعدك؟</label><input id="q" maxlength="200" required autocomplete="off"><button>اسأل</button></form>
   <div aria-live="polite"><p id="result">أجيب من أمثلة محفوظة على جهازك.</p><small id="explanation"></small></div><details><summary>جرّب سؤالًا</summary><div id="examples"></div></details>
-  <small>صُنع في ورشة ابدأ هنا · برمجة وتنفيذ محمد كل</small></main><script>${tokens.toString()}\n${nearest.toString()}\n(${portableApp.toString()})(${data});<\/script></body></html>`;
+  <small>صُنع في ورشة مارك ليرن · برمجة وتنفيذ محمد كل</small></main><script>${tokens.toString()}\n${nearest.toString()}\n(${portableApp.toString()})(${data});<\/script></body></html>`;
   download("index.html",file,"text/html");progress(3);
   $("saveHint").textContent="افتح index.html من تنزيلاتك. لن يراه الآخرون حتى تشاركه أو تنشره.";
  };

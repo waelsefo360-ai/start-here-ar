@@ -6,7 +6,7 @@
   const chrome = "https://support.google.com/chrome/answer/9658361?hl=ar&co=GENIE.Platform%3D";
   const routes = {
     web: {
-      symbol: "🌐", label: "الويب", title: "رابط واحد للهاتف والكمبيوتر", result: "رابط موقع",
+      symbol: "globe", label: "الويب", title: "رابط واحد للهاتف والكمبيوتر", result: "رابط موقع",
       steps: [
         ["درّب مساعدك", "افتح ورشة البناء، أضف أمثلة عامة، واسأل سؤالًا جديدًا. إذا أعجبك رد المساعد، نزّل ملف HTML."],
         ["ارفع الصفحة", "سمِّ الملف index.html وضعه في أعلى المستودع العام. تأكّد أن أمثلة التدريب صالحة للمشاركة، فكل زائر يستطيع قراءة الملف."],
@@ -19,7 +19,7 @@
       ]
     },
     android: {
-      symbol: "🤖", label: "أندرويد", title: "تطبيق لمتجر Google Play", result: "حزمة AAB",
+      symbol: "phone", label: "أندرويد", title: "تطبيق لمتجر Google Play", result: "حزمة AAB",
       steps: [
         ["جهّز أدواتك", "ثبّت Flutter وأدوات Android Studio على الكمبيوتر. أنشئ مشروعًا جديدًا وشغّله على هاتف أو محاكي أندرويد."],
         ["ابنِ شاشة المحادثة", "أضف خانة السؤال وزر الإرسال ومكان الرد. انقل منطق المساعد ثم اختبر الأسئلة والكتابة بالعربية على الهاتف."],
@@ -29,7 +29,7 @@
       sources: [["أدوات أندرويد", flutter + "platform-integration/android/setup"], ["إصدار التطبيق", flutter + "deployment/android"], ["التثبيت عبر Chrome", chrome + "Android"]]
     },
     ios: {
-      symbol: "📱", label: "آيفون", title: "تطبيق لمتجر App Store", result: "نسخة iOS",
+      symbol: "phoneAdd", label: "آيفون", title: "تطبيق لمتجر App Store", result: "نسخة iOS",
       steps: [
         ["جهّز جهاز Mac", "ثبّت Flutter وXcode، أداة Apple لبناء التطبيقات. أنشئ المشروع وشغّله على محاكي آيفون."],
         ["اختبر مساعدك", "ابنِ شاشة السؤال والجواب وانقل منطق المساعد. اختبره على آيفون وتأكد أن لوحة المفاتيح لا تحجب زر الإرسال."],
@@ -39,7 +39,7 @@
       sources: [["إصدار تطبيق iOS", flutter + "deployment/ios"], ["إضافة موقع إلى شاشة آيفون", "https://support.apple.com/guide/iphone/iph42ab2f3a7/ios"]]
     },
     desktop: {
-      symbol: "💻", label: "الكمبيوتر", title: "برنامج لنظام الكمبيوتر", result: "نسخة لكل نظام",
+      symbol: "laptop", label: "الكمبيوتر", title: "برنامج لنظام الكمبيوتر", result: "نسخة لكل نظام",
       steps: [
         ["اختر نظامًا واحدًا", "ابدأ بالنظام الذي لديك. يدعم Flutter بناء برامج لأنظمة Windows وmacOS وLinux. جهّز أدوات التطوير المناسبة لنظامك."],
         ["صمّم نافذة قابلة للتغيير", "أنشئ مشروع سطح مكتب وأضف شاشة المساعد ومنطق الرد. جرّب تغيير حجم النافذة وإرسال السؤال بمفتاح Enter."],
@@ -52,7 +52,7 @@
   const checked = new Set();
   host.innerHTML = `
     <div class="platform-choice" role="group" aria-label="اختر منصة">
-      ${Object.entries(routes).map(([id, route]) => `<button type="button" data-platform="${id}" aria-controls="platform-path" aria-pressed="false"><span aria-hidden="true">${route.symbol}</span>${route.label}</button>`).join("")}
+      ${Object.entries(routes).map(([id, route]) => `<button type="button" data-platform="${id}" aria-controls="platform-path" aria-pressed="false"><span aria-hidden="true">${icon(route.symbol)}</span>${route.label}</button>`).join("")}
     </div>
     <div id="platform-path"></div>`;
   const path = host.querySelector("#platform-path");

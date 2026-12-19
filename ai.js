@@ -5,7 +5,7 @@
   const codeGuide = "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan";
   const tools = [
     {
-      key:"chatgpt", name:"ChatGPT", emoji:"💬", title:"اشرح فكرتك لشات جي بي تي",
+      key:"chatgpt", name:"ChatGPT", symbol:"chat", title:"اشرح فكرتك لشات جي بي تي",
       step:"افتح المحادثة واكتب ما تريد، ولمن، وبأي شكل تفضّل الجواب. اضغط إرسال، ثم اطلب تبسيط أي خطوة غامضة في المحادثة نفسها.",
       url:"https://chatgpt.com/", guide:chatGuide, source:"كيف تكتب طلبًا واضحًا؟",
       prompt:"أنا مبتدئ وأريد تطبيق مهام على الهاتف. اقترح لي 3 وظائف أساسية، واشرح كل وظيفة بجملة عربية قصيرة دون شيفرة.",
@@ -13,7 +13,7 @@
       follow:"اشرح أول وظيفة بمثال من يوم طالب، ثم اسألني إن كنت جاهزًا للخطوة التالية."
     },
     {
-      key:"claude", name:"Claude", emoji:"📝", title:"رتّب ملاحظاتك مع كلود",
+      key:"claude", name:"Claude", symbol:"markdown", title:"رتّب ملاحظاتك مع كلود",
       step:"كلود مساعد محادثة من Anthropic لمن بلغوا 18 عامًا. اكتب له بلغتك، والصق ملاحظاتك مع وصف النتيجة المطلوبة. راجع ما فهمه وصحّح أي افتراض.",
       url:"https://claude.ai/", guide:"https://support.claude.com/en/articles/8114491-get-started-with-claude", source:"دليل كلود للمبتدئين",
       prompt:"رتّب أفكاري لتطبيق مهام في مجموعتين، ضروري الآن ويمكن تأجيله. أريد إضافة مهمة، ووضع علامة إنجاز، وتغيير لون الخلفية. اشرح سبب التأجيل.",
@@ -21,7 +21,7 @@
       follow:"اكتب لي وصفًا من سطرين للنسخة الأولى، والتزم بالوظائف الضرورية فقط."
     },
     {
-      key:"codex", name:"Codex", emoji:"🛠️", title:"نفّذ تعديلًا مع كودكس",
+      key:"codex", name:"Codex", symbol:"tools", title:"نفّذ تعديلًا مع كودكس",
       step:"سجّل الدخول بحساب ChatGPT، واختر مشروعًا تجريبيًا تملك صلاحية تعديله. حدّد التغيير وطريقة اختباره. راجع الملفات المعدّلة وجرّب النتيجة بنفسك.",
       url:"https://chatgpt.com/codex", guide:codeGuide, source:"دليل بدء استخدام كودكس",
       prompt:"افحص مشروع المهام هذا. أضف زرًا بجانب كل مهمة لتحديد إنجازها. اختبر أن الضغط مرتين يعيد الحالة الأصلية. اذكر الملفات المعدّلة وما تعذّر اختباره. لا تنشر التغيير.",
@@ -31,7 +31,7 @@
   ];
   root.innerHTML = `
     <div class="aiChooser" role="group" aria-label="اختر أداة للتدريب">
-      ${tools.map(t=>`<button data-tool="${t.key}" aria-controls="aiDemo"><span aria-hidden="true">${t.emoji}</span><bdi>${t.name}</bdi></button>`).join("")}
+      ${tools.map(t=>`<button data-tool="${t.key}" aria-controls="aiDemo"><span aria-hidden="true">${icon(t.symbol)}</span><bdi>${t.name}</bdi></button>`).join("")}
     </div>
     <div class="split">
       <article class="box" id="aiDemo">
@@ -60,7 +60,7 @@
           <button>أصلح زر الإضافة في المشروع، واختبر أن كل ضغطة تضيف مهمة واحدة.</button>
           <p id="aiFeedback" role="status"></p>
         </div>
-        <a href="#build" class="go">ابدأ بناء تطبيقك ${icon("arrow")}</a>
+        <a href="#journey" class="go">حوّل الفكرة إلى تطبيق ${icon("arrow")}</a>
       </aside>
     </div>`;
   const get = id=>root.querySelector("#"+id);
