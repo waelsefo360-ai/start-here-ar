@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="تعلّم استخدام الذكاء الاصطناعي وابنِ مساعدك الأول واحسب تكلفة تطبيقك وانشر موقعًا على GitHub خطوة بخطوة بالعربية.">
+<meta name="theme-color" content="#1c315f">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co; media-src 'self' data: blob:; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>مارك ليرن • من الفكرة إلى التطبيق</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./slides.css">
+<link rel="stylesheet" href="./coach.css">
+<link rel="stylesheet" href="./ai.css">
+<link rel="stylesheet" href="./budget.css">
+<link rel="stylesheet" href="./platforms.css">
+<link rel="stylesheet" href="./maker.css">
+<link rel="stylesheet" href="./journey.css">
+<link rel="stylesheet" href="./experience.css">
+<script defer src="./startup.js"></script>
+<script defer src="./motion.js"></script>
+<script defer src="./app.js"></script>
+<script defer src="./slides.js"></script>
+<script defer src="./coach.js"></script>
+<script defer src="./ai.js"></script>
+<script defer src="./budget.js"></script>
+<script defer src="./platforms.js"></script>
+<script defer src="./maker.js"></script>
+<script defer src="./journey.js"></script>
+<script defer src="./tools.js"></script>
+<script defer src="./reader.js"></script>
+<script defer src="./makers.js"></script>
+<script defer src="./mentor.js"></script>
+<script defer src="./catalog.js"></script>
+<script defer src="./access.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مارك ليرن"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مارك ليرن | أساسيات البرمجة بالذكاء الاصطناعي"><meta property="og:description" content="ابدأ بفكرة بسيطة، واكتب طلبك في ChatGPT، ثم ابنِ تطبيقك مع Codex وتعلّم نشره على GitHub Pages. شرح صوتي وتمارين من الهاتف أو الكمبيوتر.">
+<meta property="og:url" content="https://waelsefo360-ai.github.io/start-here-ar/"><meta property="og:image" content="https://waelsefo360-ai.github.io/start-here-ar/learn-ar.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="مارك ليرن · أساسيات البرمجة بالذكاء الاصطناعي">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://waelsefo360-ai.github.io/start-here-ar/learn-ar.png">
+<meta name="twitter:title" content="مارك ليرن | أساسيات البرمجة بالذكاء الاصطناعي"><meta name="twitter:description" content="ابدأ بفكرة بسيطة، واكتب طلبك في ChatGPT، ثم ابنِ تطبيقك مع Codex وتعلّم نشره على GitHub Pages. شرح صوتي وتمارين من الهاتف أو الكمبيوتر.">
+<link rel="stylesheet" href="./mark-motion.css">
+<script defer src="./mark-motion.js"></script>
+<script defer src="./mark-icons.js"></script>
+<script defer src="./mark-art.js"></script>
+<script defer src="./mark-engine.js"></script>
+<script defer src="./mark-lab.js"></script>
+<script defer src="./mark-codes.js"></script>
+<script defer src="./mark-practice.js"></script>
+<script defer src="./mark-utils.js"></script>
+<script defer src="./mark-cut.js"></script>
+<script defer src="./mark-depth.js"></script>
+<script defer src="./mark-study.js"></script>
+</head>
+<body>
+<svg id="markPaint" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="mkRim" x1=".12" y1="0" x2=".62" y2="1">
+  <stop stop-color="#91492e"/><stop offset=".22" stop-color="#ffe0bf"/><stop offset=".32" stop-color="#e19d72"/><stop offset=".55" stop-color="#8b412a"/><stop offset=".83" stop-color="#b36743"/><stop offset="1" stop-color="#6e321e"/>
+ </linearGradient>
+ <radialGradient id="mkGlaze" cx=".32" cy=".22" r=".8">
+  <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".66" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#bd8764" stop-opacity=".08"/><stop offset="1" stop-color="#94634b" stop-opacity=".27"/>
+ </radialGradient>
+</defs></svg>
+<a href="#content" class="skip">تخطَّ إلى المحتوى</a>
+<header><div class="wrap bar">
+<a href="#home" class="brand" aria-label="مارك ليرن، الرئيسية"><svg class="markFace" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" stroke="none" fill="none">
+ <g class="markShell">
+  <path d="M3 39C3 15 24 2 48 2C74 2 94 18 94 43C94 57 88 67 77 74L80 84C82 92 73 97 66 92L50 82C21 82 3 63 3 39Z" fill="url(#mkRim)" stroke="var(--mkEdge)" stroke-width="1.6"/>
+  <path d="M9 27C20 2 61-4 82 20C60 5 28 4 9 27Z" fill="#fff3e6" opacity=".82"/>
+  <path class="mkPearl" d="M4 40C4 20 20 6 42 6C69 6 85 22 85 43C85 56 79 65 68 71L72 85Q73 90 68 87L51 77C25 77 4 64 4 40Z" fill="var(--mkBody)" stroke="var(--mkTrim)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M6 40C6 20 21 7 42 7C68 7 83 23 83 43C83 55 77 64 66 70L70 86L52 75C29 75 6 64 6 40Z" fill="url(#mkGlaze)"/>
+  <path d="M10 30Q20 5 50 10" stroke="white" stroke-width="1.7" opacity=".7" stroke-linecap="round"/>
+ </g>
+ <g transform="rotate(2 43 40)">
+  <g class="mkBrow" stroke="var(--mkIris)" stroke-width="2.55" stroke-linecap="round">
+   <path d="M22 25Q27 21 33 24.5"/><path d="M48 24.5Q54 21 60 25"/>
+  </g>
+  <g class="eyeMarks">
+   <g fill="var(--mkIris)"><ellipse cx="28.2" cy="41" rx="6.9" ry="10.4"/><ellipse cx="54.1" cy="41" rx="6.9" ry="10.4"/></g>
+   <g fill="#fff"><ellipse cx="26.1" cy="36.9" rx="2.2" ry="2.9"/><ellipse cx="52" cy="36.9" rx="2.2" ry="2.9"/></g>
+   <g fill="var(--mkSpark)"><circle cx="30.9" cy="44" r="1"/><circle cx="56.8" cy="44" r="1"/></g>
+  </g>
+  <path class="mkSmile" d="M34.2 55C37.6 61 45.4 61.4 49.5 55" stroke="var(--mkIris)" stroke-width="2.9" stroke-linecap="round" fill="none"/>
+ </g>
+</svg>مارك ليرن</a>
+<nav aria-label="التنقل الرئيسي">
+<a href="#home"><i data-icon="route"></i>مساري</a>
+<a href="#publish"><i data-icon="up"></i>النشر</a>
+<a href="#ai"><i data-icon="spark"></i>الذكاء</a>
+<a href="#build"><i data-icon="code"></i>اصنع</a>
+<a href="#budget"><i data-icon="calc"></i>الكلفة</a>
+<a href="#guide"><i data-icon="book"></i>الدليل</a>
+</nav>
+<div class="tools"><button class="plain" id="theme" aria-label="تبديل المظهر"><i data-icon="moon"></i></button>
+<button class="help" id="ask"><i data-icon="spark"></i>اسأل مارك</button></div>
+</div></header>
+<main class="wrap" id="content" tabindex="-1">
+<div id="utility"></div>
+<div id="spoken" hidden></div>
+<section id="home" class="view">
+<div class="hero">
+<div class="welcome">
+<span class="eyeline"><i data-icon="route"></i>تدريب عملي على <bdi>GitHub</bdi></span>
+<h1 tabindex="-1">من أول ملف إلى رابط موقعك</h1>
+<p>تدرّب على رفع صفحة ونشرها خطوة بخطوة. جرّب وأخطئ بأمان، دون حساب أو خبرة سابقة.</p>
+<div class="buttons"><a class="btn sun" href="#publish" id="resume">جرّب النشر الآن</a><a class="lightlink" href="#real">خطوات النشر الفعلي</a></div>
+</div>
+<svg class="art" aria-hidden="true" viewBox="0 0 460 294" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.15" fill="#cfddff" opacity=".28"/></pattern>
+ <linearGradient id="face" x2=".1" y2="1"><stop stop-color="#fcfdff"/><stop offset="1" stop-color="#edf3ff"/></linearGradient>
+ <path id="star" d="M0 -13Q1 -1 12 0Q1 1 0 13Q-1 1 -12 0Q-1 -1 0 -13Z" fill="#ffd48b"/>
+</defs>
+<rect width="460" height="294" fill="url(#grid)"/>
+<g transform="rotate(-7 228 147)" stroke-linejoin="round">
+<rect x="96" y="64" width="260" height="183" rx="19" fill="#102246" stroke="#102246" stroke-width="4"/>
+<rect x="96" y="55" width="260" height="181" rx="19" fill="#99b6f8" stroke="#102246" stroke-width="3"/>
+<rect x="96" y="46" width="260" height="181" rx="19" fill="url(#face)" stroke="#102246" stroke-width="3"/>
+<path d="M96 82H356" stroke="#1e3360" stroke-width="2.5"/>
+<circle cx="118" cy="65" r="5" fill="#e37c54"/><circle cx="135" cy="65" r="5" fill="#edb842"/><circle cx="152" cy="65" r="5" fill="#506dcc"/>
+<rect x="232" y="60" width="102" height="9" rx="4.5" fill="#c5d8fa"/>
+<path d="M127 122 H324" stroke="#263e70" stroke-width="6" stroke-linecap="round"/>
+<path d="M154 122C176 122 167 177 207 177H240C281 177 269 122 301 122" stroke="#5477da" stroke-width="6"/>
+<g fill="#f8faff" stroke="#263e70" stroke-width="5"><circle cx="146" cy="122" r="10"/><circle cx="223" cy="122" r="10"/><circle cx="304" cy="122" r="10"/></g>
+<circle cx="222" cy="177" r="12" fill="#ffd16b" stroke="#1e325d" stroke-width="4"/>
+<path d="M119 204h38m8 0h20" stroke="#aac4fd" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="rotate(10 100 96)" stroke="#102246" stroke-linecap="round" stroke-linejoin="round">
+<rect x="39" y="55" width="95" height="72" rx="15" fill="#132346" stroke-width="3"/>
+<rect x="39" y="49" width="95" height="72" rx="15" fill="#ffd48b" stroke-width="3"/>
+<path d="M69 73 56 85l13 12m34-24 13 12-13 12M91 67 81 103" stroke-width="5"/>
+</g>
+<g transform="rotate(9 356 210)" stroke="#14264d" stroke-width="3.2">
+<circle cx="356" cy="211" r="41" fill="#132346"/><circle cx="356" cy="205" r="41" fill="#9bb8fd"/>
+<path d="m337 205 13 13 24-27" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<use href="#star" x="78" y="204"/><use href="#star" x="384" y="68"/><use href="#star" x="266" y="263"/><use href="#star" x="150" y="27"/>
+<path d="M385 108l19-10m-14 26 24 1M53 153l-16 9m27 7-8 12" stroke="#aac5fd" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</div>
+<a class="journeyLaunch" id="startJourney" href="#journey">
+ <span class="journeyMark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27 57 7 38 57l-9-22z" fill="#fff9e9"/><path d="m29 35 28-28M22 34l-3 13 11-8" fill="#adc6ff"/><path d="m5 51 6-6M15 59l7-7"/></svg></span>
+ <span><strong>من فكرتك إلى رابط تطبيقك</strong><small>خطّط مع ChatGPT، وابنِ مع Codex، وانشر على GitHub.</small></span>
+ <span class="journeyGo"><span id="journeyLabel">ابدأ من الصفر</span><i data-icon="arrow"></i></span>
+</a>
+<div class="workshops" role="navigation" aria-label="ورش بناء التطبيقات">
+<a href="#ai"><span aria-hidden="true"><i data-icon="spark"></i></span><b>تعلّم أدوات الذكاء</b><small dir="ltr">ChatGPT · Claude · Codex</small></a>
+<a href="#build"><span aria-hidden="true"><i data-icon="bot"></i></span><b>اصنع مساعدك</b><small>علّمه وجرّبه ونزّله</small></a>
+<a href="#platform"><span aria-hidden="true"><i data-icon="monitor"></i></span><b>اختر منصّتك</b><small>ويب، هاتف، كمبيوتر</small></a>
+<a href="#budget"><span aria-hidden="true"><i data-icon="calc"></i></span><b>احسب الكلفة</b><small>البناء والاشتراكات</small></a>
+</div>
+<div class="layout">
+<section class="path"><div class="between"><h2>مسار <bdi>GitHub</bdi></h2><span id="count"></span></div>
+<div id="segments" aria-hidden="true"></div>
+<ol id="lessons"></ol></section>
+<aside class="side">
+<div class="box guidance">
+<h2><i data-icon="spark"></i>خطوتك المقترحة</h2>
+<p id="insight"></p><a id="suggest" class="go" href="#edit">الدرس التالي</a>
+</div>
+<div class="box quick"><h2><i data-icon="idea"></i> أسئلة شائعة</h2>
+<button data-query="كيف أرفع ملفًا؟">كيف أرفع ملفات موقعي؟</button>
+<button data-query="أين أجد رابط موقعي؟">أين أجد رابط موقعي؟</button>
+<button data-query="لماذا يظهر خطأ 404؟">لماذا يظهر خطأ 404؟</button></div>
+</aside></div>
+</section>
+<section class="view" id="journey" hidden><div id="course"></div></section>
+<section class="view" id="publish" hidden>
+<div class="wizard">
+<div class="between"><span class="training"><i data-icon="eye"></i>محاكاة فقط • لا رفع حقيقي</span><span id="where"></span></div>
+<div class="rail" id="stations" aria-hidden="true"></div>
+<div id="practice"></div>
+<div class="between controls"><button id="prevStep">الخطوة السابقة</button><a class="go" href="#real">افتح دليل التطبيق الفعلي</a></div>
+</div>
+</section>
+<section class="view" id="real" hidden>
+<div class="split">
+<div class="box how"><h2>انشر صفحة واحدة مجانًا</h2>
+<p>ستحتاج إلى حساب GitHub وملف جاهز للنشر. تفتح الروابط الخارجية هنا. استخدم زر الرجوع للعودة إلى الدليل.</p>
+<ol>
+<li><h3>جهّز مجلد الموقع</h3><p>أنشئ مجلدًا فارغًا. نزّل المثال أدناه وضعه داخله، أو استخدم ملف صفحتك. تأكّد أن اسم الملف هو <code>index.html</code> بأحرف صغيرة، دون رقم أو امتداد إضافي مثل <code>.txt</code>. افتحه في متصفحك قبل الرفع.</p><button id="sample"><i data-icon="download"></i>تنزيل صفحة مثال <bdi>index.html</bdi></button></li>
+<li><h3>أنشئ مستودعًا جديدًا</h3><p>المستودع مجلد مشروعك على GitHub. سجّل الدخول، ثم افتح <bdi>New repository</bdi>. اكتب اسمًا مثل <code>my-site</code> واختر <bdi>Public</bdi> لمثال عام على الخطة المجانية. اترك خيار إضافة README مغلقًا، واضغط <bdi>Create repository</bdi>.</p><a class="go" href="https://github.com/new" rel="noopener noreferrer">فتح إنشاء مستودع على GitHub ↗</a></li>
+<li><h3>ارفع محتويات المجلد</h3><p>في المستودع الفارغ اضغط <bdi>uploading an existing file</bdi>. إذا كانت فيه ملفات، اضغط <bdi>Add file</bdi> ثم <bdi>Upload files</bdi>. اختر <bdi>choose your files</bdi> وحدّد صفحة البداية مع الصور وملفات التصميم إن وجدت. حافظ على ترتيب المجلدات الفرعية. لا ترفع ملف ZIP بدل محتوياته.</p></li>
+<li><h3>احفظ الملفات على GitHub</h3><p>انتظر اكتمال الرفع، وراجع أسماء الملفات. اكتب «إضافة أول صفحة» ثم اضغط <bdi>Commit changes</bdi>. ارجع إلى <bdi>Code</bdi> وتأكد أن <code>index.html</code> ظاهر مباشرة في قائمة الملفات على الفرع <code>main</code>.</p></li>
+<li><h3>شغّل خدمة النشر</h3><p>من داخل المستودع اختر <bdi>Settings</bdi> ثم <bdi>Pages</bdi>. تحت <bdi>Build and deployment</bdi> اختر <bdi>Deploy from a branch</bdi> ثم الفرع <code>main</code> والمجلد <code>/(root)</code> واضغط <bdi>Save</bdi>. تعني كلمة root المستوى الأول الذي توجد فيه صفحة البداية.</p></li>
+<li><h3>انسخ رابط الزوّار</h3><p>قد يستغرق النشر حتى 10 دقائق. ارجع إلى <bdi>Settings</bdi> ثم <bdi>Pages</bdi> وحدّث الصفحة. عند ظهور <bdi>Visit site</bdi> افتحه وانسخ العنوان من أعلى المتصفح. جرّبه في نافذة خاصة للتأكد من أنه يفتح دون تسجيل دخول.</p></li>
+<li><h3>حدّث الموقع لاحقًا</h3><p>افتح <code>index.html</code> في تبويب <bdi>Code</bdi>، واضغط القلم وعدّل جملة واحفظها على فرع النشر. تابع نجاح النشر في <bdi>Actions</bdi>. افتح الرابط نفسه وحدّث الصفحة لترى التعديل.</p></li>
+</ol></div>
+<aside><div class="box guidance"><h2>أي رابط أشارك؟</h2>
+<p>هذا مثال لمشروع اسمه <bdi>my-site</bdi>. رابط المستودع يعرض الملفات.</p><code class="url">github.com/your-name/my-site</code>
+<p>رابط الموقع يفتح صفحتك للزوّار.</p><code class="url">your-name.github.io/my-site/</code>
+<p>انسخ الرابط الفعلي من <bdi>Visit site</bdi>، فقد يختلف حسب اسم المشروع أو النطاق المخصّص.</p></div>
+<div class="box caution"><h2>قبل النشر العام</h2><p>أي شخص يستطيع قراءة ملفات المستودع العام وسجلّه. استخدم مشروعًا جديدًا للملفات المسموح بنشرها فقط. اترك مفاتيح الخدمات والصور الخاصة وملفات الحساب خارجه.</p></div>
+<details><summary>ظهرت صفحة 404</summary><p>راجع نجاح آخر عملية في Actions، ومكان ملف البداية وحالة أحرف اسمه، ثم افتح الرابط من Pages. إذا كانت الصفحة داخل مجلد إضافي، انقل محتوياتها إلى مجلد النشر الصحيح.</p></details>
+<details><summary>لم أجد Pages أو الفرع</summary><p>افتح إعدادات المستودع نفسه بحساب يملك صلاحيات الإدارة. تأكد من وجود أول نسخة محفوظة ومن اسم الفرع. إذا ظهرت مطالبة بالترقية لمستودع خاص، استخدم مستودعًا عامًا جديدًا للمثال فقط.</p></details>
+<details><summary>ظهرت الصفحة بلا ألوان أو صور</summary><p>ارفع الملفات المساندة وتحقّق من التطابق بين الاسم والحروف الكبيرة والصغيرة. استخدم مسارًا نسبيًا مثل <code>./style.css</code> ليعمل داخل مجلد مشروعك.</p></details>
+<a class="go" href="#journey">تطبيق من الفكرة إلى الرابط</a><a class="go" href="#publish">العودة إلى المحاكاة</a><a class="go" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" rel="noopener noreferrer">تعليمات GitHub الرسمية ↗</a></aside>
+</div></section>
+<section class="view" id="edit" hidden>
+<div class="split">
+<div class="box">
+<div class="between"><strong>دفتري.md</strong><code>main</code></div>
+<div id="writing">
+<label for="goal">ما هدفك هذا الأسبوع؟</label>
+<textarea id="goal" maxlength="220" rows="3" placeholder="أريد تصميم صفحة لهوايتي"></textarea>
+<div class="buttons"><button class="primary" id="preview">معاينة التعديل</button><button id="idea">استخدم مثالًا</button></div>
+</div>
+<div id="comparing" hidden>
+<div class="diff old"><strong>− قبل التعديل</strong><p id="before"></p></div>
+<div class="diff"><strong>+ بعد التعديل</strong><p id="after"></p></div>
+<label for="message">رسالة الحفظ <bdi>Commit message</bdi></label>
+<input id="message" maxlength="100" placeholder="أضفت هدفي للأسبوع">
+<div class="buttons"><button class="primary" id="commit">حفظ النسخة</button><button id="back">تعديل النص</button></div>
+</div>
+<p role="alert" id="editError" class="error"></p>
+<div id="committed" hidden><h2 tabindex="-1">حفظت أول نسخة في هذا التمرين</h2>
+<p>يمكنك الآن العودة إلى هدفك وتغييره. ستظهر النسخة الجديدة فوق السابقة في السجلّ.</p>
+<div class="buttons"><a class="btn primary" href="#markdown">جرّب التنسيق</a><button id="again">تعديل جديد</button></div></div>
+</div>
+<aside class="box"><h2><i data-icon="clock"></i>سجلّ التدريب</h2>
+<div id="records"><p>هنا ستظهر رسائل الحفظ والنصوص التي كتبتها خلال هذه الجلسة.</p></div>
+<p class="note">على GitHub افتح ملفًا تملك صلاحية تعديله، ثم اختر القلم <bdi>Edit</bdi>، وراجع <bdi>Preview</bdi> واحفظ عبر <bdi>Commit changes</bdi>. راجع النتيجة في <bdi>History</bdi>.</p></aside>
+</div></section>
+<section class="view" id="markdown" hidden>
+<div class="split">
+<div class="box"><h2>حرّر ملف <bdi>README.md</bdi></h2>
+<p>ابدأ العنوان بعلامة <code>#</code> ومسافة. أضف مهمة بسطر يبدأ بـ <code>- [ ]</code> ثم ضع <code>x</code> داخل المربع لإنجازها.</p>
+<label for="md">نص ماركداون</label><textarea id="md" dir="ltr" rows="6" maxlength="1400"># خطتي
+- [ ] أجرّب تعديل ملف</textarea>
+<div class="buttons"><button id="checkMd" class="primary">تحقّق من الحل</button><button id="mdHint">أرني تلميحًا</button></div>
+<p id="mdFeedback" role="status"></p><a class="go" id="mdNext" href="#branch" hidden>انتقل إلى الفروع</a></div>
+<aside class="box"><h2><i data-icon="eye"></i>معاينة مباشرة</h2><div id="rendered"></div><p class="note">يعرض هذا التمرين العناوين والقوائم والمهام والنص العادي. يمكنك تنزيل ما كتبته كملف نصّي.</p><button id="getMd"><i data-icon="download"></i>تنزيل ملف Markdown</button></aside>
+</div></section>
+<section class="view" id="branch" hidden>
+<div class="split">
+<div class="box"><div class="between"><h2>شجرة الفروع</h2><span id="branchStep"></span></div>
+<svg viewBox="0 0 430 164" dir="ltr" class="graph" aria-hidden="true">
+<path d="M28 45H400" stroke="currentColor"/><circle cx="62" cy="45" r="10"/>
+<g id="fork"><path d="M62 45C116 45 90 124 160 124H285"/><circle cx="160" cy="124" r="9"/><text x="172" y="99">my-card</text></g>
+<g id="node"><circle cx="246" cy="124" r="11" fill="#ffd48b"/></g>
+<g id="merging"><path d="M285 124C342 124 309 45 370 45"/><circle cx="370" cy="45" r="11"/></g><text x="28" y="24">main</text>
+</svg>
+<div id="branchState" aria-live="polite"></div>
+</div>
+<aside class="box"><h2 id="branchTitle" tabindex="-1"></h2><p id="branchDirection"></p>
+<div id="branchEdit" hidden><label for="newTitle">العنوان على فرع التجربة</label><input id="newTitle" maxlength="48" placeholder="عدستي الصغيرة"></div>
+<p id="branchError" class="error" role="alert"></p>
+<div class="buttons"><button id="branchAction" class="primary"></button><button id="retryBranch" hidden>تجربة أخرى</button></div>
+</aside></div></section>
+<section class="view" id="lab" hidden>
+<div class="split">
+<div class="box"><h2>صمّم بطاقة لهوايتك</h2>
+<label for="cardName">العنوان <code>&lt;h1&gt;</code></label><input maxlength="56" id="cardName" value="حديقتي الصغيرة">
+<label for="cardText">وصف قصير <code>&lt;p&gt;</code></label>
+<textarea rows="3" id="cardText" maxlength="260">أزرع النعناع على شرفة البيت، وأرسم في دفتري ورقة جديدة كل أسبوع.</textarea>
+<fieldset><legend>لون البطاقة</legend><div id="colors"></div></fieldset>
+<div class="buttons"><button id="download" class="primary"><i data-icon="download"></i>نزّل بطاقتي</button><button id="viewSource" aria-expanded="false" aria-controls="source">عرض الشيفرة</button></div>
+<p id="labTip" role="status"></p><pre id="source" tabindex="0" aria-label="شيفرة البطاقة" dir="ltr" hidden></pre></div>
+<aside class="box"><h2><i data-icon="eye"></i>معاينة مباشرة</h2>
+<div class="canvas"><div class="card" id="card"><span>هوايتي</span><h3 id="cardHeading"></h3><p id="cardBody"></p></div></div>
+<p class="note">خصّص العنوان أو الوصف أو اللون، ثم نزّل البطاقة لفتحها كصفحة مستقلة. لن تُنشر تلقائيًا.</p>
+<a id="labNext" class="go" href="#quiz" hidden>اختبر ما تعلّمت</a></aside>
+</div></section>
+<section class="view" id="quiz" hidden><div class="box quizbox" id="test"></div></section>
+<section class="view" id="ai" hidden><a class="go" href="#journey"><i data-icon="compass"></i> طبّق الدرس من الفكرة إلى رابطك <i data-icon="arrow"></i></a><div id="aiLessons"></div></section>
+<section class="view" id="build" hidden><div id="maker"></div></section>
+<section class="view" id="platform" hidden><div id="platforms"></div></section>
+<section class="view" id="budget" hidden><div id="costs"></div></section>
+<section class="view" id="guide" hidden>
+<a class="go" href="#home" hidden id="guideReturn"></a>
+<div class="split"><div>
+<label class="sr" for="search">ابحث بالعربية أو الإنجليزية</label>
+<input id="search" type="search" placeholder="ابحث عن الحفظ أو الفروع أو Commit" maxlength="90">
+<p class="note" id="matches" role="status"></p><div id="glossary"></div></div>
+<aside class="box resources"><h2>مصادر مفيدة</h2>
+<a href="https://www.youtube.com/watch?v=ACOiGZoqC8w">الزيرو • ما الفرق بين Git وGitHub؟</a>
+<a href="https://guide.dawin.io/getting-started/">دليل ماركداون بالعربية</a>
+<a href="https://docs.github.com/en/get-started/using-github/hello-world">تمرين GitHub الرسمي بالإنجليزية</a>
+<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">دليل نشر الموقع بالإنجليزية</a>
+</aside></div></section>
+<section class="view" id="learn" hidden><h1 tabindex="-1">أدوات التعلّم</h1><div id="learnBody"></div></section>
+<section class="view" id="helper" hidden>
+<a class="crumb" id="returnTo" hidden href="#home"><i data-icon="arrow"></i><span id="returnLabel">العودة إلى المسار</span></a>
+<h1 id="helperTitle" tabindex="-1"><i data-icon="spark"></i>اسأل مارك</h1>
+<p>اسألني عن الخطوة التي وصلت إليها.</p>
+<div class="split"><div class="box">
+<form id="questionForm"><label class="sr" for="question">سؤالك</label><input type="search" id="question" maxlength="140" placeholder="كيف أنشر موقعي؟"><button class="primary">اسأل</button></form>
+<div id="response" aria-live="polite"></div></div>
+<aside class="box quick"><h2><i data-icon="idea"></i> جرّب سؤالًا</h2>
+<button data-query="كيف أسأل Claude؟">كيف أسأل Claude؟</button>
+<button data-query="هل أبدأ بموقع أم بتطبيق هاتف؟">هل أبدأ بموقع أم بتطبيق هاتف؟</button>
+<button data-query="كيف أصنع مساعدي؟">كيف أصنع مساعدي؟</button>
+<button data-query="ما الفرق بين ChatGPT وCodex؟">ما الفرق بين ChatGPT وCodex؟</button>
+<button data-query="كم يكلف تطبيقي؟">كم يكلّف تطبيقي؟</button>
+<button data-query="أين أجد رابط موقعي؟">أين أجد رابط موقعي؟</button>
+</aside></div>
+</section>
+<section class="view" id="tools" hidden><h1 tabindex="-1"></h1><div id="aiFinder"></div></section>
+<section class="view" id="preferences" hidden><h1 tabindex="-1"></h1><div id="prefsBody"></div></section>
+<section class="view" id="install" hidden><h1 tabindex="-1"></h1><div id="installBody"></div></section>
+</main>
+<a class="aboutCourse" href="./course.html"><svg class="ic cap" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z M6 11v5q6 5 12 0v-5 M22 9v7"/></svg>عن كورس مارك ليرن وفريق العمل</a>
+<footer class="wrap between"><strong><span aria-hidden="true"><i data-icon="code"></i></span> برمجة وتنفيذ محمد كل</strong><span id="privacy">يُحفظ تقدّمك على هذا المتصفح فقط.</span><button class="plain" id="reset" aria-expanded="false" aria-controls="resetInline">مسح التقدّم</button>
+<div class="box" id="resetInline" hidden><h2>مسح تقدّم المسار؟</h2><p>سيعود عدّاد الدروس ونتيجة الاختبار إلى البداية على هذا المتصفح فقط. ملفاتك المنزّلة لن تتغيّر.</p><div class="buttons"><button id="cancelReset">إلغاء</button><button id="clearNow" class="primary">مسح التقدّم</button></div></div>
+</footer>
+<noscript>يحتاج التدريب التفاعلي إلى تشغيل JavaScript في المتصفح.</noscript>
+</body></html>

@@ -2,7 +2,7 @@
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
   row-gap:0;
-  touch-action:pan-y pinch-zoom;
+  touch-action:pan-y;
   padding-bottom:.65rem;
 }
 .showcase .welcome {grid-area:1/1;min-width:0;padding-block:1rem}

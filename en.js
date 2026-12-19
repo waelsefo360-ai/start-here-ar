@@ -193,6 +193,7 @@ function goBack(){
   returning=true;clearTimeout(backTimeout);backTimeout=setTimeout(()=>{returning=false;},650);
   history.back();return;
  }
+ if(activeView==="helper"&&location.hash.startsWith("#helper/codes/")){record("#helper/codes",true);route();return;}
  if(activeView==="learn"&&location.hash.startsWith("#learn/")){record("#learn",true);route();return;}
  if(activeView==="tools"&&location.hash.startsWith("#tools/")){record("#tools",true);route();return;}
  if(activeView==="preferences"&&location.hash.startsWith("#settings/")){record("#settings",true);route();return;}
@@ -264,7 +265,7 @@ function route(event){
  if(prefPath)positions.delete("preferences");
  const toolPath=/^tools(?:\/[a-z0-9]+)?$/.test(hash);
  if(toolPath)positions.delete("tools");
- const id=/^learn(?:\/[a-z0-9]+)?$/.test(hash)?"learn":/^helper\/(chat|image|video|codes)$/.test(hash)?"helper":toolPath?"tools":prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
+ const id=/^learn(?:\/[a-z0-9]+)?$/.test(hash)?"learn":/^helper\/(chat|image|video|codes(?:\/(?:url|sku|text|tel|email|wa|wifi|scan))?)$/.test(hash)?"helper":toolPath?"tools":prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
  if(activeView && activeView!==id)positions.set(activeView,window.scrollY);
  if(activeView!==id)document.querySelectorAll(".shareResult").forEach(el=>el.replaceChildren());
  if(id==="helper"&&activeView!=="helper"){
@@ -308,7 +309,7 @@ function route(event){
  if(activeView!==id)document.querySelectorAll(".view").forEach(el=>{if(el.hidden===(el.id===id))el.hidden=el.id!==id;});
  const parent=id==="journey"||id==="tools"?"ai":["edit","branch","markdown","quiz","lab"].includes(id)?"home":id==="platform"?"build":id==="real"?"publish":id;
  document.querySelectorAll("nav a,#ask").forEach(link=>{
-  const active=link.id==="ask"?id==="helper"&&!/^helper\/(image|video|codes)$/.test(hash):link.hash==="#"+parent;
+  const active=link.id==="ask"?id==="helper"&&!/^helper\/(image|video|codes(?:\/(?:url|sku|text|tel|email|wa|wifi|scan))?)$/.test(hash):link.hash==="#"+parent;
   if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
  });
  activeView=id;

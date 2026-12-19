@@ -218,7 +218,8 @@
  $("sceneSettings").onchange=changed;$("format461").onchange=()=>{preview();tell("")};
  field.oninput=()=>{if(mode==="chat"){showSource(referenceFor(field.value));$("chat461").hidden=true}manual=false;save.hidden=true;movie.pause();tell("")};
  function sync(){
-  const next=/^#helper\/(chat|image|video|codes)$/.exec(location.hash)?.[1]||"";
+  const detail=location.hash.startsWith("#helper/codes/");
+  const next=detail?"codes":/^#helper\/(chat|image|video|codes)$/.exec(location.hash)?.[1]||"";
   if(mode!==next){
    if(mode&&mode!=="codes"){drafts[mode]=field.value;stopAll();revoke();canvas.width=canvas.height=1}
    if(mode==="chat"&&task){task.abort();task=null;repoLive.disabled=false;repoStatus.textContent=""}
@@ -237,8 +238,10 @@
     setState();
    }
   }
+  tabs.hidden=detail;
   box.hidden=!!mode;intro.hidden=!!mode;lab.hidden=!mode||mode==="codes";codes.hidden=mode!=="codes";
   if(originalTitle.nodeType===3)originalTitle.textContent=!mode?originalText:mode==="chat"?chat:name;
+  window.markCodes?.sync();
   for(const a of tabs.children)if(a.dataset.mode===mode)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   if(mode==="image"||mode==="video"||mode==="codes")$("studioNav").setAttribute("aria-current","page");
   else $("studioNav").removeAttribute("aria-current");

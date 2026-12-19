@@ -265,7 +265,7 @@ header nav a[aria-current] svg{stroke-width:2.25}
 .dark .hero .sun{background:linear-gradient(123deg,#ffdfaa,#f4c58d)}
 #hearMark svg.markFace{height:1.95rem;width:1.95rem;background:none;border:0}
 #utility #hearMark{padding-block:.25rem}
-#course .coach,#course .wizard>.rail,#course .wizard>.between{touch-action:pan-y pinch-zoom}
+#course .coach,#course .wizard>.rail,#course .wizard>.between{touch-action:pan-y}
 .trackRow{display:none}
 @media(max-width:760px){
  .trackRow,.trackRow>div{display:flex;align-items:center;justify-content:space-between;gap:.38rem}

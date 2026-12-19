@@ -87,9 +87,16 @@
  $("hello").addEventListener("play",resume);$("hello").addEventListener("pause",resume);
  motion.onclick=()=>{paused=!paused;store("ml.course.motion",paused?"off":"on");resume()};
  steps.forEach((b,i)=>b.onclick=()=>{change(i);resume()});
- let x=0,y=0;
- stage.addEventListener("touchstart",e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
- stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x;
+ let x=0,y=0,swiping=false;
+ stage.addEventListener("touchstart",e=>{
+  swiping=e.touches.length===1;
+  if(swiping){x=e.touches[0].clientX;y=e.touches[0].clientY}
+ },{passive:true});
+ stage.addEventListener("touchcancel",()=>{swiping=false},{passive:true});
+ stage.addEventListener("touchend",e=>{
+  if(!swiping||e.touches.length)return;
+  swiping=false;
+  const dx=e.changedTouches[0].clientX-x;
   if(Math.abs(dx)>55&&Math.abs(e.changedTouches[0].clientY-y)<40){change((idx+steps.length+(dx>0?1:-1)*(lang==="ar"?1:-1))%steps.length);resume()}
  },{passive:true});
  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;resume()}).observe(stage);

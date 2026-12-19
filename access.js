@@ -16,6 +16,7 @@
   const origin=history.state?.mark?.parent;
   const section=/^#settings(?:\/appearance)?$/.test(location.hash)&&/^#[A-Za-z0-9/-]+$/.test(origin)&&!origin.startsWith("#settings")?origin:location.hash;
   if(single)return location.pathname+"?lang="+to+section;
+  if(!local&&/\/app-(ar|tr|en)\.html$/.test(location.pathname))return "./app-"+to+".html"+section;
   return (to==="ar"?local?"./index.html":"./":"./"+to+".html")+section;
  };
  try{
@@ -678,7 +679,7 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
   markdown:t("التنسيق","Formatting","Biçim")
  };
  function headerContext(){
-  const label=/^#helper\/(image|video|codes)$/.test(location.hash)?t("استوديو مارك","Mark Studio","Mark Stüdyo"):sectionTitles[activeView]||mark;
+  const label=location.hash.startsWith("#helper/codes/")?t("الرموز","Codes","Kodlar"):/^#helper\/(image|video|codes)$/.test(location.hash)?t("استوديو مارك","Mark Studio","Mark Stüdyo"):sectionTitles[activeView]||mark;
   if(brandLabel.textContent!==label)brandLabel.textContent=label;
   brand.title=homeTitle;
   brand.setAttribute("aria-label",label+" · "+homeTitle);
@@ -781,9 +782,12 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Show changes once on upgrade and keep them in Device settings.
- const release="4.6.1";
+ const release="4.6.2";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
+  ["palette",t("استوديو الرموز","Code studio","Kod stüdyosu"),t("افتح أداة مستقلة لكل نوع. صمّم باركودًا متموّجًا أو QR منحنيًا، واختر ألوانك وافحص الرمز واحفظه للطباعة.","Open a dedicated tool for each format. Style curved barcodes and QR codes, check the QR and export for print.","Her tür için ayrı araç aç. Dalgalı barkod ve kavisli QR tasarla, renk seç, QR kodunu sına ve baskı için kaydet.")],
+  ["globe",t("الموقع والتطبيق","Web and app","Site ve uygulama"),t("صار لأيقونة التطبيق مسار منفصل عن رابط الموقع. قد يتأخر تحديث إعدادات الفتح على الأجهزة المثبّتة.","The app icon now uses a separate address. Existing installations may take time to refresh.","Uygulama simgesi ayrı bir adres kullanıyor. Kurulu uygulamaların yenilenmesi zaman alabilir.")],
+  ["phone",t("واجهة ثابتة أثناء اللمس","Steady touch controls","Sabit ekran ölçeği"),t("اسحب للتنقّل واكتب دون تكبير الصفحة. لتكبير نص الدرس، افتح الإعدادات ثم المظهر.","Swipe and type without zooming the page. For larger lesson text, open Settings and choose Display.","Sayfayı büyütmeden kaydır ve yaz. Yazıyı büyütmek için Ayarlar bölümünde Görünüm seçeneğini aç.")],
   ["palette",t("استوديو مارك","Mark Studio","Mark Stüdyo"),t("اكتب وصفًا واحفظه كرسم أو فيديو متحرّك مدته 6 ثوانٍ.","Describe a scene and save a drawing or 6-second animation.","Sahneni anlat, çizim veya 6 saniyelik video olarak kaydet.")],
   ["brain",t("محادثة بدون مفتاح","Key-free chat","Anahtarsız sohbet"),t("افتح «اسأل مارك» ثم «محادثة». نزّل النموذج الاختياري لتوليد إجابات على جهازك.","Open Ask Mark, then Chat. Download the optional model for local answers.","Mark’a sor bölümünde Sohbet’i aç. Yerel yanıtlar için modeli indir.")],
   ["tools",t("52 أداة للتعلّم","52 learning tools","52 öğrenme aracı"),t("اعزل خلفية صورتك وحوّلها إلى سطح ثلاثي الأبعاد. ومن الاستوديو أنشئ رمز QR أو باركود وشاركه.","Remove a photo background and make a 3D relief. Create and share QR codes and barcodes in Studio.","Arka planı kaldır ve 3B kabartma oluştur. Stüdyoda QR veya barkod üret ve paylaş.")],
@@ -793,7 +797,7 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  const listMarkup=`<ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>`;
- const stamp="2026-12-20T01:26:59+03:00";
+ const stamp="2026-12-20T01:44:56+03:00";
  const releaseDate=`<time class="releaseTime" datetime="${stamp}"><bdi dir="ltr">${stamp.slice(0,10).split("-").reverse().join("/")} · ${stamp.slice(11,16)}</bdi> · ${t("توقيت تركيا","Türkiye time","Türkiye saati")}</time>`;
  const versionLabel=`<bdi dir="ltr">MarkLearn ${release}</bdi>`;
  $("deviceSettings").insertAdjacentHTML("beforeend",`<section id="newDevice" class="releaseNote">

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="tr" dir="ltr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Yapay zekâ kullanmayı öğren, ilk asistanını oluştur, uygulamanın maliyetini hesapla ve GitHub’da adım adım site yayımla.">
+<meta name="theme-color" content="#1c315f">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co; media-src 'self' data: blob:; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>MarkLearn • Fikirden uygulamaya</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./slides.css">
+<link rel="stylesheet" href="./coach.css">
+<link rel="stylesheet" href="./ai.css">
+<link rel="stylesheet" href="./budget.css">
+<link rel="stylesheet" href="./platforms.css">
+<link rel="stylesheet" href="./maker.css">
+<link rel="stylesheet" href="./journey.css">
+<link rel="stylesheet" href="./experience.css">
+<script defer src="./startup.js"></script>
+<script defer src="./motion.js"></script>
+<script defer src="./tr.js"></script>
+
+
+
+
+
+
+
+<script defer src="./tools.js"></script>
+<script defer src="./reader.js"></script>
+<script defer src="./makers.js"></script>
+<script defer src="./mentor.js"></script>
+<script defer src="./catalog.js"></script>
+<script defer src="./access.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarkLearn"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="MarkLearn | Yapay zekâ ile programlamanın temelleri"><meta property="og:description" content="Fikrini ChatGPT ile netleştir, Codex ile uygulamanı geliştir ve GitHub Pages ile yayınla. Sesli anlatım ve pratik alıştırmalarla öğren.">
+<meta property="og:url" content="https://waelsefo360-ai.github.io/start-here-ar/tr.html"><meta property="og:image" content="https://waelsefo360-ai.github.io/start-here-ar/learn-tr.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="MarkLearn · Yapay zekâ ile programlamanın temelleri">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://waelsefo360-ai.github.io/start-here-ar/learn-tr.png">
+<meta name="twitter:title" content="MarkLearn | Yapay zekâ ile programlamanın temelleri"><meta name="twitter:description" content="Fikrini ChatGPT ile netleştir, Codex ile uygulamanı geliştir ve GitHub Pages ile yayınla. Sesli anlatım ve pratik alıştırmalarla öğren.">
+<link rel="stylesheet" href="./mark-motion.css">
+<script defer src="./mark-motion.js"></script>
+<script defer src="./mark-icons.js"></script>
+<script defer src="./mark-art.js"></script>
+<script defer src="./mark-engine.js"></script>
+<script defer src="./mark-lab.js"></script>
+<script defer src="./mark-codes.js"></script>
+<script defer src="./mark-practice.js"></script>
+<script defer src="./mark-utils.js"></script>
+<script defer src="./mark-cut.js"></script>
+<script defer src="./mark-depth.js"></script>
+<script defer src="./mark-study.js"></script>
+</head>
+<body>
+<svg id="markPaint" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="mkRim" x1=".12" y1="0" x2=".62" y2="1">
+  <stop stop-color="#91492e"/><stop offset=".22" stop-color="#ffe0bf"/><stop offset=".32" stop-color="#e19d72"/><stop offset=".55" stop-color="#8b412a"/><stop offset=".83" stop-color="#b36743"/><stop offset="1" stop-color="#6e321e"/>
+ </linearGradient>
+ <radialGradient id="mkGlaze" cx=".32" cy=".22" r=".8">
+  <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".66" stop-color="#fff" stop-opacity=".04"/><stop offset=".86" stop-color="#bd8764" stop-opacity=".08"/><stop offset="1" stop-color="#94634b" stop-opacity=".27"/>
+ </radialGradient>
+</defs></svg>
+<a href="#content" class="skip">İçeriğe geç</a>
+<header><div class="wrap bar">
+<a href="#home" class="brand" aria-label="MarkLearn, ana sayfa"><svg class="markFace" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" stroke="none" fill="none">
+ <g class="markShell">
+  <path d="M3 39C3 15 24 2 48 2C74 2 94 18 94 43C94 57 88 67 77 74L80 84C82 92 73 97 66 92L50 82C21 82 3 63 3 39Z" fill="url(#mkRim)" stroke="var(--mkEdge)" stroke-width="1.6"/>
+  <path d="M9 27C20 2 61-4 82 20C60 5 28 4 9 27Z" fill="#fff3e6" opacity=".82"/>
+  <path class="mkPearl" d="M4 40C4 20 20 6 42 6C69 6 85 22 85 43C85 56 79 65 68 71L72 85Q73 90 68 87L51 77C25 77 4 64 4 40Z" fill="var(--mkBody)" stroke="var(--mkTrim)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M6 40C6 20 21 7 42 7C68 7 83 23 83 43C83 55 77 64 66 70L70 86L52 75C29 75 6 64 6 40Z" fill="url(#mkGlaze)"/>
+  <path d="M10 30Q20 5 50 10" stroke="white" stroke-width="1.7" opacity=".7" stroke-linecap="round"/>
+ </g>
+ <g transform="rotate(2 43 40)">
+  <g class="mkBrow" stroke="var(--mkIris)" stroke-width="2.55" stroke-linecap="round">
+   <path d="M22 25Q27 21 33 24.5"/><path d="M48 24.5Q54 21 60 25"/>
+  </g>
+  <g class="eyeMarks">
+   <g fill="var(--mkIris)"><ellipse cx="28.2" cy="41" rx="6.9" ry="10.4"/><ellipse cx="54.1" cy="41" rx="6.9" ry="10.4"/></g>
+   <g fill="#fff"><ellipse cx="26.1" cy="36.9" rx="2.2" ry="2.9"/><ellipse cx="52" cy="36.9" rx="2.2" ry="2.9"/></g>
+   <g fill="var(--mkSpark)"><circle cx="30.9" cy="44" r="1"/><circle cx="56.8" cy="44" r="1"/></g>
+  </g>
+  <path class="mkSmile" d="M34.2 55C37.6 61 45.4 61.4 49.5 55" stroke="var(--mkIris)" stroke-width="2.9" stroke-linecap="round" fill="none"/>
+ </g>
+</svg>MarkLearn</a>
+<nav aria-label="Ana menü">
+<a href="#home"><i data-icon="route"></i>Yolum</a>
+<a href="#publish"><i data-icon="up"></i>Yayınla</a>
+<a href="#ai"><i data-icon="spark"></i>YZ</a>
+<a href="#build"><i data-icon="code"></i>Yap</a>
+<a href="#budget"><i data-icon="calc"></i>Bütçe</a>
+<a href="#guide"><i data-icon="book"></i>Rehber</a>
+</nav>
+<div class="tools"><button class="plain" id="theme" aria-label="Temayı değiştir"><i data-icon="moon"></i></button>
+<button class="help" id="ask"><i data-icon="spark"></i>Mark’a sor</button></div>
+</div></header>
+<main class="wrap" id="content" tabindex="-1">
+<div id="utility"></div>
+<div id="spoken" hidden></div>
+<section id="home" class="view">
+<div class="hero">
+<div class="welcome">
+<span class="eyeline"><i data-icon="route"></i>Uygulamalı eğitim · <bdi>GitHub</bdi></span>
+<h1 tabindex="-1">İlk dosyandan çalışan bir siteye</h1>
+<p>Sayfa yüklemeyi ve yayımlamayı adım adım dene. Hesap açmana ya da deneyim sahibi olmana gerek yok.</p>
+<div class="buttons"><a class="btn sun" href="#publish" id="resume">Yayınlamayı dene</a><a class="lightlink" href="#real">Gerçek site yayımla</a></div>
+</div>
+<svg class="art" aria-hidden="true" viewBox="0 0 460 294" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.15" fill="#cfddff" opacity=".28"/></pattern>
+ <linearGradient id="face" x2=".1" y2="1"><stop stop-color="#fcfdff"/><stop offset="1" stop-color="#edf3ff"/></linearGradient>
+ <path id="star" d="M0 -13Q1 -1 12 0Q1 1 0 13Q-1 1 -12 0Q-1 -1 0 -13Z" fill="#ffd48b"/>
+</defs>
+<rect width="460" height="294" fill="url(#grid)"/>
+<g transform="rotate(-7 228 147)" stroke-linejoin="round">
+<rect x="96" y="64" width="260" height="183" rx="19" fill="#102246" stroke="#102246" stroke-width="4"/>
+<rect x="96" y="55" width="260" height="181" rx="19" fill="#99b6f8" stroke="#102246" stroke-width="3"/>
+<rect x="96" y="46" width="260" height="181" rx="19" fill="url(#face)" stroke="#102246" stroke-width="3"/>
+<path d="M96 82H356" stroke="#1e3360" stroke-width="2.5"/>
+<circle cx="118" cy="65" r="5" fill="#e37c54"/><circle cx="135" cy="65" r="5" fill="#edb842"/><circle cx="152" cy="65" r="5" fill="#506dcc"/>
+<rect x="232" y="60" width="102" height="9" rx="4.5" fill="#c5d8fa"/>
+<path d="M127 122 H324" stroke="#263e70" stroke-width="6" stroke-linecap="round"/>
+<path d="M154 122C176 122 167 177 207 177H240C281 177 269 122 301 122" stroke="#5477da" stroke-width="6"/>
+<g fill="#f8faff" stroke="#263e70" stroke-width="5"><circle cx="146" cy="122" r="10"/><circle cx="223" cy="122" r="10"/><circle cx="304" cy="122" r="10"/></g>
+<circle cx="222" cy="177" r="12" fill="#ffd16b" stroke="#1e325d" stroke-width="4"/>
+<path d="M119 204h38m8 0h20" stroke="#aac4fd" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="rotate(10 100 96)" stroke="#102246" stroke-linecap="round" stroke-linejoin="round">
+<rect x="39" y="55" width="95" height="72" rx="15" fill="#132346" stroke-width="3"/>
+<rect x="39" y="49" width="95" height="72" rx="15" fill="#ffd48b" stroke-width="3"/>
+<path d="M69 73 56 85l13 12m34-24 13 12-13 12M91 67 81 103" stroke-width="5"/>
+</g>
+<g transform="rotate(9 356 210)" stroke="#14264d" stroke-width="3.2">
+<circle cx="356" cy="211" r="41" fill="#132346"/><circle cx="356" cy="205" r="41" fill="#9bb8fd"/>
+<path d="m337 205 13 13 24-27" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<use href="#star" x="78" y="204"/><use href="#star" x="384" y="68"/><use href="#star" x="266" y="263"/><use href="#star" x="150" y="27"/>
+<path d="M385 108l19-10m-14 26 24 1M53 153l-16 9m27 7-8 12" stroke="#aac5fd" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</div>
+<a class="journeyLaunch" id="startJourney" href="#journey">
+ <span class="journeyMark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27 57 7 38 57l-9-22z" fill="#fff9e9"/><path d="m29 35 28-28M22 34l-3 13 11-8" fill="#adc6ff"/><path d="m5 51 6-6M15 59l7-7"/></svg></span>
+ <span><strong>Fikrini paylaşabileceğin bir uygulamaya dönüştür</strong><small>ChatGPT ile planla, Codex ile geliştir ve GitHub’da yayımla.</small></span>
+ <span class="journeyGo"><span id="journeyLabel">Sıfırdan başla</span><i data-icon="arrow"></i></span>
+</a>
+<div class="workshops" role="navigation" aria-label="Uygulama atölyeleri">
+<a href="#ai"><span aria-hidden="true"><i data-icon="spark"></i></span><b>Yapay zekâ araçları</b><small dir="ltr">ChatGPT · Claude · Codex</small></a>
+<a href="#build"><span aria-hidden="true"><i data-icon="bot"></i></span><b>Asistanını oluştur</b><small>Öğret, dene ve indir</small></a>
+<a href="#platform"><span aria-hidden="true"><i data-icon="monitor"></i></span><b>Platform seç</b><small>Web, telefon, bilgisayar</small></a>
+<a href="#budget"><span aria-hidden="true"><i data-icon="calc"></i></span><b>Maliyet hesabı</b><small>Geliştirme ve abonelikler</small></a>
+</div>
+<div class="layout">
+<section class="path"><div class="between"><h2>Eğitim yolu · <bdi>GitHub</bdi></h2><span id="count"></span></div>
+<div id="segments" aria-hidden="true"></div>
+<ol id="lessons"></ol></section>
+<aside class="side">
+<div class="box guidance">
+<h2><i data-icon="spark"></i>Sıradaki öneri</h2>
+<p id="insight"></p><a id="suggest" class="go" href="#edit">Sonraki ders</a>
+</div>
+<div class="box quick"><h2><i data-icon="idea"></i> Sık sorulan sorular</h2>
+<button data-query="Dosya nasıl yüklenir?">Site dosyalarımı nasıl yüklerim?</button>
+<button data-query="Site bağlantım nerede?">Site bağlantım nerede?</button>
+<button data-query="Neden 404 hatası alıyorum?">Neden 404 hatası alıyorum?</button></div>
+</aside></div>
+</section>
+<section class="view" id="journey" hidden><div id="course"></div></section>
+<section class="view" id="publish" hidden>
+<div class="wizard">
+<div class="between"><span class="training"><i data-icon="eye"></i>Alıştırma • Dosya yüklenmez</span><span id="where"></span></div>
+<div class="rail" id="stations" aria-hidden="true"></div>
+<div id="practice"></div>
+<div class="between controls"><button id="prevStep">Önceki adım</button><a class="go" href="#real">Gerçek yayın rehberini aç</a></div>
+</div>
+</section>
+<section class="view" id="real" hidden>
+<div class="split">
+<div class="box how"><h2>Ücretsiz sayfa yayımla</h2>
+<p>Bir GitHub hesabına ve yayına hazır bir dosyaya ihtiyacın var. Dış bağlantılar bu sekmede açılır. Rehbere dönmek için Geri düğmesine bas.</p>
+<ol>
+<li><h3>Site klasörünü hazırla</h3><p>Boş bir klasör oluştur. Aşağıdaki örnek dosyayı veya kendi sayfanı bu klasöre koy. Dosya adı küçük harflerle <code>index.html</code> olmalı. Sonuna sayı veya fazladan uzantı ekleme, örneğin <code>.txt</code>. Yüklemeden önce tarayıcıda aç.</p><button id="sample"><i data-icon="download"></i>Örnek sayfayı indir <bdi>index.html</bdi></button></li>
+<li><h3>Yeni bir depo oluştur</h3><p>Depo, GitHub’daki proje klasöründür. Oturum aç ve <bdi>New repository</bdi> seçeneğine tıkla. Depoya <code>my-site</code> gibi bir ad ver ve <bdi>Public</bdi> seçeneğini işaretle. Bu herkese açık örnek için ücretsiz plan yeterli. README ekleme seçeneğini kapalı tut. Son olarak <bdi>Create repository</bdi> düğmesine bas.</p><a class="go" href="https://github.com/new" rel="noopener noreferrer">Depo oluştur · GitHub ↗</a></li>
+<li><h3>Klasörün içeriğini yükle</h3><p>Depon boşsa <bdi>uploading an existing file</bdi> bağlantısını aç. Depoda dosya varsa önce <bdi>Add file</bdi>, ardından <bdi>Upload files</bdi> seçeneğine tıkla. <bdi>choose your files</bdi> düğmesiyle ana sayfanı, varsa görselleri ve stil dosyalarını seç. Alt klasörlerin yapısını koru. ZIP arşivini açıp içindeki dosyaları yükle.</p></li>
+<li><h3>Dosyalarını GitHub’a kaydet</h3><p>Yükleme bitince dosya adlarını kontrol et. “İlk sayfayı ekle” yaz. <bdi>Commit changes</bdi> düğmesine bas. Ardından <bdi>Code</bdi> sekmesine dön ve <code>main</code> dalının kök dizininde <code>index.html</code> dosyasını gördüğünden emin ol.</p></li>
+<li><h3>Yayını etkinleştir</h3><p>Deponun <bdi>Settings</bdi> sekmesinden <bdi>Pages</bdi> sayfasını aç. <bdi>Build and deployment</bdi> bölümünde <bdi>Deploy from a branch</bdi> seçeneğini işaretle. Dal olarak <code>main</code>, klasör olarak <code>/(root)</code> seç ve <bdi>Save</bdi> düğmesine bas. Kök dizin, ana sayfanı koyduğun en üst klasördür.</p></li>
+<li><h3>Ziyaretçi bağlantısını kopyala</h3><p>Yayın 10 dakika sürebilir. <bdi>Settings</bdi> sekmesinden <bdi>Pages</bdi> bölümüne dön ve sayfayı yenile. Ardından <bdi>Visit site</bdi> düğmesi göründüğünde tıkla ve tarayıcının adres çubuğundaki bağlantıyı kopyala. Oturum açmadan çalıştığını görmek için gizli pencerede dene.</p></li>
+<li><h3>Daha sonra siteni güncelle</h3><p>Önce <code>index.html</code> dosyasını bulmak için <bdi>Code</bdi> sekmesine gir. Dosyayı aç, kaleme tıkla, bir cümleyi değiştir ve yayın dalına kaydet. Yayını <bdi>Actions</bdi> sekmesinden takip et. Değişikliği görmek için aynı bağlantıyı açıp sayfayı yenile.</p></li>
+</ol></div>
+<aside><div class="box guidance"><h2>Hangi bağlantıyı paylaşmalıyım?</h2>
+<p>Örnek proje adı <bdi>my-site</bdi>. Depo bağlantısı dosyalarını gösterir.</p><code class="url">github.com/your-name/my-site</code>
+<p>Site bağlantısı ziyaretçilere sayfanı gösterir.</p><code class="url">your-name.github.io/my-site/</code>
+<p><bdi>Visit site</bdi> düğmesine tıkla ve açılan sayfanın adresini kopyala. Bağlantı, proje adına veya özel alan adına göre değişebilir.</p></div>
+<div class="box caution"><h2>Herkese açmadan önce</h2><p>Herkese açık bir deponun dosyalarını ve geçmişini herkes görebilir. Yeni projeye yalnızca paylaşabileceğin dosyaları ekle. Servis anahtarlarını, kişisel fotoğrafları ve hesap bilgilerini dışarıda bırak.</p></div>
+<details><summary>Hata kodu 404</summary><p>Actions sekmesinde son işlemin başarılı olduğunu doğrula. Ana sayfanın konumunu ve dosya adının büyük küçük harflerini kontrol et. Pages bağlantısını aç. Gereksiz bir alt klasör varsa içeriğini yayın klasörüne taşı.</p></details>
+<details><summary>Pages veya dalım görünmüyor</summary><p>Yönetici yetkisiyle depo ayarlarını aç. İlk kaydı ve dal adını kontrol et. Özel depo için yükseltme istenirse sadece bu örneğe özel, herkese açık yeni bir depo oluştur.</p></details>
+<details><summary>Renkler veya görseller görünmüyor</summary><p>Gerekli diğer dosyaları yükle. Adların büyük küçük harfleriyle birlikte eşleştiğini doğrula. <code>./style.css</code> gibi göreli bir yol kullan. Böylece bağlantı proje klasöründe çalışır.</p></details>
+<a class="go" href="#journey">Fikirden uygulama bağlantısına</a><a class="go" href="#publish">Alıştırmaya dön</a><a class="go" href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" rel="noopener noreferrer">Resmî GitHub yönergeleri ↗</a></aside>
+</div></section>
+<section class="view" id="edit" hidden>
+<div class="split">
+<div class="box">
+<div class="between"><strong>Defterim.md</strong><code>main</code></div>
+<div id="writing">
+<label for="goal">Bu haftaki hedefin ne?</label>
+<textarea id="goal" maxlength="220" rows="3" placeholder="Hobim için bir sayfa tasarlamak istiyorum"></textarea>
+<div class="buttons"><button class="primary" id="preview">Değişikliği ön izle</button><button id="idea">Örnek kullan</button></div>
+</div>
+<div id="comparing" hidden>
+<div class="diff old"><strong>− Önce</strong><p id="before"></p></div>
+<div class="diff"><strong>+ Sonra</strong><p id="after"></p></div>
+<label for="message">Kayıt mesajı <bdi>Commit message</bdi></label>
+<input id="message" maxlength="100" placeholder="Haftalık hedefimi ekledim">
+<div class="buttons"><button class="primary" id="commit">Değişikliği kaydet</button><button id="back">Metni düzenle</button></div>
+</div>
+<p role="alert" id="editError" class="error"></p>
+<div id="committed" hidden><h2 tabindex="-1">İlk sürümünü kaydettin</h2>
+<p>Hedefini tekrar değiştir. Yeni sürüm geçmişte bir öncekinin üstünde görünür.</p>
+<div class="buttons"><a class="btn primary" href="#markdown">Biçimlendirmeyi dene</a><button id="again">Yeni değişiklik</button></div></div>
+</div>
+<aside class="box"><h2><i data-icon="clock"></i>Alıştırma geçmişi</h2>
+<div id="records"><p>Bu oturumdaki kayıt mesajların ve metinlerin burada görünür.</p></div>
+<p class="note">GitHub’da düzenleyebildiğin bir dosya aç. <bdi>Edit</bdi> kalemine tıklayıp metni değiştir. <bdi>Preview</bdi> ile ön izleme yap ve <bdi>Commit changes</bdi> ile kaydet. Sonucu <bdi>History</bdi> bölümünde kontrol et.</p></aside>
+</div></section>
+<section class="view" id="markdown" hidden>
+<div class="split">
+<div class="box"><h2>Dosyayı düzenle · <bdi>README.md</bdi></h2>
+<p>Başlık için önce <code>#</code> ve bir boşluk yaz. Görev eklemek için yeni satırın başına <code>- [ ]</code> yaz. Görevi tamamlamak için <code>x</code> işaretini köşeli parantezlerin arasına koy.</p>
+<label for="md">Markdown metni</label><textarea id="md" dir="ltr" rows="6" maxlength="1400"># Planım
+- [ ] Dosya düzenlemeyi dene</textarea>
+<div class="buttons"><button id="checkMd" class="primary">Kontrol et</button><button id="mdHint">İpucu göster</button></div>
+<p id="mdFeedback" role="status"></p><a class="go" id="mdNext" href="#branch" hidden>Dallara geç</a></div>
+<aside class="box"><h2><i data-icon="eye"></i>Canlı ön izleme</h2><div id="rendered"></div><p class="note">Burada başlık, liste, görev ve düz metin oluşturabilirsin. Yazdıklarını metin dosyası olarak indirebilirsin.</p><button id="getMd"><i data-icon="download"></i>Markdown dosyasını indir</button></aside>
+</div></section>
+<section class="view" id="branch" hidden>
+<div class="split">
+<div class="box"><div class="between"><h2>Dal ağacı</h2><span id="branchStep"></span></div>
+<svg viewBox="0 0 430 164" dir="ltr" class="graph" aria-hidden="true">
+<path d="M28 45H400" stroke="currentColor"/><circle cx="62" cy="45" r="10"/>
+<g id="fork"><path d="M62 45C116 45 90 124 160 124H285"/><circle cx="160" cy="124" r="9"/><text x="172" y="99">my-card</text></g>
+<g id="node"><circle cx="246" cy="124" r="11" fill="#ffd48b"/></g>
+<g id="merging"><path d="M285 124C342 124 309 45 370 45"/><circle cx="370" cy="45" r="11"/></g><text x="28" y="24">main</text>
+</svg>
+<div id="branchState" aria-live="polite"></div>
+</div>
+<aside class="box"><h2 id="branchTitle" tabindex="-1"></h2><p id="branchDirection"></p>
+<div id="branchEdit" hidden><label for="newTitle">Deneme dalındaki başlık</label><input id="newTitle" maxlength="48" placeholder="Küçük objektifim"></div>
+<p id="branchError" class="error" role="alert"></p>
+<div class="buttons"><button id="branchAction" class="primary"></button><button id="retryBranch" hidden>Tekrar dene</button></div>
+</aside></div></section>
+<section class="view" id="lab" hidden>
+<div class="split">
+<div class="box"><h2>Hobi kartı tasarla</h2>
+<label for="cardName">Başlık <code>&lt;h1&gt;</code></label><input maxlength="56" id="cardName" value="Küçük bahçem">
+<label for="cardText">Kısa açıklama <code>&lt;p&gt;</code></label>
+<textarea rows="3" id="cardText" maxlength="260">Balkonumda nane yetiştiriyorum. Her hafta defterime yeni bir yaprak çiziyorum.</textarea>
+<fieldset><legend>Kart rengi</legend><div id="colors"></div></fieldset>
+<div class="buttons"><button id="download" class="primary"><i data-icon="download"></i>Kartımı indir</button><button id="viewSource" aria-expanded="false" aria-controls="source">Kodu göster</button></div>
+<p id="labTip" role="status"></p><pre id="source" tabindex="0" aria-label="Kartın kodu" dir="ltr" hidden></pre></div>
+<aside class="box"><h2><i data-icon="eye"></i>Canlı ön izleme</h2>
+<div class="canvas"><div class="card" id="card"><span>Hobim</span><h3 id="cardHeading"></h3><p id="cardBody"></p></div></div>
+<p class="note">Başlığı, açıklamayı veya rengi değiştir. Kartını indirip bağımsız bir sayfa olarak aç. Kendiliğinden yayımlanmaz.</p>
+<a id="labNext" class="go" href="#quiz" hidden>Kendini sına</a></aside>
+</div></section>
+<section class="view" id="quiz" hidden><div class="box quizbox" id="test"></div></section>
+<section class="view" id="ai" hidden><a class="go" href="#journey"><i data-icon="compass"></i> Fikirden çalışan bağlantıya <i data-icon="arrow"></i></a><div id="aiLessons"></div></section>
+<section class="view" id="build" hidden><div id="maker"></div></section>
+<section class="view" id="platform" hidden><div id="platforms"></div></section>
+<section class="view" id="budget" hidden><div id="costs"></div></section>
+<section class="view" id="guide" hidden>
+<a class="go" href="#home" hidden id="guideReturn"></a>
+<div class="split"><div>
+<label class="sr" for="search">Türkçe veya İngilizce ara</label>
+<input id="search" type="search" placeholder="Şunları ara · kayıt, dal veya Commit" maxlength="90">
+<p class="note" id="matches" role="status"></p><div id="glossary"></div></div>
+<aside class="box resources"><h2>Yararlı kaynaklar</h2>
+<a href="https://www.youtube.com/watch?v=Dd1b-l7UKG4">Fedai AI • GitHub Pages ile site yayımlama</a>
+<a href="https://learn.microsoft.com/tr-tr/training/modules/communicate-using-markdown/">Microsoft Learn • Markdown ile metin biçimlendirme</a>
+<a href="https://docs.github.com/en/get-started/using-github/hello-world">Resmî GitHub alıştırması (İngilizce)</a>
+<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">Site yayımlama rehberi (İngilizce)</a>
+</aside></div></section>
+<section class="view" id="learn" hidden><h1 tabindex="-1">Öğrenme araçları</h1><div id="learnBody"></div></section>
+<section class="view" id="helper" hidden>
+<a class="crumb" id="returnTo" hidden href="#home"><i data-icon="arrow"></i><span id="returnLabel">Yoluma dön</span></a>
+<h1 id="helperTitle" tabindex="-1"><i data-icon="spark"></i>Mark’a sor</h1>
+<p>Bulunduğun adımla ilgili soru sor.</p>
+<div class="split"><div class="box">
+<form id="questionForm"><label class="sr" for="question">Sorun</label><input type="search" id="question" maxlength="140" placeholder="Sitemi nasıl yayımlarım?"><button class="primary">Sor</button></form>
+<div id="response" aria-live="polite"></div></div>
+<aside class="box quick"><h2><i data-icon="idea"></i> Örnek soru dene</h2>
+<button data-query="Claude’a nasıl soru sorarım?">Claude’a nasıl soru sorarım?</button>
+<button data-query="Web sitesiyle mi mobil uygulamayla mı başlamalıyım?">Web sitesiyle mi mobil uygulamayla mı başlamalıyım?</button>
+<button data-query="Nasıl asistan oluştururum?">Nasıl asistan oluştururum?</button>
+<button data-query="ChatGPT ve Codex arasındaki fark nedir?">ChatGPT ve Codex arasındaki fark nedir?</button>
+<button data-query="Uygulamam ne kadara mal olur?">Uygulamam ne kadara mal olur?</button>
+<button data-query="Site bağlantım nerede?">Site bağlantım nerede?</button>
+</aside></div>
+</section>
+<section class="view" id="tools" hidden><h1 tabindex="-1"></h1><div id="aiFinder"></div></section>
+<section class="view" id="preferences" hidden><h1 tabindex="-1"></h1><div id="prefsBody"></div></section>
+<section class="view" id="install" hidden><h1 tabindex="-1"></h1><div id="installBody"></div></section>
+</main>
+<a class="aboutCourse" href="./course-tr.html"><svg class="ic cap" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z M6 11v5q6 5 12 0v-5 M22 9v7"/></svg>Kurs ve ekibimiz</a>
+<footer class="wrap between"><strong><span aria-hidden="true"><i data-icon="code"></i></span> Yazılım ve geliştirme · Muhammed Kul</strong><span id="privacy">İlerlemen yalnızca bu tarayıcıda saklanır.</span><button class="plain" id="reset" aria-expanded="false" aria-controls="resetInline">İlerlemeyi sıfırla</button>
+<div class="box" id="resetInline" hidden><h2>İlerlemen sıfırlansın mı?</h2><p>Yalnızca bu tarayıcıdaki ders sayacı ve sınav sonucu sıfırlanır. İndirdiğin dosyalar değişmez.</p><div class="buttons"><button id="cancelReset">İptal</button><button id="clearNow" class="primary">İlerlemeyi sıfırla</button></div></div>
+</footer>
+<noscript>Etkileşimli alıştırmalar için tarayıcında JavaScript’i etkinleştir.</noscript>
+</body></html>

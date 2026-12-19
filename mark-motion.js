@@ -1,6 +1,13 @@
 "use strict";
 (() => {
   const root = document.documentElement;
+  // WebKit may ignore viewport scale limits. Never intercept ordinary scroll or tap.
+  if ("ongesturestart" in window || "GestureEvent" in window) {
+    const keepScale = event => { if (event.cancelable) event.preventDefault(); };
+    for (const name of ["gesturestart","gesturechange"]) {
+      document.addEventListener(name,keepScale,{capture:true,passive:false});
+    }
+  }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const one = (s, scope=document) => scope.querySelector(s);
   const awake = () => !document.hidden && !reduced.matches && !root.matches(".calm,.paused");
