@@ -1019,10 +1019,6 @@ header nav a{touch-action:manipulation;min-width:44px}
 #aiFinder .tdSave[aria-pressed=true]{background-color:var(--tint);color:var(--accent)}
 #aiFinder .tdVoice{background:var(--tint);color:var(--accent);border:0;flex:none}
 #aiFinder .tdRow .tdVoice{background:var(--paper);color:var(--accent)}
-#aiFinder .tdBadge{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none;color:var(--tone,var(--accent));background:color-mix(in srgb,currentColor 10%,var(--surface))}
-#aiFinder .tdBadge i{width:24px;height:24px}
-.tdImage,.tdLearn{--tone:#3a61cc}.tdVideo,.tdAgent{--tone:#a94e36}.tdSound,.tdDesign{--tone:#8b4679}.tdChat,.tdCode{--tone:#12699b}
-.dark .tdImage,.dark .tdLearn{--tone:#90b4ff}.dark .tdVideo,.dark .tdAgent{--tone:#ffb28c}.dark .tdSound,.dark .tdDesign{--tone:#e7a8cc}.dark .tdChat,.dark .tdCode{--tone:#8fd4ff}
 #aiFinder #tdMore{margin-top:14px;width:100%;color:var(--accent)}
 .tdNote,.tdEmpty{justify-content:start;align-items:flex-start;padding:16px 4px;color:var(--muted);font-size:.82rem}
 .tdNote i{color:var(--accent);margin-top:3px}
@@ -1072,3 +1068,53 @@ header nav a{touch-action:manipulation;min-width:44px}
 }
 @media(prefers-reduced-motion:reduce){#aiFinder *, .tdPromo,.tdArt i{transition:none!important;animation:none!important}.tdPromo:hover .tdArt i,#aiFinder :is(a,button):active{transform:none}}
 .tdCompanion{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap;padding:14px 16px;background:var(--surface);border-radius:18px;color:var(--accent);font-size:.9rem;font-weight:550}.tdCompanion bdi{color:var(--muted);font-size:.77rem}.tdCompanion i:last-child{margin-inline-start:auto}
+/* Mobile studio shares the guide's controls, reader, theme and navigation. */
+#aiFinder .tdBadge{width:46px;height:46px;flex:none;border-radius:14px;background:white url("./brands.png") no-repeat;background-size:800% 800%;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+#aiFinder .tdStudio{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(158px,auto));align-items:center;gap:12px;margin-bottom:18px;padding:17px 18px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(115deg,var(--surface),var(--tint))}
+.tdStudio>div{display:grid;gap:2px;min-width:0}
+.tdStudio small,.tdTerms{font-size:.83rem;color:var(--muted)}
+#aiFinder .tdStudio button{justify-content:start;gap:9px;min-height:56px;font-size:.94rem}
+#aiFinder .tdStudio button i,#aiFinder .tdSource{color:var(--accent)}
+.tdStudio b,.tdNum{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;font-size:.78rem;font-weight:650;color:var(--accent);background:var(--tint)}
+.tdStudio b{margin-inline-start:auto}
+#aiFinder .tdStudio [aria-pressed=true],#aiFinder #tdLesson{background:var(--accent);color:var(--on);border-color:var(--accent)}
+#aiFinder .tdStudio [aria-pressed=true] i{color:inherit}
+.tdLayout.tdFiltered{grid-template-columns:1fr}
+#aiFinder #tdLesson{min-height:49px;font-size:.93rem}
+#aiFinder .tdExercise{display:grid;gap:10px;flex:none;background:transparent;padding:0}
+#aiFinder .tdStep{background:var(--paper);padding:12px 16px 15px;border-radius:17px;scroll-margin-block:105px 195px}
+#aiFinder .tdStep>div{display:flex;align-items:center;gap:11px}
+#aiFinder .tdStep .tdVoice{margin-inline-start:auto;min-width:44px;padding:0}
+#aiFinder .tdStep p{margin:4px 0 0;font-size:.98rem;line-height:1.85}
+#aiFinder .tdStep h3{font-size:.95rem}
+#aiFinder .tdIdentity .tdBadge{width:56px;height:56px;border-radius:17px}
+#aiFinder #tdPrompt{margin-top:12px;font-size:.83rem;color:var(--accent)}
+#tdPromptStatus{font-size:.81rem;padding-inline-start:10px;color:var(--accent)}
+#aiFinder textarea{display:block;width:100%;font:inherit;border:1px solid var(--line);color:var(--ink);background:var(--paper);border-radius:10px;padding:6px}
+#aiFinder .tdSource{display:flex;align-items:center;gap:7px;min-height:44px;font-size:.9rem;margin:6px 0 16px}
+#aiFinder .tdDetail{align-items:start}
+#aiFinder .tdMain{gap:14px}
+#aiFinder .tdMain,#aiFinder .tdDetail aside{min-width:0}
+@media(max-width:830px){
+ #aiFinder .tdStudio{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tdStudio>div{grid-column:1/-1}
+}
+@media(max-width:665px){
+ #aiFinder .tdStudio{padding:12px;margin-bottom:12px;gap:9px 7px;border-radius:18px}
+ .tdStudio small{font-size:.75rem}
+ #aiFinder .tdStudio button{gap:6px;min-height:48px;font-size:.82rem;padding:6px 8px}
+ .tdStudio b{width:22px;height:22px;font-size:.7rem}
+ #aiFinder .tdMain{gap:12px;padding:14px}
+ #aiFinder .tdStep{padding:8px 12px 13px}
+ #aiFinder .tdStep p{font-size:.94rem}
+ #aiFinder .tdIdentity .tdBadge{width:47px;height:47px;border-radius:13px}
+ #aiFinder .tdDetail{gap:10px}
+}
+@media(max-width:365px){#aiFinder .tdStudio button{font-size:.76rem;padding:5px;justify-content:center}.tdStudio b{display:none}}
+@media(prefers-reduced-motion:no-preference){.tdStep,.tdStudio{animation:tdShow .19s ease-out both}@keyframes tdShow{from{translate:0 3px}to{translate:0 0}}}
+
+
+.tdStores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#aiFinder .tdStores a{display:flex;align-items:center;justify-content:center;min-height:46px;gap:6px;padding:6px;border-radius:14px;border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--accent);background:var(--tint);text-align:center}
+#aiFinder .tdStores i{width:15px;height:15px}
+@media(max-width:359px){#aiFinder .tdStores i{display:none}}

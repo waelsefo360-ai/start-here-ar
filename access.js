@@ -146,7 +146,7 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
  const settings=t("الإعدادات","Settings","Ayarlar");
  $("preferences").querySelector("h1").textContent=settings;
  $("utility").insertAdjacentHTML("beforeend",`<a id="prefs" href="#settings" aria-label="${settings}" title="${settings}">${icon("settings")}<span>${settings}</span></a>`);
- const bundle={...window.markBundles,tools:window.markArchive.tools};
+ const bundle={...window.markBundles,tools:window.markArchive.tools,pocket:window.markArchive.pocket};
 const audioPref="speaker."+lang;
  let selected=pref(audioPref,lang);
  if(!Object.hasOwn(window.markBundles,selected))selected=lang;
@@ -218,21 +218,22 @@ const audioPref="speaker."+lang;
   const record=await read(savedKey).catch(()=>null);
   voiceBlob=record?.id===namespace&&record.file?.size===spec.size?record.file:null;
   if(record?.id===namespace&&record.bytes?.byteLength===spec.size)voiceBlob=new Blob([record.bytes],{type:zipType});
-  // The first three members are unchanged from version 4.1.
-  const reuse=file=>{
-   if(file?.size!==60541826)return;
-   for(const k of ["ar","tr","en"]){
+  // Older packs contain an identical prefix. The assembler verifies hashes before persisting.
+  const reuse=(id,file)=>{
+   const count=id==="b882bbf050d760a3"&&file?.size===72609384?4:
+    id==="031039019d6ec8f6"&&file?.size===60541826?3:0;
+   for(const k of keys.slice(0,count)){
     const start=spec.lang[k].offset;
     localCopies.set(k,file.slice(start,start+bundle[k].bytes,zipType));
    }
   };
-  if(record?.id==="031039019d6ec8f6")reuse(record.file||(record.bytes&&new Blob([record.bytes])));
+  if(record&&!voiceBlob)reuse(record.id,record.file||(record.bytes&&new Blob([record.bytes])));
   if(voiceBlob||!window.caches)return;
-  // Retain previous user downloads until the new file has been committed.
   const cache=await caches.open(versionedCache);
-  if(!localCopies.size){
-   const previous=await cache.match("./MarkLearn.zip?pack=031039019d6ec8f6");
-   if(previous)reuse(await previous.blob());
+  for(const id of ["b882bbf050d760a3","031039019d6ec8f6"]){
+   if(localCopies.size>=(id==="b882bbf050d760a3"?4:3))break;
+   const previous=await cache.match("./MarkLearn.zip?pack="+id);
+   if(previous)reuse(id,await previous.blob());
   }
   const fallback=await cache.match(fullPath);
   if(fallback){
@@ -284,7 +285,8 @@ const audioPref="speaker."+lang;
   return data.slice(0,data.size,audioType);
  }
  function clip(k,id){
-  if(Object.hasOwn(bundle.tools.index,k+id)){id=k+id;k="tools";}
+  if(Object.hasOwn(bundle.pocket.index,k+id)){id=k+id;k="pocket";}
+  else if(Object.hasOwn(bundle.tools.index,k+id)){id=k+id;k="tools";}
   const saved=bundled(k,id);
   if(saved)return saved;
   const name=k+"/"+id;
@@ -327,7 +329,7 @@ const audioPref="speaker."+lang;
  <p>${t("ملف واحد لكل الدروس. يُحفظ داخل التطبيق ويعمل تلقائيًا بعد التنزيل.","One file for every lesson. Saved in the app and used automatically.","Tüm dersler tek dosyada. Uygulamaya kaydedilir ve otomatik kullanılır.")}</p>
  <div class="packTile">
  <div class="packTop"><strong>${t("اللغات الثلاث","All languages","Üç dil")}</strong><bdi dir="ltr">${(spec.size/1e6).toFixed(1)} MB</bdi></div>
- <div class="packLangs">${keys.filter(k=>k!=="tools").map(k=>`<span lang="${k}">${flags[k]}${langs[k]}</span>`).join("")}</div>
+ <div class="packLangs">${keys.filter(k=>Object.hasOwn(window.markBundles,k)).map(k=>`<span lang="${k}">${flags[k]}${langs[k]}</span>`).join("")}</div>
  <div class="packRead"><bdi id="packRatio" dir="ltr">0%</bdi><progress id="packProgress" max="100" value="0" aria-label="${t("تقدّم التنزيل","Download progress","İndirme ilerlemesi")}"></progress></div>
  <div class="packTop"><span role="status" id="packStatus"></span><bdi id="packSize" dir="ltr"></bdi></div>
  <button class="primary" id="voiceSave" disabled></button>
@@ -570,6 +572,7 @@ const audioPref="speaker."+lang;
     const cache=await caches.open(versionedCache);
     await cache.delete(fullPath);
     await cache.delete("./MarkLearn.zip?pack=031039019d6ec8f6");
+    await cache.delete("./MarkLearn.zip?pack=b882bbf050d760a3");
     for(const k of keys)await cache.delete(packFile(k));
    }
    job=null;await update();$("voiceSave").focus({preventScroll:true});
@@ -743,13 +746,12 @@ const audioPref="speaker."+lang;
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Keep the change notes available in Device after dismissing the home summary.
- const release="4.2";
+ const release="4.3";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["chat",t("وجه مارك الجديد","Mark’s new face","Mark’ın yeni yüzü"),t("فقاعة محادثة زرقاء تبتسم وتتحرّك مع الصوت. يمكنك تخفيف الحركة من الإعدادات.","A blue speech bubble smiles and moves with narration. Reduce motion in Settings.","Mavi konuşma balonu sesle hareket eder. Ayarlardan hareketi azaltabilirsin.")],
-  ["compass",t("53 أداة في 9 مجالات","53 tools in 9 fields","9 alanda 53 araç"),t("من الرئيسية افتح دليل الأدوات. اختر صورًا أو فيديو أو محادثة، وحدّد جهازك.","Open the tool guide from Home. Pick a task and filter by device.","Ana sayfadan rehberi aç. Görevi ve cihazı seç.")],
-  ["Bookmark",t("قائمتك الخاصة","Your shortlist","Kendi listen"),t("احفظ أدواتك على هذا الجهاز وشارك رابط أي شرح.","Save favorites on this device and share any tool lesson.","Bu cihazda favori kaydet ve her dersin bağlantısını paylaş.")],
-  ["chat",t("جرّب مع مارك","Try it with Mark","Mark ile dene"),t("اسمع مثالًا لكل أداة. حدّث ملف الصوت من التنزيلات لتسمع الشرح بلا إنترنت.","Hear an example for every tool. Update your voice file in Downloads for offline listening.","Her araca özel örneği dinle. Çevrimdışı dinlemek için ses dosyanı güncelle.")]
+  ["video",t("استوديو الهاتف","Mobile studio","Telefon stüdyosu"),t("جرّب 8 أدوات للصور و8 للفيديو. اعرف حدود المجاني قبل فتح الموقع.","Try 8 image and 8 video tools. See free limits before opening a site.","8 görsel ve 8 video aracı dene. Önce ücretsiz sınırlarını gör.")],
+  ["compass",t("69 أداة ومصدرًا","69 tools and resources","69 araç ve kaynak"),t("تعرّف على الشعار، انسخ الوصف وجرّب تغيير كلمة واحدة.","Recognize the logo, copy a prompt and try changing one word.","Logoyu tanı, istemi kopyala ve bir sözcüğü değiştir.")],
+  ["chat",t("اسمعها خطوة خطوة","Listen step by step","Adım adım dinle"),t("اسمع الدرس أو كرّر خطوة واحدة. حدّث ملف صوت مارك للاستماع بلا إنترنت.","Play a lesson or repeat one step. Update Mark’s voice file to listen offline.","Dersi dinle veya bir adımı tekrarla. Çevrimdışı dinlemek için Mark ses dosyasını güncelle.")]
  ];
  const moreText=t("دليل أدوات الذكاء","AI tool guide","Yapay zekâ rehberi");
  const okay=t("فهمت","Got it","Anladım");

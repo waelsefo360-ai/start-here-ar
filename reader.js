@@ -561,7 +561,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  // Only concatenate the audio frames. A second Info tag would report the
  // wrong duration. One native timeline keeps playing if script is suspended.
  let timeline=[],partStart=0,partLength=0;
- const follows=n=>n+1<session.length&&(course()||on("autoParts")||
+ const follows=n=>n+1<session.length&&(session[n].lesson||course()||on("autoParts")||
   (/^(?:priceDigits|digit\d|pricePoint)$/.test(session[n].id)&&/^(?:digit\d|pricePoint)$/.test(session[n+1].id)));
  function assemble(items,loc,run){
   const clips=[];
@@ -632,7 +632,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    const candidate=assemble(session.slice(n,end+1),loc,run);
    const parts=Array.isArray(candidate)?candidate:await candidate;
    if(run!==revision||!enabled||loc!==lang())return;
-   if(!parts.length||(course()&&parts.length!==end-n+1))throw Error("missing audio");
+   if(!parts.length||((course()||session[n].lesson)&&parts.length!==end-n+1))throw Error("missing audio");
    const joined=parts.length>1;
    const base=session.slice(0,n).reduce((sum,item)=>sum+(window.markBundles[loc].index[item.id][1]-prefix),0)/bytesPerSecond;
    let bytes=0;
@@ -1089,6 +1089,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(btn&&enabled)btn.dataset.remove="1";
  },true);
  window.markTools.changed=()=>{if(enabled&&readView.startsWith("tools"))close();};
+ window.markTools.lesson=(items=window.markTools.entries())=>launch(items.map(([id,el])=>({...entry(id,el),lesson:true})),0,true);
  window.markTools.play=(id,el)=>launch([entry(id,el)],0,true);
  window.markClipFeedback=feedback;
  return {close,feedback,setSpeed,changeLanguage,refresh,quiet};

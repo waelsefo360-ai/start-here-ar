@@ -8,15 +8,17 @@
 
 [العربية](https://waelsefo360-ai.github.io/start-here-ar/) · [Türkçe](https://waelsefo360-ai.github.io/start-here-ar/tr.html) · [English](https://waelsefo360-ai.github.io/start-here-ar/en.html)
 
-## ما الجديد في 4.2؟
+## ما الجديد في 4.3؟
 
-يظهر وجه مارك الجديد داخل فقاعة محادثة زرقاء في أيقونة التطبيق والمشغّل. يتبع حركة الصوت ويحترم تفضيل تقليل الحركة.
+من [دليل أدوات الذكاء](https://waelsefo360-ai.github.io/start-here-ar/#tools) افتح «استوديو الهاتف». اختر «توليد صور» أو «توليد فيديو». ستجد 8 تجارب في كل قسم، ضمن دليل يضمّ 69 أداة ومصدرًا في 9 مجالات. يمكنك حفظ أدواتك المفضّلة على هذا الجهاز.
 
-يضمّ [دليل أدوات الذكاء](https://waelsefo360-ai.github.io/start-here-ar/#tools) 53 أداة ومصدرًا في 9 مجالات. ابحث عن مهمّة أو اسم، اختر جهازك، ثم افتح الشرح أو اضغط رمز الصوت. يُحفظ اختيارك للمفضّلة في هذا المتصفّح. جرّب [إزالة خلفية صورة](https://waelsefo360-ai.github.io/start-here-ar/#tools/bg0) أو [مساعدًا محليًا على الهاتف](https://waelsefo360-ai.github.io/start-here-ar/#tools/gallery).
+1. ابدأ بـ [رسم صورة بلا تسجيل](https://waelsefo360-ai.github.io/start-here-ar/#tools/dezgo) أو [إنشاء صورة بالمحادثة](https://waelsefo360-ai.github.io/start-here-ar/#tools/chatgpt).
+2. اضغط «اسمع الخطوات بصوت مارك» للتشغيل المتتابع، أو اضغط زرّ الصوت بجانب خطوة لتكرارها. انسخ وصف التجربة وغيّر تفصيلًا واحدًا.
+3. جرّب [مشهدًا من وصف](https://waelsefo360-ai.github.io/start-here-ar/#tools/flow) أو [تحريك صورتك](https://waelsefo360-ai.github.io/start-here-ar/#tools/pix). افتح الأداة من رابطها أو متجر هاتفك. ارجع للشرح بزر الرجوع.
 
-لكل بطاقة رابط المشروع أو توثيقه. الخطوات مجانية عند استخدام المسار المقترح. قد تعرض المواقع خدمات سحابية مدفوعة، وقد تتطلب النماذج المحلية تنزيلات كبيرة وأجهزة قوية. راجع الترخيص قبل استخدام الناتج تجاريًا. يلزم اتصال بالإنترنت لفتح الروابط الخارجية. لا يرسل الدليل بحثك أو ملفاتك إلى هذه المواقع.
+التدريب هنا مجاني. قد تحتاج أدوات التوليد إلى تسجيل دخول أو تطبيق أو جهاز متوافق. يختلف توفر المجاني حسب العمر والبلد والنموذج ورصيد الحساب. قد لا يكفي الرصيد لمقطع واحد. راجع المصدر الرسمي قبل كل تجربة وتوقّف عند طلب الدفع. لا ترفع صورًا خاصة وراجع حقوق النشر قبل الاستعمال التجاري. يحتاج التوليد الخارجي إلى الإنترنت، ولا يرسل الدليل بحثك أو ملفاتك إلى هذه الخدمات.
 
-أضفنا 64 شرحًا صوتيًا في كل لغة. من نزّل الملف الكامل في 4.1 يمكنه تحديثه من التنزيلات مع إعادة استخدام التسجيلات الموجودة على الجهاز.
+أضفنا 70 مقطعًا في كل لغة. من نزّل ملف 4.2 كاملًا يمكنه تحديثه من التنزيلات مع إعادة استخدام المقاطع المحفوظة على الجهاز.
 
 افتح «ما الجديد؟» في الرئيسية لرؤية التحسينات وطريقة استخدامها. بعد إغلاق البطاقة ستجدها في [الإعدادات ← الجهاز](https://waelsefo360-ai.github.io/start-here-ar/#settings/device)، مع زر البحث عن تحديث.
 
@@ -53,9 +55,9 @@
 
 اضغط «اسمع مارك» في أي قسم. يبرز المشغّل الكلمات أثناء النطق وينتقل للبطاقة أو الخيار المشروح. توقّف مؤقتًا أو أعد المقطع أو اختر فقرة أخرى. في الاختبار ينتظر مارك اختيارك قبل الشرح. مرّر بيدك لتعليق حركة الصفحة واضغط رمز المتابعة للعودة. يظهر المشغّل مصغّرًا أثناء الكتابة على الهاتف.
 
-تشمل كل لغة 350 مقطعًا، منها أسئلة وخيارات وتلميحات وأرقام لقراءة كلفة السنة الأولى. الشروح مسجّلة مسبقًا ولا تقرأ النصوص الحرة أو محتوى المواقع الخارجية. أنشأنا توقيت الكلمات محليًا باستخدام [MMS من Meta](https://github.com/facebookresearch/fairseq/tree/main/examples/mms) و[نسخة ONNX](https://huggingface.co/Academiadeorgano/mms-fa-onnx) لهذا التدريب المجاني. التوقيت تقريبي، ويمكن تعطيل التمييز أو حركة الصفحة من الإعدادات.
+تشمل كل لغة 420 مقطعًا، منها أسئلة وخيارات وتلميحات وأرقام لقراءة كلفة السنة الأولى. الشروح مسجّلة مسبقًا ولا تقرأ النصوص الحرة أو محتوى المواقع الخارجية. أنشأنا توقيت الكلمات محليًا باستخدام [MMS من Meta](https://github.com/facebookresearch/fairseq/tree/main/examples/mms) و[نسخة ONNX](https://huggingface.co/Academiadeorgano/mms-fa-onnx) لهذا التدريب المجاني. التوقيت تقريبي، ويمكن تعطيل التمييز أو حركة الصفحة من الإعدادات.
 
-من [الإعدادات ← التنزيل](https://waelsefo360-ai.github.io/start-here-ar/#settings/downloads) احفظ كل التسجيلات بالعربية والتركية والإنجليزية في ملف واحد داخل التطبيق، حجمه حوالي 73 ميغابايت. يظهر تقدّم الحفظ ويمكن إيقافه ومتابعته من آخر جزء مكتمل. عند وصوله إلى 100%، افتح الدرس واضغط زر الصوت حتى من دون اتصال.
+من [الإعدادات ← التنزيل](https://waelsefo360-ai.github.io/start-here-ar/#settings/downloads) احفظ كل التسجيلات بالعربية والتركية والإنجليزية في ملف واحد داخل التطبيق، حجمه حوالي 83 ميغابايت. يظهر تقدّم الحفظ ويمكن إيقافه ومتابعته من آخر جزء مكتمل. عند وصوله إلى 100%، افتح الدرس واضغط زر الصوت حتى من دون اتصال.
 
 يمكنك تصدير نسخة ZIP احتياطية واستعادتها من القسم نفسه دون فك الضغط. مسح بيانات الموقع يزيل الملف المحلي. لا تحتاج إلى تنزيل الحزمة لبدء الاستماع مع الإنترنت.
 
@@ -74,6 +76,74 @@
 يعمل المساعد التدريبي بأمثلة محلية. يمكن تصديره كصفحة ويب مستقلة تشمل الأمثلة وإجاباتها، لذا تجنّب إدخال بيانات خاصة. ترجع الحاسبة تقديرات تتبدّل حسب الخيارات والاستخدام. راجع روابط الأسعار الرسمية قبل الدفع.
 
 مكتبة [Motion](https://motion.dev/) للحركات مضمّنة محليًا مع [رخصة MIT](./MOTION-LICENSE.txt).
+
+## شعارات الدليل
+
+الشعارات للتعرّف على الأدوات، وجميع العلامات لأصحابها. عند غياب شعار مستقل نعرض رمز الناشر أو منصّة المشروع مع اسم المصدر داخل الدرس. تُحمّل الأيقونات من الموقع نفسه ولا تتّصل صفحات الدليل بخوادم الشعارات الخارجية.
+
+<details>
+<summary>مصادر الأيقونات</summary>
+
+- [BG0](https://bg0.dev/apple-touch-icon.png)
+- [Image Upscaler · Object Cutout · Image Captioner · Browsery Translator · AI Cost Calculator · Prompt Library · Depth Map](https://browserytools.com/apple-touch-icon.png)
+- [Draw Things](https://drawthings.ai/images/favicon.png)
+- [Upscayl](https://upscayl.org/logo/64x64.png)
+- [Krita AI Diffusion](https://krita.org/favicon.ico)
+- [ComfyUI](https://comfy.org/apple-touch-icon.png)
+- [rembg](https://raw.githubusercontent.com/danielgatis/rembg/main/logo.png)
+- [WebGPU Video Background Removal · Whisper Web · Transformers.js](https://huggingface.co/favicon.ico)
+- [Kdenlive](https://kdenlive.org/favicon.ico)
+- [Video2X](https://raw.githubusercontent.com/k4yt3x/video2x-qt6/HEAD/resources/icons/128x128/video2x.png)
+- [RVM Web · Scribe OCR](https://github.githubassets.com/favicons/favicon.svg)
+- [Wan 2.1](https://g.alicdn.com/sail-web/wan-static-resources/0.0.30/images/favicon.ico)
+- [LTX-Video](https://cdn.prod.website-files.com/68872d15af29880764eac4aa/69820924b22548a6eaa672df_ltx-favicon-32x32.png)
+- [CogVideoX](https://github.com/zai-org.png?size=100)
+- [Audacity + OpenVINO](https://www.audacityteam.org/apple-touch-icon.png)
+- [Ultimate Vocal Remover](https://ultimatevocalremover.com/icon.png)
+- [Piper](https://github.com/OHF-Voice.png?size=100)
+- [Whisper](https://openai.com/favicon.svg)
+- [ACE-Step 1.5](https://raw.githubusercontent.com/ACE-Music/ACE-Step-1.5/HEAD/docs/public/favicon.svg)
+- [Google AI Edge Gallery](https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/98/79/6d/98796d71-a4a8-d242-a21b-418736c15523/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-sRGB-0-85-220.png/100x100bb.jpg)
+- [WebLLM Chat · WebLLM SDK](https://raw.githubusercontent.com/mlc-ai/web-llm/HEAD/examples/chrome-extension/src/icons/icon-128.png)
+- [Jan](https://www.jan.ai/favicon.ico)
+- [GPT4All](https://raw.githubusercontent.com/nomic-ai/gpt4all/HEAD/gpt4all-bindings/python/docs/assets/favicon.ico)
+- [Ollama](https://ollama.com/public/apple-touch-icon.png)
+- [llama.cpp](https://github.com/ggml-org.png?size=100)
+- [Argos Translate](https://www.argosopentech.com/static/main_site/img/favicon.png)
+- [LibreTranslate](https://libretranslate.com/static/favicon.ico)
+- [OCRmyPDF](https://github.com/ocrmypdf.png?size=100)
+- [Docling](https://docling-project.github.io/docling/assets/logo.png)
+- [PaddleOCR](https://github.com/PaddlePaddle.png?size=100)
+- [Aider](https://aider.chat/assets/icons/apple-touch-icon.png)
+- [Continue](https://continue.dev/favicon.png)
+- [Tabby](https://www.tabbyml.com/apple-touch-icon.png)
+- [AnythingLLM](https://anythingllm.com/icon.png?0a59f488e9ddf54c)
+- [Langflow](https://www.langflow.org/favicon.ico)
+- [LocalAI](https://github.com/go-skynet.png?size=100)
+- [Teachable Machine](https://www.google.com/s2/favicons?domain=teachablemachine.withgoogle.com&sz=128)
+- [TensorFlow Playground](https://www.tensorflow.org/favicon.ico)
+- [Orange Data Mining](https://orangedatamining.com/favicon.ico)
+- [scikit-learn](https://github.com/scikit-learn.png?size=100)
+- [Google ML Crash Course](https://www.gstatic.com/devrel-devsite/prod/v44f2b410b630921124fa07b0778c464f7712d8f06e1bd27c873fa41e09eb5079/developers/images/favicon-new.png)
+- [TripoSR](https://www.tripo3d.ai/logo-32x32.png)
+- [TRELLIS](https://microsoft.github.io/TRELLIS/favicon.png)
+- [Dezgo](https://dezgo.com/favicon.png)
+- [ChatGPT Images](https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon.6a33781f61.svg)
+- [Bing Image Creator](https://www.bing.com/sa/simg/bic_favicon.svg)
+- [Gemini](https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png)
+- [Adobe Firefly · Adobe Firefly Video](https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/56/17/cb/5617cbb8-e1b0-00c7-906e-79044c70f969/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg)
+- [Leonardo.Ai](https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d8/a2/e4/d8a2e4b5-ede2-7b90-58da-25535e2c1284/AppIcon-HolidayComplex-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg)
+- [Recraft](https://static.recraft.ai/apps/icon.png)
+- [Venice](https://venice.ai/favicon.png)
+- [Google Flow](https://www.gstatic.com/aitestkitchen/website/flow/favicon/flow_icon_192.png)
+- [Google Photos](https://storage.googleapis.com/gweb-mobius-cdn/photos/uploads/383ce0413fa82bcaf6de49fd7997678b21b9762e.svg)
+- [PixVerse](https://cdn.pixverse.ai/media/pixverse/favicon.svg)
+- [Bing Video Creator](https://www.bing.com/favicon.ico)
+- [Meta AI Vibes](https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/41/10/c5/4110c5f5-b930-4436-bbed-e8752ccc4bde/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-0-85-220.png/100x100bb.jpg)
+- [Dreamina](https://p16-seeyou-sg.ibyteimg.com/tos-alisg-i-2zwwjm3azk-sg/40fed40e0bd1411292155e446a0f3a30~tplv-2zwwjm3azk-compress:q90.image)
+- [Runway](https://runway.com/icon.png?icon.35ps9bmugbe1e.png)
+
+</details>
 
 **برمجة وتنفيذ محمد كل**
 
