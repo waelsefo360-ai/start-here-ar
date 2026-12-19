@@ -15,7 +15,7 @@
  const onHome=()=>location.hash===""||location.hash==="#home";
  const goLanguage=(to)=>{
   const origin=history.state?.mark?.parent;
-  const section=location.hash==="#settings"&&/^#[A-Za-z0-9/-]+$/.test(origin)?origin:location.hash;
+  const section=/^#settings(?:\/appearance)?$/.test(location.hash)&&/^#[A-Za-z0-9/-]+$/.test(origin)&&!origin.startsWith("#settings")?origin:location.hash;
   if(single)return location.pathname+"?lang="+to+section;
   return (to==="ar"?local?"./index.html":"./":"./"+to+".html")+section;
  };
@@ -46,7 +46,7 @@
  current.className="currentLocale";current.setAttribute("aria-label",langs[lang]+" · "+lang.toUpperCase());
  current.innerHTML=flags[lang]+"<span>"+lang.toUpperCase()+"</span>";
  current.onclick=()=>{
-  if(activeView!=="preferences")navigate("#settings");
+  if(location.hash!=="#settings/appearance")navigate("#settings/appearance");
   $("languagesPanel").scrollIntoView({block:"start"});
   langBar.querySelector('[aria-pressed=true]').focus({preventScroll:true});
  };
@@ -59,7 +59,26 @@
  <a id="pinApp" href="#install">${icon("install")} ${t("تثبيت","Install","Kur")}</a>`;
  $("pageBack").onclick=goBack;
  const pinned=window.matchMedia("(display-mode: standalone)");
- let pending=window.markInstall,installed=pinned.matches||navigator.standalone===true;
+ const installKey="marklearn.install.v1";
+ const standalone=()=>pinned.matches||navigator.standalone===true||matchMedia("(display-mode: window-controls-overlay)").matches;
+ const readInstall=()=>{try{return localStorage.getItem(installKey)||"";}catch{return "";}};
+ const setInstall=value=>{try{if(value)localStorage.setItem(installKey,value);else localStorage.removeItem(installKey);}catch{}};
+ let pending=window.markInstall,installed=standalone(),remembered=readInstall();
+ if(installed){remembered="installed";setInstall(remembered);}
+ const skipPrompt=()=>installed||!!remembered;
+ const manage=t("التطبيق والبيانات","App and data","Uygulama ve veriler");
+ function syncInstall(){
+  $("pinApp").hidden=skipPrompt()||activeView!=="home";
+  $("utility").classList.toggle("noInstall",$("pinApp").hidden);
+  if($("installLink")){
+   $("installLink").hidden=skipPrompt();
+   $("appAvailable").hidden=!skipPrompt();
+   $("appAvailable").textContent=installed||remembered==="installed"?t("مارك ليرن مثبّت","MarkLearn installed","MarkLearn kurulu"):t("دعوة التثبيت مخفية","Install suggestion hidden","Kurulum önerisi gizli");
+   $("installHide").checked=skipPrompt();
+   $("installHide").parentElement.hidden=installed;
+  }
+ }
+
  const apple=/iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  const android=/Android/i.test(navigator.userAgent);
  const devices=[
@@ -68,7 +87,13 @@
  [icon("laptop")+" "+t("الكمبيوتر","Computer","Bilgisayar"),t("في Chrome أو Edge اضغط أيقونة التثبيت بجانب عنوان الموقع إن ظهرت، أو ابحث عن «تثبيت» في قائمة المتصفح. على Mac يمكنك استخدام «إضافة إلى شريط الأيقونات» من قائمة ملف في سفاري عند توفرها.","In Chrome or Edge look for Install in the address bar or browser menu. On Mac, Safari may offer File → Add to Dock.","Chrome veya Edge’de adres çubuğundan ya da menüden Yükle’yi seç. Mac’te Safari’nin Dosya menüsünde Dock’a Ekle seçeneğini kullanabilirsin.")]];
  function renderInstall(){
   const preferred=apple?0:android?1:2;
-  $("pinApp").hidden=installed;
+  syncInstall();
+  $("install").dataset.ready=skipPrompt()?"yes":"no";
+  $("install").querySelector("h1").textContent=skipPrompt()?manage:install;
+  if(skipPrompt()){
+   $("installBody").innerHTML=`<div class="box"><h2>${icon("check")}${installed||remembered==="installed"?t("مارك ليرن مثبّت","MarkLearn installed","MarkLearn kurulu"):manage}</h2><a class="btn primary" href="#home">${start}${icon("arrow")}</a><a class="btn" href="#settings/device">${manage}</a></div>`;
+   return;
+  }
   $("installBody").innerHTML=`<div class="box installPanel">${document.querySelector(".brand svg").outerHTML}<div><h2>${mark}</h2><p>${installed?t("التطبيق مثبّت على هذا الجهاز.","Already installed here.","Bu cihazda kurulu."):t("افتح دروسك من أيقونة مارك. بعد التحميل الأول، تعمل التمارين دون اتصال. تحتاج المواقع والفيديوهات الخارجية إلى الإنترنت.","Open lessons from Mark’s icon. Practice works offline after the first full load. External sites and videos need a connection.","Dersleri Mark simgesinden aç. İlk tam yüklemeden sonra çevrimdışı çalışabilirsin. Dış siteler ve videolar internet gerektirir.")}</p></div>
   ${local?`<a class="btn primary" href="${siteURL}#install">${t("افتح الموقع للتثبيت","Open live site to install","Kurulum için siteye git")}</a>`:pending&&!installed?`<button id="installNow" class="primary">${icon("install")}${install}</button>`:""}</div>
   ${[preferred,...[0,1,2].filter(i=>i!==preferred)].map(i=>`<details class="device" data-device="${i}" ${i===preferred?"open":""}><summary>${devices[i][0]}</summary><p>${devices[i][1]}</p></details>`).join("")}
@@ -76,13 +101,28 @@
   if($("installNow"))$("installNow").onclick=async()=>{
    const prompt=pending;if(!prompt)return;
    pending=null;
-   try{await prompt.prompt();if((await prompt.userChoice).outcome==="accepted")installed=true;}catch{/* Manual choices remain visible */}
+   try{await prompt.prompt();if((await prompt.userChoice).outcome==="accepted"){remembered="installed";setInstall(remembered);}}catch{/* Manual choices remain visible */}
    renderInstall();
   };
  }
- window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();pending=event;renderInstall();});
- window.addEventListener("appinstalled",()=>{pending=null;installed=true;renderInstall();});
+ function markInstalled(){
+  installed=true;remembered="installed";pending=null;setInstall(remembered);renderInstall();
+ }
+ window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();pending=event;
+  renderInstall();
+ });
+ window.addEventListener("appinstalled",markInstalled);
+ pinned.addEventListener("change",()=>{if(standalone())markInstalled();else renderInstall();});
+ window.addEventListener("storage",e=>{if(e.key===installKey){remembered=readInstall();installed=standalone()||remembered==="installed";renderInstall();}});
+ window.addEventListener("pageshow",()=>{if(standalone())markInstalled();else{remembered=readInstall();renderInstall();}});
  renderInstall();
+ if(!skipPrompt()&&!local&&navigator.getInstalledRelatedApps){
+  const manifest=new URL("./manifest.webmanifest",location.href).href;
+  navigator.getInstalledRelatedApps().then(related=>{
+   if(related.some(r=>r.platform==="webapp"&&r.url===manifest))markInstalled();
+  }).catch(()=>{});
+ }
  const videos=ar?[
  ["zVhZfY4NHug","ابدأ محادثتك الأولى","Elish Tech","#journey/2","اكتب طلبك ثم قارن جوابك بالخطة."],
  ["LbChVEs_mLs","ارفع ملفاتك وانشر موقعك","Joe Network","#journey/6","جرّب من المتصفح. تثبيت Git اختياري."],
@@ -112,85 +152,214 @@ const audioPref="speaker."+lang;
  if(!Object.hasOwn(bundle,selected))selected=lang;
  const versionedCache="marklearn-audio-v1";
  const packFile=k=>"./speak-"+k+".zip?v="+bundle[k].hash.slice(0,12);
- const stored=async k=>{
-  if(window.markEmbedded)return true;
-  if(!window.caches||local)return false;
-  return !!(await (await window.caches.open(versionedCache)).match(packFile(k)));
- };
- let speed=Number(pref("rate","1"));
- if(![0.85,1,1.15].includes(speed))speed=1;
- const loads={};
- const unpack=value=>Uint8Array.from(window.atob(value),c=>c.charCodeAt(0));
- const hash=async bytes=>Array.from(new Uint8Array(await window.crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
- async function fetchPack(k){
-  if(window.markEmbedded)return unpack(window.markEmbedded[k]);
-  for(const name of Object.keys(loads))if(name!==k)delete loads[name];
-  if(!loads[k])loads[k]=(async()=>{
-   const saved=await stored(k).catch(()=>false);
-   const res=saved?await (await window.caches.open(versionedCache)).match(packFile(k)):await window.fetch(packFile(k));
-   if(!res?.ok)throw Error();
-   const array=await res.arrayBuffer();
-   if(await hash(array)!==bundle[k].hash)throw Error();
-   return new Uint8Array(array);
-  })().catch(e=>{delete loads[k];throw e;});
-  return loads[k];
+ const spec=window.markArchive,keys=Object.keys(spec.lang),embedded=!!window.markEmbedded;
+ const storageKey="marklearn-voice-"+location.pathname.replace(/[^/]*$/,"");
+ const namespace=spec.hash.slice(0,16);
+ const fullPath="./MarkLearn.zip?pack="+namespace;
+ const savedKey="voiceBlob",sliceKey=k=>namespace+"-"+k;
+ const partList=keys.flatMap(k=>spec.lang[k].parts.map((digest,i)=>{
+  const from=i*spec.part, length=Math.min(spec.part,bundle[k].bytes-from);
+  return {k,digest,from,length,key:sliceKey(k)+"-"+i};
+ }));
+ const zipType="application/zip",audioType="audio/mpeg";
+ let voiceBlob=null,dbTask=null;
+ const localCopies=new Map(),shortCache=new Map();
+ // One durable Blob. Read only the bytes for the requested clip, including after a cold start.
+ function database(){
+  if(dbTask)return dbTask;
+  dbTask=new Promise((resolve,reject)=>{
+   const req=indexedDB.open(storageKey,1);
+   req.onupgradeneeded=()=>req.result.createObjectStore("files");
+   req.onsuccess=()=>{
+    const db=req.result;
+    db.onversionchange=()=>{db.close();dbTask=null;};
+    db.onclose=()=>{dbTask=null;};
+    resolve(db);
+   };
+   req.onerror=req.onblocked=()=>reject(req.error||Error("storage"));
+  }).catch(e=>{dbTask=null;throw e;});
+  return dbTask;
  }
- // The archive stores MP3 files uncompressed. Request one verified range for ordinary playback.
- async function clip(k,id){
-  const [from,size,digest]=bundle[k].index[id];
-  let bytes;
-  if(window.markEmbedded){
-   const start=Math.floor(from/3);
-   const raw=unpack(window.markEmbedded[k].slice(start*4,Math.ceil((from+size)/3)*4));
-   bytes=raw.subarray(from%3,from%3+size);
-  }else if(loads[k]||await stored(k).catch(()=>false)){
-   bytes=(await fetchPack(k)).subarray(from,from+size);
-  }else{
-   const res=await window.fetch(packFile(k),{headers:{Range:"bytes="+from+"-"+(from+size-1)}});
-   if(!res.ok)throw Error();
-   const payload=new Uint8Array(await res.arrayBuffer());
-   if(res.status===206)bytes=payload;
-   else if(await hash(payload)===bundle[k].hash){
-    loads[k]=Promise.resolve(payload);
-    bytes=payload.subarray(from,from+size);
+ async function transaction(mode,action){
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction("files",mode);
+   const result=action(tx.objectStore("files"));
+   tx.oncomplete=()=>resolve(result?.result);
+   tx.onabort=tx.onerror=()=>reject(tx.error||Error("storage"));
+  });
+ }
+ const read=key=>transaction("readonly",store=>store.get(key));
+ const partKeys=async()=>new Set(await transaction("readonly",store=>store.getAllKeys()));
+ const unpack=value=>Uint8Array.from(window.atob(value),c=>c.charCodeAt(0));
+ const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
+ const fullReady=()=>embedded||!!voiceBlob;
+ let speed=Number(pref("rate","1"));
+ if(![.85,1,1.15,1.3,1.5].includes(speed))speed=1;
+ function bundled(k,id){
+  const [from,size]=bundle[k].index[id];
+  if(voiceBlob){
+   const pos=spec.lang[k].offset+from;
+   return voiceBlob.slice(pos,pos+size,audioType);
+  }
+  if(embedded){
+   const raw=unpack(window.markEmbedded[k].slice(Math.floor(from/3)*4,Math.ceil((from+size)/3)*4));
+   return new Blob([raw.subarray(from%3,from%3+size)],{type:audioType});
+  }
+  return localCopies.get(k)?.slice(from,from+size,audioType);
+ }
+ const packed=async k=>{
+  if(embedded)return new Blob([unpack(window.markEmbedded[k])],{type:zipType});
+  if(voiceBlob)return voiceBlob.slice(spec.lang[k].offset,spec.lang[k].offset+bundle[k].bytes,zipType);
+  return localCopies.get(k);
+ };
+ async function openLibrary(){
+  if(embedded||local)return;
+  const record=await read(savedKey).catch(()=>null);
+  voiceBlob=record?.id===namespace&&record.file?.size===spec.size?record.file:null;
+  if(record?.id===namespace&&record.bytes?.byteLength===spec.size)voiceBlob=new Blob([record.bytes],{type:zipType});
+  if(voiceBlob||!window.caches)return;
+  // Retain previous user downloads until the new file has been committed.
+  const cache=await caches.open(versionedCache);
+  const fallback=await cache.match(fullPath);
+  if(fallback){
+   const file=await fallback.blob();
+   if(file.size===spec.size){voiceBlob=file;return;}
+  }
+  for(const k of keys){
+   const res=await cache.match(packFile(k));
+   if(res){
+    const file=await res.blob();
+    if(file.size===bundle[k].bytes&&await hash(await file.arrayBuffer())===bundle[k].hash)localCopies.set(k,file);
    }
   }
-  if(!bytes||bytes.length!==size||await hash(bytes)!==digest)throw Error();
-  return new Blob([bytes],{type:"audio/mpeg"});
  }
+ const ready=openLibrary().catch(()=>{});
+ const dataRange=async(k,from,length,signal,onProgress)=>{
+  const res=await fetch(packFile(k),{headers:{Range:"bytes="+from+"-"+(from+length-1)},signal});
+  if(!res.ok)throw Error("network");
+  if(onProgress&&res.status===206&&res.body?.getReader){
+   const reader=res.body.getReader(),slices=[];
+   let received=0,last=0;
+   for(;;){
+    const {done,value}=await reader.read();
+    if(done)break;
+    received+=value.length;
+    if(received>length){await reader.cancel();throw Error("range");}
+    slices.push(value);
+    const now=performance.now();
+    if(now-last>90){onProgress(received);last=now;}
+   }
+   if(received!==length)throw Error("short");
+   return new Blob(slices);
+  }
+  const data=await res.blob();
+  if(res.status===206&&data.size===length)return data;
+  if(res.status===200&&data.size===bundle[k].bytes&&await hash(await data.arrayBuffer())===bundle[k].hash){
+   localCopies.set(k,data);
+   return data.slice(from,from+length);
+  }
+  throw Error("range");
+ };
+ async function requestClip(k,id){
+  await ready;
+  const saved=bundled(k,id);
+  if(saved)return saved;
+  const [from,length,digest]=bundle[k].index[id];
+  const data=await dataRange(k,from,length);
+  if(await hash(await data.arrayBuffer())!==digest)throw Error("clip");
+  return data.slice(0,data.size,audioType);
+ }
+ function clip(k,id){
+  const saved=bundled(k,id);
+  if(saved)return saved;
+  const name=k+"/"+id;
+  if(shortCache.has(name))return shortCache.get(name);
+  const load=requestClip(k,id).then(value=>{
+   if(shortCache.get(name)===load)shortCache.set(name,value);
+   return value;
+  },err=>{if(shortCache.get(name)===load)shortCache.delete(name);throw err;});
+  shortCache.set(name,load);
+  if(shortCache.size>5)shortCache.delete(shortCache.keys().next().value);
+  return load;
+ }
+
+
  const dispose=a=>{
   if(!a)return;
   a.pause();if(a.src.startsWith("blob:"))URL.revokeObjectURL(a.src);
   a.removeAttribute("src");a.load();
  };
  const voiceText=t("صوت مارك","Mark’s voice","Mark’ın sesi");
- const rates=()=>[.85,1,1.15].map(n=>`<option value="${n}" ${n===speed?"selected":""}>${n}×</option>`).join("");
+ const rates=()=>[.85,1,1.15,1.3,1.5].map(n=>`<option value="${n}" ${n===speed?"selected":""}>${n}×</option>`).join("");
  const speakerOptions=()=>Object.entries(langs).map(([k,label])=>`<option value="${k}" ${k===selected?"selected":""}>${label}</option>`).join("");
 
- $("prefsBody").innerHTML=`<section class="box prefGroup"><h2>${icon("chat")} ${voiceText}</h2>
- <p>${t("اضغط «اسمع مارك» ليتابع معك الشرح والتمارين بصوت اصطناعي. تتوفر 286 مقطعًا لكل لغة تشمل الأسئلة والتلميحات والأرقام.","Tap Listen for guided narration. Each language has 286 synthetic voice clips including questions, hints and digits.","Sesli rehber için Dinle’ye dokun. Her dilde sorular, ipuçları ve rakamlar dahil 286 yapay ses kaydı var.")}</p>
+ const categories=[
+  ["audio","chat",t("الاستماع","Listen","Dinle"),"voicePanel"],
+  ["downloads","download",t("التنزيل","Download","İndir"),"voicePack"],
+  ["appearance","palette",t("المظهر","Display","Görünüm"),"languagesPanel"],
+  ["motion","spark",t("الحركة","Motion","Hareket"),"motionPanel"],
+  ["device","phone",t("الجهاز","Device","Cihaz"),"deviceSettings"]
+ ];
+ $("prefsBody").innerHTML=`<div class="prefMenu" role="group" aria-label="${settings}">${categories.map(([key,ic,name])=>`<a href="#settings/${key}" data-pref="${key}">${icon(ic)}<span>${name}</span>${key==="downloads"?'<small id="packBadge"></small>':""}</a>`).join("")}</div><section class="box prefGroup" id="voicePanel"><h2>${icon("chat")} ${voiceText}</h2>
+ <p>${t("مارك يشرح لك بصوت مولّد ويتوقّف عند دورك. اختَر لغته وسرعته.","Mark’s synthetic voice guides you and waits for your turn. Choose a language and speed.","Mark yapay sesiyle anlatır ve sıranı bekler. Dilini ve hızını seç.")}</p>
  <label>${t("لغة الشرح","Audio language","Anlatım dili")}<select id="voiceName">${speakerOptions()}</select></label>
  <label>${t("سرعة الكلام","Speech speed","Konuşma hızı")}<select id="voiceRate" lang="en" dir="ltr">${rates()}</select></label>
- <div class="buttons"><button id="voiceTry">${icon("video")} ${t("اسمع عيّنة","Preview","Dene")}</button><button class="primary" id="voiceSave">${icon("download")} ${t("حفظ بلا إنترنت","Save offline","Çevrimdışı kaydet")}</button></div>
- <div id="voiceSample"></div><p class="note" role="status" id="packStatus"></p>
- <div id="readerPrefs"></div>
- <details><summary>${t("ملف الصوت والنسخ الاحتياطي","Audio file and backup","Ses dosyası ve yedek")}</summary>
- <button id="voiceFile">${t("تنزيل ملفات MP3 في ZIP","Download MP3 files · ZIP","MP3 paketini indir · ZIP")}</button>
+ <div class="buttons audioPair"><button id="voiceTry" class="primary">${icon("video")} ${t("اسمع عيّنة","Preview","Dene")}</button><a href="#settings/downloads" class="btn">${icon("download")}${t("حفظ الصوت","Save audio","Sesi kaydet")}</a></div>
+ <div id="voiceSample"></div><p id="sampleNotice" role="status" class="note"></p>
+ <div id="readerPrefs"></div></section>
+ <section class="box prefGroup" id="voicePack" hidden>
+ <h2>${icon("download")} ${t("صوت مارك بلا إنترنت","Mark offline","Çevrimdışı Mark")}</h2>
+ <p>${t("ملف واحد لكل الدروس. يُحفظ داخل التطبيق ويعمل تلقائيًا بعد التنزيل.","One file for every lesson. Saved in the app and used automatically.","Tüm dersler tek dosyada. Uygulamaya kaydedilir ve otomatik kullanılır.")}</p>
+ <div class="packTile">
+ <div class="packTop"><strong>${t("اللغات الثلاث","All languages","Üç dil")}</strong><bdi dir="ltr">${(spec.size/1e6).toFixed(1)} MB</bdi></div>
+ <div class="packLangs">${keys.map(k=>`<span lang="${k}">${flags[k]}${langs[k]}</span>`).join("")}</div>
+ <div class="packRead"><bdi id="packRatio" dir="ltr">0%</bdi><progress id="packProgress" max="100" value="0" aria-label="${t("تقدّم التنزيل","Download progress","İndirme ilerlemesi")}"></progress></div>
+ <div class="packTop"><span role="status" id="packStatus"></span><bdi id="packSize" dir="ltr"></bdi></div>
+ <button class="primary" id="voiceSave" disabled></button>
+ <button id="voicePause" hidden>${icon("clock")}${t("إيقاف مؤقت","Pause","Duraklat")}</button>
+ <a class="btn primary" id="packPlay" href="#journey/1" hidden>${icon("video")}${t("ابدأ الدرس الأول","Start lesson 1","İlk derse başla")}</a>
+ </div>
+ <p class="note" id="packHint">${t("خليك بالصفحة أثناء التنزيل. إذا انقطع الاتصال، نكمل من آخر جزء محفوظ.","Keep this page open. If interrupted, resume from the last saved part.","Sayfayı açık tut. Bağlantı kesilirse son kaydedilen bölümden devam edebilirsin.")}</p>
+ <details id="voiceBackup"><summary>${t("النسخ الاحتياطي والمساحة","Backup and storage","Yedek ve depolama")}</summary>
+ <button id="voiceFile" hidden>${icon("download")}${t("تنزيل نسخة ZIP واحدة","Export one ZIP","Tek ZIP indir")}</button>
  <label>${t("استعادة ملف مارك ليرن","Restore MarkLearn file","MarkLearn dosyasını geri yükle")}<input id="voiceImport" type="file" accept=".zip,application/zip"></label>
- <button id="voiceDelete">${t("إزالة الحزمة المحفوظة","Remove saved pack","Kayıtlı paketi sil")}</button></details></section>
+ <button id="voiceDelete" hidden>${t("إزالة الصوت من هذا الجهاز","Remove saved audio","Kayıtlı sesi sil")}</button>
+ <div id="confirmVoice" hidden><p>${t("إزالة الصوت المحفوظ؟ تقدّم الدروس سيبقى.","Remove saved audio? Your progress will stay.","Kayıtlı ses silinsin mi? İlerlemen korunur.")}</p><div class="buttons"><button id="cancelVoice">${t("إلغاء","Cancel","İptal")}</button><button id="removeVoice">${t("إزالة","Remove","Sil")}</button></div></div>
+ </details></section>
+
  <section class="box prefGroup" id="languagesPanel"><h2>${icon("languages")} ${t("اللغة والمظهر","Language and theme","Dil ve tema")}</h2>
  <label>${t("مظهر التطبيق","Theme","Tema")}<select id="appMode"><option value="auto">${t("مثل الجهاز","Device","Cihaza göre")}</option><option value="light">${t("نهاري","Light","Açık")}</option><option value="dark">${t("ليلي · أسود وأزرق","Midnight blue","Gece mavisi")}</option></select></label>
  <label>${t("حجم نص الدروس","Lesson text","Ders metni")}<select id="textSize"><option value="normal">${t("عادي","Standard","Normal")}</option><option value="large">${t("كبير","Large","Büyük")}</option><option value="larger">${t("أكبر","Extra large","Daha büyük")}</option></select></label>
  </section>
- <section class="box prefGroup"><h2>${icon("spark")} ${t("الحركة واللمس","Motion and touch","Hareket ve dokunma")}</h2>
+ <section class="box prefGroup" id="motionPanel" hidden><h2>${icon("spark")} ${t("الحركة واللمس","Motion and touch","Hareket ve dokunma")}</h2>
  <label class="autoSetting"><input type="checkbox" id="autoPlay"> ${t("تشغيل الشرائح تلقائيًا","Autoplay slides","Slaytları otomatik oynat")}</label>
  <label class="autoSetting"><input type="checkbox" id="calmMode"> ${t("تقليل الحركة","Reduce motion","Hareketi azalt")}</label>
  <label class="autoSetting"><input type="checkbox" id="touchNext"> ${t("السحب بين خطوات الرحلة","Swipe between steps","Adımlar arasında kaydır")}</label>
  <p class="note">${t("اسحب أفقيًا في مساحة الشرح. تظلّ حقول الكتابة مخصّصة للتحرير.","Swipe over the explanation, away from form fields.","Metin alanlarının dışında, açıklama üzerinde yatay kaydır.")}</p></section>
- <section class="box prefGroup" id="deviceSettings"><h2>${icon("phone")} ${t("التثبيت والبيانات","Install and data","Kurulum ve veriler")}</h2>
+ <section class="box prefGroup" id="deviceSettings"><h2>${icon("phone")} ${manage}</h2>
  <p>${t("الدروس على جهازك. لا يتطلّب التعلّم حسابًا. يمكنك مسح نتيجة المسار وحدها من دون إزالة حزم الصوت.","Practice without signing in. Resetting your progress keeps your downloaded audio.","Hesap gerekmez. Ders ilerlemesini sıfırlamak ses paketlerini silmez.")}</p>
- <div class="buttons"><a class="btn" href="#install">${icon("install")}${install}</a><button id="prefReset">${icon("clock")} ${t("مراجعة مسح التقدّم","Review reset","Sıfırlamayı incele")}</button></div></section>`;
+ <p id="appAvailable" class="note" hidden></p>
+ <label class="autoSetting"><input type="checkbox" id="installHide">${t("إخفاء دعوة التثبيت","Hide install suggestion","Kurulum önerisini gizle")}</label>
+ <div class="buttons"><a class="btn" id="installLink" href="#install">${icon("install")}${install}</a><button id="prefReset">${icon("clock")} ${t("مراجعة مسح التقدّم","Review reset","Sıfırlamayı incele")}</button></div></section>`;
  $("languagesPanel").querySelector("h2").after(langBar);
+ $("installHide").onchange=()=>{
+  remembered=$("installHide").checked?"hidden":"";
+  setInstall(remembered);renderInstall();
+ };
+ syncInstall();
+ function settingsTab(){
+  const key=location.hash.split("/")[1];
+  const active=categories.some(([k])=>k===key)?key:"audio";
+  if($("prefsBody").dataset.category===active)return;
+  $("prefsBody").dataset.category=active;
+  for(const [k,, ,id] of categories){
+   $(id).hidden=k!==active;
+   const link=document.querySelector(`[data-pref="${k}"]`);
+   if(active===k)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+  }
+ }
+ settingsTab();
  $("prefReset").onclick=()=>{
   if($("resetInline").hidden)$("reset").click();
   $("resetInline").scrollIntoView({block:"center"});
@@ -211,20 +380,217 @@ const audioPref="speaker."+lang;
   document.documentElement.classList.toggle("calm",v==="yes");
   if(v==="yes"&&window.slidesRunning())$("slidePlay").click();
  });
- const status=$("packStatus");
-
- const failed=t("تعذّر حفظ الحزمة. تحقّق من الاتصال ومساحة الجهاز.","Could not save. Check connection and device space.","Kaydedilemedi. Bağlantıyı ve depolamayı kontrol et.");
+ const status=$("packStatus"),hint=$("packHint"),ordinaryHint=hint.textContent;
+ const failed=t("تعذّر الحفظ. تحقّق من الاتصال والمساحة ثم تابع.","Check your connection and storage, then resume.","Bağlantını ve depolamayı kontrol edip devam et.");
+ const waitText=t("جارٍ الحفظ…","Saving…","Kaydediliyor…");
+ const pendingText=t("توقّف مؤقتًا","Paused","Duraklatıldı");
+ const finishText=t("جاهز بلا إنترنت","Ready offline","Çevrimdışı hazır");
+ const confirmText=t("جارٍ التحقّق…","Verifying…","Doğrulanıyor…");
+ const sizeText=n=>(n/1e6).toFixed(1)+" MB";
+ const total=keys.reduce((n,k)=>n+bundle[k].bytes,0);
+ let job=null,version=0,pausedByUser=false,autoContinue=false;
  let sampleId=0;
- const stopSample=()=>{sampleId++;document.body.classList.remove("isVoicing");const node=$("voiceSample").querySelector("audio");if(node)dispose(node);$("voiceSample").replaceChildren();};
- const update=async()=>{
-  const k=selected;
-  const ok=await stored(k).catch(()=>false);
-  if(selected!==k)return;
-  $("voiceSave").hidden=ok;
-  $("voiceDelete").hidden=!!window.markEmbedded||!ok;
-  $("voiceImport").parentElement.hidden=!!window.markEmbedded;
-  status.textContent=(ok?t("متاح دون اتصال","Saved offline","Çevrimdışı hazır"):t("حجم التنزيل","Download size","İndirme boyutu"))+" · "+bundle[k].mb+" MB";
+ const stopSample=()=>{sampleId++;const node=$("voiceSample").querySelector("audio");if(node){guide.quiet(node);dispose(node);document.body.classList.remove("isVoicing");}$("voiceSample").replaceChildren();$("sampleNotice").textContent="";};
+ function progress(bytes,complete=false){
+  const pct=complete?100:Math.min(99,Math.floor(100*bytes/total));
+  $("packSize").textContent=sizeText(complete?spec.size:bytes);
+  $("packRatio").textContent=pct+"%";$("packProgress").value=pct;
+  $("packBadge").textContent=complete?finishText:pct+"%";
+ }
+ function paintDownload(bytes,message=""){
+  const done=fullReady(),busy=!!job;
+  progress(bytes,done);
+  status.textContent=message||(done?finishText:busy?waitText:bytes?pendingText:t("لم يبدأ التنزيل","Not downloaded","İndirilmedi"));
+  $("voiceSave").hidden=busy||done;
+  $("voiceSave").disabled=false;
+  $("voiceSave").innerHTML=icon("download")+(bytes?t("متابعة التنزيل","Resume download","İndirmeye devam et"):t("حفظ الملف داخل التطبيق","Save in app","Uygulamaya kaydet"));
+  $("voicePause").hidden=!busy||job?.importing||job?.finishing;
+  $("voicePause").disabled=false;
+  $("packPlay").hidden=!done;
+  $("voiceFile").hidden=!done;
+  $("voiceDelete").hidden=busy||embedded||!(done||bytes||localCopies.size);
+  $("voiceImport").parentElement.hidden=embedded||busy;
+  $("voiceBackup").hidden=busy;
+  $("confirmVoice").hidden=true;
+  hint.textContent=done?t("سيعمل الصوت من هذا الجهاز. مسح بيانات الموقع يزيل الملف.","Audio plays from this device. Clearing site data removes it.","Ses bu cihazdan çalınır. Site verilerini silersen dosya da silinir."):ordinaryHint;
+  if(!busy&&!done&&localCopies.size)hint.textContent=t("سنعيد استخدام اللغات المحفوظة تلقائيًا.","Saved languages will be reused.","Kayıtlı diller yeniden kullanılacak.");
+ }
+ const update=async(message="")=>{
+  if(job)return;
+  const v=++version;
+  await ready;
+  const saved=fullReady()||local?new Set():await partKeys().catch(()=>new Set());
+  if(v!==version||job)return;
+  const sum=partList.reduce((n,item)=>n+(saved.has(item.key)?item.length:0),0);
+  paintDownload(sum,message);
  };
+ async function commitFile(file){
+  if(file.size!==spec.size)throw Error("size");
+  // Publish in one transaction. A cancelled or failed operation cannot overwrite a working copy.
+  // Several WebKit ports reject Blob writes and block subsequent transactions.
+  // Use the response cache there, falling back to a single typed buffer.
+  const webkit=/AppleWebKit/.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent);
+  const write=payload=>transaction("readwrite",store=>{store.clear();store.put({id:namespace,...payload},savedKey);});
+  let inCache=false;
+  if(webkit&&window.caches){
+   try{
+    const cache=await caches.open(versionedCache);
+    await cache.put(fullPath,new Response(file,{headers:{"Content-Type":zipType}}));
+    inCache=true;
+   }catch{/* If caching is disabled use the database. */}
+  }
+  if(inCache)await transaction("readwrite",store=>store.clear()).catch(()=>{});
+  else if(webkit)await write({bytes:await file.arrayBuffer()});
+  else await write({file});
+  voiceBlob=file;shortCache.clear();localCopies.clear();
+  if(window.caches)try{
+   const cache=await caches.open(versionedCache);
+   const current=new URL(fullPath,location.href);
+   for(const req of await cache.keys()){
+    const u=new URL(req.url);
+    if(u.origin===current.origin&&u.pathname===current.pathname&&(!inCache||u.href!==current.href))await cache.delete(req);
+   }
+   for(const k of keys)await cache.delete(packFile(k));
+  }catch{/* The verified file is already available. */}
+ }
+ function assemble(parts){
+  return new Blob([...keys.flatMap(k=>[unpack(spec.lang[k].prefix),...parts[k]]),unpack(spec.end)],{type:zipType});
+ }
+ // Two range requests at most. Persist each verified part, including across app restarts.
+ async function transfer(task){
+  const saved=await partKeys();
+  const work=partList.filter(item=>!saved.has(item.key));
+  let received=total-work.reduce((n,item)=>n+item.length,0);
+  progress(received);
+  const partial=new Map();
+  const showProgress=()=>progress(received+Array.from(partial.values()).reduce((a,b)=>a+b,0));
+  async function load(item){
+   const {key,from,k,length,digest}=item;
+   for(let tries=0;tries<2;tries++){
+    if(task.stop.signal.aborted)throw Error("paused");
+    const controller=new AbortController();
+    const abort=()=>controller.abort();
+    task.stop.signal.addEventListener("abort",abort,{once:true});
+    const timer=setTimeout(abort,45000);
+    try{
+     const copy=localCopies.get(k);
+     const part=copy?copy.slice(from,from+length):await dataRange(k,from,length,controller.signal,n=>{partial.set(key,n);showProgress();});
+     const bytes=await part.arrayBuffer();
+     if(await hash(bytes)!==digest)throw Error("part");
+     if(task.stop.signal.aborted)throw Error("paused");
+     await transaction("readwrite",store=>store.put(bytes,key));
+     partial.delete(key);received+=length;showProgress();
+     return;
+    }catch(error){
+     partial.delete(key);showProgress();
+     if(task.stop.signal.aborted||tries||navigator.onLine===false||error.name==="QuotaExceededError")throw error;
+     await new Promise(resolve=>setTimeout(resolve,650));
+    }finally{clearTimeout(timer);task.stop.signal.removeEventListener("abort",abort);}
+   }
+  }
+  let failure;
+  const worker=async()=>{
+   try{while(work.length&&!task.stop.signal.aborted)await load(work.shift());}
+   catch(err){failure??=err;task.stop.abort();}
+  };
+  await Promise.all(Array.from({length:navigator.connection?.saveData?1:2},worker));
+  if(failure||task.stop.signal.aborted)throw failure||Error("paused");
+  task.finishing=true;paintDownload(total,confirmText);
+  const parts={ar:[],en:[],tr:[]};
+  for(const item of partList){
+   const part=await read(item.key);
+   if(part?.byteLength!==item.length||await hash(part)!==item.digest){
+    await transaction("readwrite",store=>store.delete(item.key));
+    throw Error("verification");
+   }
+   parts[item.k].push(new Blob([part]));
+  }
+  await commitFile(assemble(parts));
+ }
+ async function startDownload(){
+  if(fullReady()||job)return;
+  const task=job={stop:new AbortController()};
+  version++;pausedByUser=false;autoContinue=false;
+  $("voiceSave").disabled=true;
+  let message="";
+  try{
+   await ready;
+   if(!fullReady()){
+    const prev=await partKeys();
+    const bytes=partList.reduce((n,item)=>n+(prev.has(item.key)?item.length:0),0);
+    paintDownload(bytes,waitText);
+    navigator.storage?.persist?.().catch(()=>{});
+    await transfer(task);
+   }
+  }catch{
+   autoContinue=!pausedByUser&&navigator.onLine===false;
+   message=pausedByUser?pendingText:autoContinue?t("نكمل عند عودة الاتصال","Resuming when online","Bağlantı gelince devam edecek"):failed;
+  }finally{
+   job=null;await update(message);
+   if(fullReady()&&activeView==="preferences"&&$("prefsBody").dataset.category==="downloads")guide.feedback("savedAudio","#packStatus");
+   if(autoContinue&&navigator.onLine)startDownload();
+  }
+ }
+ $("voiceSave").onclick=startDownload;
+ $("voicePause").onclick=()=>{
+  if(!job||job.finishing)return;
+  pausedByUser=true;autoContinue=false;$("voicePause").disabled=true;job.stop.abort();
+ };
+ window.addEventListener("online",()=>{if(autoContinue&&!job)startDownload();});
+ window.addEventListener("offline",()=>{if(job?.stop&&!job.finishing)job.stop.abort();});
+ $("voiceFile").onclick=async()=>{
+  if(!fullReady())return;
+  const file=voiceBlob||assemble(Object.fromEntries(await Promise.all(keys.map(async k=>[k,[await packed(k)]]))));
+  download("MarkLearn.zip",file,zipType);
+ };
+ $("voiceDelete").onclick=()=>{$("confirmVoice").hidden=false;$("cancelVoice").focus();};
+ $("cancelVoice").onclick=()=>{$("confirmVoice").hidden=true;$("voiceDelete").focus();};
+ $("removeVoice").onclick=async()=>{
+  if(job||embedded)return;
+  job={finishing:true};autoContinue=false;
+  try{
+   stopSample();guide.close();
+   await transaction("readwrite",store=>store.clear());
+   voiceBlob=null;localCopies.clear();shortCache.clear();
+   if(window.caches){
+    const cache=await caches.open(versionedCache);
+    await cache.delete(fullPath);
+    for(const k of keys)await cache.delete(packFile(k));
+   }
+   job=null;await update();$("voiceSave").focus({preventScroll:true});
+  }catch{job=null;await update(failed);}
+ };
+ $("voiceImport").onchange=async e=>{
+  const file=e.target.files[0];if(!file||job)return;
+  let message="";
+  job={importing:true,finishing:true};paintDownload(0,confirmText);
+  try{
+   if(file.size===spec.size){
+    // Check the exact headers and every audio range without allocating a full-file buffer.
+    const parts={ar:[],en:[],tr:[]};let count=0;
+    for(const item of partList){
+     const start=spec.lang[item.k].offset+item.from;
+     const piece=file.slice(start,start+item.length);
+     const bytes=await piece.arrayBuffer();
+     if(await hash(bytes)!==item.digest)throw Error("invalid");
+     parts[item.k].push(new Blob([bytes]));count+=item.length;progress(count);
+    }
+    await commitFile(assemble(parts));
+   }else{
+    const k=keys.find(k=>bundle[k].bytes===file.size);
+    if(!k)throw Error("invalid");
+    const bytes=await file.arrayBuffer();
+    if(await hash(bytes)!==bundle[k].hash||fullReady())throw Error("invalid");
+    const copy=new Blob([bytes],{type:zipType});
+    await (await caches.open(versionedCache)).put(packFile(k),new Response(copy));
+    localCopies.set(k,copy);
+    message=t("استعدنا لغة واحدة. تابع لحفظ الكل.","Language restored. Continue for all.","Bir dil geri yüklendi.");
+   }
+  }catch(err){message=err.message==="invalid"?t("اختر ملف مارك ليرن المتوافق.","Select the matching MarkLearn file.","Uyumlu MarkLearn dosyasını seç."):failed;}
+  finally{job=null;e.target.value="";await update(message);}
+ };
+
+
  $("appMode").value=state.theme||"auto";
  $("appMode").onchange=e=>{state.theme=e.target.value==="auto"?null:e.target.value;theme();persist();};
  $("autoPlay").onchange=()=>{if($("autoPlay").checked!==window.slidesRunning())$("slidePlay").click();};
@@ -233,62 +599,52 @@ const audioPref="speaker."+lang;
  $("voiceTry").onclick=async()=>{
   guide.close();stopSample();const k=selected,request=sampleId;
   try{
-   const data=await clip(k,"journey1");
+   const src=clip(k,"journey1");const data=src instanceof Blob?src:await src;
    if(request!==sampleId||k!==selected||activeView!=="preferences")return;
    const a=document.createElement("audio");a.controls=true;speakState(a);
    a.src=URL.createObjectURL(data);a.playbackRate=speed;
    $("voiceSample").append(a);await a.play();
-  }catch{status.textContent=t("تحقق من الاتصال أو اضغط تشغيل.","Check the connection or tap Play.","Bağlantıyı kontrol et veya Oynat’a bas.");}
+  }catch{$("sampleNotice").textContent=t("تحقق من الاتصال أو اضغط تشغيل.","Check the connection or tap Play.","Bağlantıyı kontrol et veya Oynat’a bas.");}
  };
- const save=async(k,data)=>{
-  const cache=await window.caches.open(versionedCache);
-  await cache.put(packFile(k),new window.Response(data,{headers:{"Content-Type":"application/zip"}}));
-  await update();
-  // Drop a superseded local pack only after its replacement is saved.
-  const currentURL=new URL(packFile(k),location.href);
-  for(const request of await cache.keys()){
-   const oldURL=new URL("./voice-"+k+".zip",location.href);
-   const savedURL=new URL(request.url);
-   if(savedURL.origin!==currentURL.origin)continue;
-   if((savedURL.pathname===currentURL.pathname||savedURL.pathname===oldURL.pathname)&&request.url!==currentURL.href)await cache.delete(request);
-  }
- };
- $("voiceSave").onclick=async()=>{
-  const k=selected;
-  $("voiceSave").disabled=true;
-  status.textContent=t("جارٍ حفظ الشروح…","Saving…","Kaydediliyor…");
-  try{await save(k,await fetchPack(k));if(k===selected)guide.feedback("savedAudio","#packStatus");}catch{status.textContent=failed;guide.feedback("rateError","#packStatus");}
-  finally{$("voiceSave").disabled=false;}
- };
- $("voiceFile").onclick=async()=>{
-  const k=selected;
-  try{download("MarkLearn-"+k+".zip",await fetchPack(k),"application/zip");}catch{status.textContent=failed;}
- };
- $("voiceDelete").onclick=async()=>{
-  const k=selected;
-  try{stopSample();await (await window.caches.open(versionedCache)).delete(packFile(k));delete loads[k];await update();}catch{status.textContent=failed;}
- };
- $("voiceImport").onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-   if(!Object.values(bundle).some(v=>v.bytes===file.size))throw Error();
-   const data=await file.arrayBuffer();
-   const key=await hash(data);
-   const k=Object.keys(bundle).find(name=>bundle[name].hash===key);
-   if(!k)throw Error();
-   const pack=new Uint8Array(data);
-   $("voiceName").value=k;$("voiceName").onchange({target:$("voiceName")});
-   await save(k,pack);
-  }catch{status.textContent=t("اختر ملف ZIP الذي نزّلته من هذه النسخة دون فك الضغط.","Choose a voice file exported by this version.","Bu sürümden indirdiğin paketi seç.");}
-  e.target.value="";
- };
-
  const guide=window.makeMarkGuide({
   speech,hear,clip,t,pref,remember,stopSample,dispose,lang:()=>selected,rate:()=>speed,listen
  });
  window.addEventListener("pagehide",()=>{guide.close();stopSample();});
 // Keep the selected nav shape on the real tab, including resized & RTL layouts.
  const navigation=document.querySelector("header nav");
+ const brand=document.querySelector(".brand");
+ const brandLabel=document.createElement("span");
+ brandLabel.id="sectionName";brand.lastChild.replaceWith(brandLabel);
+ const homeTitle=t("الرئيسية","Home","Ana sayfa");
+ const homeLink=navigation.querySelector('[href="#home"]');
+ homeLink.innerHTML=`<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></i>${homeTitle}`;
+ const backButton=$("pageBack");
+ const topLeft=document.createElement("div");topLeft.className="sectionHead";
+ brand.before(topLeft);topLeft.append(backButton,brand);
+ const sectionTitles={
+  home:mark,preferences:settings,library:shortLib,journey:t("رحلة تطبيقك","App journey","İlk uygulamam"),
+  publish:t("النشر","Publish","Yayınla"),real:t("النشر الفعلي","Go live","Yayına al"),
+  guide:t("الدليل","Guide","Rehber"),helper:t("اسأل مارك","Ask Mark","Mark’a sor"),
+  ai:t("الذكاء","AI tools","Yapay zekâ"),budget:t("الكلفة","Costs","Bütçe"),platform:t("المنصّات","Platforms","Platformlar"),
+  build:t("اصنع","Build","Oluştur"),install:manage,lab:t("المختبر","Lab","Atölye"),
+  quiz:t("الاختبار","Quiz","Sınav"),edit:t("التعديل","Edit","Düzenle"),branch:t("الفروع","Branches","Dallar"),
+  markdown:t("التنسيق","Formatting","Biçim")
+ };
+ function headerContext(){
+  const label=sectionTitles[activeView]||mark;
+  if(brandLabel.textContent!==label)brandLabel.textContent=label;
+  brand.title=homeTitle;
+  brand.setAttribute("aria-label",label+" · "+homeTitle);
+  const parent=history.state?.mark?.parent?.slice(1).split("/")[0];
+  const title=parent==="settings"?settings:parent&&parent!=="home"?sectionTitles[parent]:null;
+  backButton.title=title?back+" · "+title:back;
+  backButton.setAttribute("aria-label",backButton.title);
+  backButton.hidden=activeView==="home";
+  document.body.classList.toggle("readingPage",activeView!=="home");
+  $("utility").querySelector('a[href="#library"]').hidden=activeView==="library";
+  $("prefs").hidden=activeView==="preferences";
+ }
+
  let lastView="";
  function resizeNav(){
   const a=navigation.querySelector("a[aria-current]");
@@ -352,14 +708,16 @@ const audioPref="speaker."+lang;
  }
 
  window.markRefresh=()=>{
+  headerContext();
+  if(activeView==="preferences")settingsTab();
   motionUpdate();
   stopSample();guide.refresh();
+  if(activeView!=="preferences"||$("prefsBody").dataset.category!=="downloads")$("confirmVoice").hidden=true;
   if(activeView==="preferences"){
    $("autoPlay").checked=window.slidesRunning();$("appMode").value=state.theme||"auto";update();
   }
   window.scheduleSlides?.();
-  $("pageBack").hidden=activeView==="home";
-  $("pinApp").hidden=installed||activeView!=="home";
+  syncInstall();
   for(const a of $("utility").querySelectorAll("a")){
    if(a.hash==="#"+(activeView==="preferences"?"settings":activeView))a.setAttribute("aria-current","page");
    else a.removeAttribute("aria-current");
@@ -368,5 +726,88 @@ const audioPref="speaker."+lang;
   const video=videos.find(v=>v[3]==="#journey/"+window.journey.step());
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
- window.markRefresh();
+ // Keep the change notes available in Device after dismissing the home summary.
+ const release="4.0";
+ const fresh=t("ما الجديد؟","What’s new","Yenilikler");
+ const notes=[
+  ["chat",t("حرّك المشغّل","Move the player","Oynatıcıyı taşı"),t("اسحب وجه مارك لتصغير المشغّل وتحريكه. اضغط السهم لتقرأ معه مجددًا.","Drag Mark to shrink and move the player. Tap the arrow to bring the words back.","Küçültüp taşımak için Mark’ı sürükle. Metni açmak için oka dokun.")],
+  ["download",t("تنزيل واحد","One download","Tek indirme"),t("احفظ اللغات الثلاث من قسم التنزيل. إذا انقطع الاتصال، نكمل من آخر جزء محفوظ.","Save all three languages in Download. Progress resumes at the last saved part.","İndir bölümünden üç dili birlikte kaydet. Bağlantı kesilirse son kayıtlı parçadan devam eder.")],
+  ["phone",t("استمع بطريقتك","Listen your way","Dinleme seçenekleri"),t("من الاستماع اختر إبقاء الشاشة مضاءة أو متابعة الشرح في الخلفية، حسب دعم جهازك.","In Listen, choose screen wake and background audio where supported.","Dinle bölümünde cihazın destekliyorsa ekranı açık tutabilir ve arka planda dinleyebilirsin.")],
+  ["back",t("ارجع إلى درسك","Back to your lesson","Dersine dön"),t("تنقّل من أسفل الهاتف. السهم أعلى الشاشة يعيدك إلى مكانك السابق.","Use the bottom tabs on your phone. The top arrow returns to your last spot.","Telefonda alttaki sekmeleri kullan. Üstteki ok son konumuna döner.")]
+ ];
+ const moreText=t("المشغّل والتنزيل والتنقّل","Player, audio and navigation","Oynatıcı ve gezinme");
+ const okay=t("فهمت","Got it","Anladım");
+ const later=t("لاحقًا","Later","Daha sonra");
+ function releaseCard(target,id){
+  const home=id==="newHome";
+  target.insertAdjacentHTML(home?"afterbegin":"beforeend",`<section id="${id}" class="releaseNote" aria-label="${fresh}" ${home&&pref("release","")===release?"hidden":""}>
+   <div class="releaseSummary">
+    <button type="button" aria-controls="${id}Body" aria-expanded="false"><span>${fresh}</span> <b>${moreText}</b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    ${home?`<button class="hideRelease" title="${okay}" aria-label="${okay}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="m6 6 12 12m0-12L6 18"/></svg></button>`:""}
+   </div>
+   <div class="releaseContents" id="${id}Body" hidden>
+    <div class="releaseLabel">MarkLearn <bdi dir="ltr">${release}</bdi></div>
+    <ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>
+    <div class="buttons"><a class="btn primary" href="#settings/downloads">${icon("download")}${t("تنزيل الصوت","Get audio","Sesleri indir")}</a>${home?`<button class="hideRelease">${okay}</button>`:""}</div>
+   </div></section>`);
+  const section=$(id),toggle=section.querySelector("button"),body=$(id+"Body");
+  toggle.onclick=()=>{
+   body.hidden=!body.hidden;toggle.setAttribute("aria-expanded",String(!body.hidden));
+   if(!body.hidden)enter(body,0,4);
+  };
+  section.querySelectorAll(".hideRelease").forEach(b=>b.onclick=()=>{
+   remember("release",release);section.hidden=true;
+   qHomeFocus();
+  });
+ }
+ function qHomeFocus(){
+  $("home").querySelector(".welcome:not(.slideHidden) h1")?.focus({preventScroll:true});
+ }
+ releaseCard($("home"),"newHome");releaseCard($("deviceSettings"),"newDevice");
+ if(!local&&"serviceWorker" in navigator){
+  const sw=navigator.serviceWorker;
+  const action=t("فتح التحديث","Open update","Güncellemeyi aç");
+  const readyTitle=t("تحديث جديد جاهز","Update ready","Güncelleme hazır");
+  $("utility").insertAdjacentHTML("afterend",`<aside id="releaseReady" role="status" hidden><strong>${readyTitle}</strong><div class="buttons"><button id="releaseApply" class="primary">${action}</button><button id="releaseLater">${later}</button></div></aside>`);
+  $("deviceSettings").insertAdjacentHTML("beforeend",`<button id="releaseCheck">${t("البحث عن تحديث","Check for updates","Güncellemeleri denetle")}</button><span id="releaseResult" class="note" role="status"></span>`);
+  let newer=false,checkTime=Date.now();
+  const revealUpdate=()=>{$("releaseReady").hidden=false;$("releaseCheck").textContent=action;$("releaseResult").textContent=readyTitle;};
+  const query=()=>sw.controller?.postMessage({type:"mark-release"});
+  sw.addEventListener("message",e=>{
+   if(e.source!==sw.controller||e.data?.type!=="mark-release"||!e.data.version||e.data.version===release)return;
+   newer=true;revealUpdate();
+  });
+  sw.addEventListener("controllerchange",query);
+  query();
+  const apply=()=>{
+   if(job||document.querySelector("#spoken audio,#voiceSample audio")?.paused===false){
+    $("releaseReady").querySelector("strong").textContent=t("أوقف الصوت والتنزيل مؤقتًا قبل التحديث.","Pause audio and downloads before updating.","Güncellemeden önce sesi ve indirmeyi duraklat.");
+    $("releaseReady").hidden=false;return;
+   }
+   location.reload();
+  };
+  $("releaseApply").onclick=apply;
+  $("releaseLater").onclick=()=>{$("releaseReady").hidden=true;};
+  $("releaseCheck").onclick=async()=>{
+   if(newer){apply();return;}
+   const result=$("releaseResult");
+   $("releaseCheck").disabled=true;result.textContent=t("أتحقّق…","Checking…","Kontrol ediliyor…");
+   try{
+    const reg=await sw.getRegistration();
+    if(!reg||!navigator.onLine)throw Error();
+    await reg.update();
+    if(!newer)result.textContent=reg.installing||reg.waiting?t("يجري تحضير التحديث…","Preparing update…","Güncelleme hazırlanıyor…"):t("لديك آخر إصدار.","You’re up to date.","Sürümün güncel.");
+    query();
+   }catch{result.textContent=t("تعذّر التحقّق. جرّب عند الاتصال.","Couldn’t check. Try again online.","Kontrol edilemedi. Bağlanınca tekrar dene.");}
+   finally{$("releaseCheck").disabled=false;}
+  };
+  document.addEventListener("visibilitychange",()=>{
+   if(!document.hidden&&navigator.onLine&&!newer&&Date.now()-checkTime>3600000){
+    checkTime=Date.now();sw.getRegistration().then(r=>r?.update()).catch(()=>{});
+   }
+  });
+ }
+
+
+ update();window.markRefresh();
 })();

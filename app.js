@@ -172,16 +172,24 @@ const lessonSymbols={publish:"rocket",edit:"edit",markdown:"markdown",branch:"br
 const stepsIcons=["folder","up","save","settings","branch","search","link","compass","award"];
 const siteURL="https://waelsefo360-ai.github.io/start-here-ar/";
 const positions=new Map();
+let returning=false,backTimeout=0;
 function record(hash,replace=false){
  const current=history.state?.mark;
  const parent=location.hash||"#home";
  const next=replace?current:{parent,depth:(current?.depth||0)+1};
  if(hash===parent&&!replace)return;
- try {history[replace?"replaceState":"pushState"]({mark:next},"",hash);}
+ try {
+  if(!replace)history.replaceState({...history.state,mark:{...current,y:window.scrollY}},"",location.href);
+  history[replace?"replaceState":"pushState"]({mark:next},"",hash);}
  catch{location.hash=hash;}
 }
 function goBack(){
- if(history.state?.mark?.depth){history.back();return;}
+ if(returning)return;
+ if(history.state?.mark?.depth){
+  returning=true;clearTimeout(backTimeout);backTimeout=setTimeout(()=>{returning=false;},650);
+  history.back();return;
+ }
+ if(activeView==="preferences"&&location.hash.startsWith("#settings/")){record("#settings",true);route();return;}
  if(activeView==="journey"&&window.journey?.step?.()>1){record("#journey/"+(window.journey.step()-1),true);route();return;}
  if(activeView==="publish"&&training.at>0){record("#publish/"+training.at,true);route();return;}
  record("#home",true);route();
@@ -236,14 +244,17 @@ function clearReset(){
  $("resetInline").hidden=true;
  $("reset").setAttribute("aria-expanded","false");
 }
-function route(){
+function route(event){
+ returning=false;clearTimeout(backTimeout);
  const hash=location.hash.slice(1);
  
  const deep=/^publish\/([1-8])$/.exec(hash);
  const part=/^(ai)\/(chatgpt|claude|codex)$/.exec(hash)||/^(platform)\/(web|android|ios|desktop)$/.exec(hash);
  const trip=/^journey\/([1-8])$/.exec(hash);
  const finished=hash==="publish/done";
- const id=hash==="settings"?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
+ const prefPath=/^settings(?:\/(?:audio|downloads|appearance|motion|device))?$/.test(hash);
+ if(prefPath)positions.delete("preferences");
+ const id=prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
  if(activeView && activeView!==id)positions.set(activeView,window.scrollY);
  if(activeView!==id)document.querySelectorAll(".shareResult").forEach(el=>el.replaceChildren());
  if(id==="helper"&&activeView!=="helper"){
@@ -301,7 +312,8 @@ function route(){
  const title=$(id).querySelector(".welcome:not(.slideHidden) h1")||$(id).querySelector("h1");
  if(id!=="home"&&!title.hasAttribute("tabindex"))title.tabIndex=-1;
  document.title=title.textContent.trim()+" • مارك ليرن";
- window.scrollTo(0,id==="helper"?0:positions.get(id)||0);
+ const previousY=event?.type==="hashchange"?history.state?.mark?.y:null;
+ window.scrollTo(0,Number.isFinite(previousY)?previousY:id==="helper"?0:positions.get(id)||0);
  title.focus({preventScroll:true});
 }
 // Keep hash links shareable while swapping sections without a page reload.
@@ -325,7 +337,10 @@ document.addEventListener("click",e=>{
  e.preventDefault();
  if(link.matches("#returnTo,.coach-return")&&history.state?.mark?.parent?.split("/")[0]==="#"+helperFrom){goBack();return;}
  if(link.matches(".brand,nav a[href='#home']"))positions.delete("home");
- if(link.hash==="#"+activeView||link.hash==="#settings"&&activeView==="preferences"){
+ if(link.matches("header nav a")&&link.hash==="#"+activeView&&location.hash!==link.hash){
+  navigate(link.hash);return;
+ }
+ if(link.hash==="#"+activeView||link.hash==="#settings"&&location.hash==="#settings"){
   window.scrollTo({top:0,behavior:reduceMotion.matches?"auto":"smooth"});
   return;
  }

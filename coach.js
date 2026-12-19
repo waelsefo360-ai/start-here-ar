@@ -1,22 +1,9 @@
 (() => {
   "use strict";
   const panel = $("helper"), response = $("response"), field = $("question");
-  const bot = `<svg class="markFace coach-bot" viewBox="60 -70 480 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <g transform="translate(174 147.84)">
-      <path d="M -29 -70 Q 0 -80 29 -70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-      <ellipse rx="34" ry="50" fill="currentColor"/>
-      <ellipse cx="-10" cy="-18" rx="10" ry="13" fill="var(--shine,#fff)"/>
-      <circle cx="13" cy="19" r="4" fill="var(--shine,#fff)"/>
-    </g>
-  <g transform="translate(426 147.84)">
-      <path d="M -29 -70 Q 0 -80 29 -70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-      <ellipse rx="34" ry="50" fill="currentColor"/>
-      <ellipse cx="-10" cy="-18" rx="10" ry="13" fill="var(--shine,#fff)"/>
-      <circle cx="13" cy="19" r="4" fill="var(--shine,#fff)"/>
-    </g>
-  <path d="M 274 252.72 Q 300 273.72 326 252.72" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-</svg>`;
-  $("helperTitle").querySelector("i").outerHTML=bot;
+  const bot = document.querySelector(".brand .markFace").cloneNode(true);
+  bot.classList.add("coach-bot");
+  $("helperTitle").querySelector("i").replaceWith(bot);
   $("ask").querySelector("i").outerHTML=icon("chat");
   $("ask").setAttribute("aria-label", "اسأل مارك");
   panel.querySelector("p").textContent = "أقترح إجابات من دروسك على هذا الجهاز. لا أرسل سؤالك ولا أدخل حسابك.";

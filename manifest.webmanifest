@@ -6,6 +6,7 @@
   "dir":"rtl",
   "start_url":"./",
   "scope":"./",
+  "related_applications":[{"platform":"webapp","url":"https://waelsefo360-ai.github.io/start-here-ar/manifest.webmanifest"}],
   "display":"standalone",
   "theme_color":"#1c315f",
   "background_color":"#f4f6fc",

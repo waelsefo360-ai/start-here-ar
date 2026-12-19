@@ -14,6 +14,9 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   done:t("خلص الشرح","All done","Tamamlandı"),try:t("دورك تجرّب","Your turn","Sıra sende"),
   blocked:t("اضغط تشغيل","Tap Play","Oynat’a dokun"),
   failed:t("تحقّق من الاتصال ثم اضغط تشغيل","Check your connection and press Play","Bağlantını kontrol edip Oynat’a bas"),
+  drag:t("اسحب وجه مارك لتحريك المشغّل أو اضغط لتصغيره","Drag Mark to move the player, or tap to minimize","Taşımak için Mark’ı sürükle, küçültmek için dokun"),
+  raise:t("انقل المشغّل للأعلى أو اسحبه","Move player up or drag","Oynatıcıyı yukarı taşı veya sürükle"),
+  lower:t("انقل المشغّل للأسفل أو اسحبه","Move player down or drag","Oynatıcıyı aşağı taşı veya sürükle"),
   compact:t("تصغير المشغّل","Minimize player","Oynatıcıyı küçült"),expand:t("تكبير المشغّل","Expand player","Oynatıcıyı genişlet"),
   unsupported:t("تعذّر تشغيل الصوت في هذا المتصفح. جرّب متصفحًا آخر.","Audio unavailable. Try another browser.","Ses çalınamadı. Başka bir tarayıcı deneyin."),
   mode:t("وضع الاستماع","Listening mode","Dinleme modu"),
@@ -32,9 +35,12 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   ["followRead",t("تتبّع الشرح على الصفحة","Follow the explanation on screen","Anlatımı ekranda takip et")],
   ["autoParts",t("تشغيل المقاطع تباعًا","Play parts in order","Bölümleri sırayla oynat")],
   ["autoReact",t("شرح النتائج والتنقّل بالصوت","Narrate answers and navigation","Yanıtları ve geçişleri seslendir")],
+  ["keepScreen",t("إبقاء الشاشة مضاءة أثناء الشرح","Keep screen on while listening","Dinlerken ekran açık kalsın")],
+  ["backgroundPlay",t("متابعة الصوت في الخلفية","Keep playing in the background","Arka planda oynat")],
   ["textCue",t("تمييز الكلمات المسموعة","Highlight spoken words","Sözcükleri vurgula")]
  ];
  $("readerPrefs").innerHTML=`<h3>${label.mode}</h3>${options.map(([key,text])=>`<label class="autoSetting"><input id="${key}" type="checkbox">${text}</label>`).join("")}<p class="note">${t("شغّل «اسمع مارك» مرة واحدة. يتوقّف عند دورك، ويتابع بعد اختيارك. مرّر بيدك لتستوقف حركة الصفحة.","Start Listen once. I’ll wait for your answer, then continue. Scroll by hand to take over.","Dinle’ye bir kez dokun. Yanıtını bekler, ardından devam ederim. Elle kaydırınca sayfa takibi durur.")}</p>`;
+ $("readerPrefs").insertAdjacentHTML("beforeend",'<p id="screenNote" class="note" role="status"></p>');
  const on=id=>$(id).checked;
  for(const [id] of options){
   $(id).checked=pref(id,"on")==="on";
@@ -49,7 +55,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  speech.setAttribute("role","region");
  speech.setAttribute("aria-label",label.name);
  speech.innerHTML=`<div class="mrBody">
- <div class="mrBar"><div class="mrIdentity">${q(".brand svg").outerHTML}<b>${label.mark}</b><bdi id="mr-count" dir="ltr"></bdi></div>
+ <div class="mrBar"><div class="mrIdentity"><button type="button" id="mr-move"><i aria-hidden="true"></i>${q(".brand svg").outerHTML}</button><b>${label.mark}</b><bdi id="mr-count" dir="ltr"></bdi></div>
  <span role="status" id="mr-state"></span><button type="button" id="mr-follow">${svg("follow")}<span>${label.follow}</span></button>${button("compact")}${button("close")}</div>
  <p id="mr-words"></p>
  <div class="mrBottom"><div class="mrActions" dir="ltr">${button("prev")}${button("play")}${button("next")}</div>
@@ -63,37 +69,128 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  const langCode=()=>lang()==="ar"?"rtl":"ltr";
  let enabled=false,manualPause=false,following=false,revision=0,session=[],index=0,audio=null,activeNode=null;
  let timer=0,viewTask=0,serial=0,highlight=-1,words=[],timings=[],sentences=[],readView="",scrollDelay=0;
- let lastTouch=0,folded=false,editing=false;
+ let lastTouch=0,firstX=0,folded=false,editing=false,touching=false;
+ let scrollFrame=0,measureFrame=0,layoutFrame=0,settle=0,room=-1;
+ let lineNodes=null,lines=[],lineHeight=0,lineTop=0,visibleRows=2,lastClock="",lastPosition=-1;
+ const raf=fn=>window.requestAnimationFrame(fn);
+ const cancel=id=>window.cancelAnimationFrame(id);
  const fold=$("mr-compact");
  const keyboardInput=el=>el?.matches?.("textarea:not([readonly]),[contenteditable=true],input:not([type=range],[type=checkbox],[type=radio],[type=file],[readonly])");
  function mini(){
-  const collapsed=folded||editing;
+  const collapsed=folded||editing;document.body.classList.toggle("typingMark",editing);
   speech.classList.toggle("mrMini",collapsed);
   const title=collapsed?"expand":"compact";
   fold.title=label[title];fold.setAttribute("aria-label",label[title]);
   fold.setAttribute("aria-expanded",String(!collapsed));fold.innerHTML=svg(title);
   speech.style.setProperty("--keyboard",Math.max(0,editing&&window.visualViewport?window.innerHeight-window.visualViewport.height-window.visualViewport.offsetTop:0)+"px");
-  if(enabled)frame();
+  if(enabled){reposition();frame();layoutWords();}
  }
- fold.onclick=()=>{folded=!speech.classList.contains("mrMini");editing=false;mini();};
+ // Relative to the free viewport so rotations and browser bars stay safe.
+ const grip=$("mr-move");
+ let drag=null,offsetX=0,offsetY=0,placeX=.5,placeY=0,motion=null,dragFrame=0,ignoreClick=false;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ function bounds(){
+  const r=speech.getBoundingClientRect();
+  return {span:Math.max(0,window.innerWidth-r.width-16),rise:Math.max(0,r.top-offsetY-q("header").getBoundingClientRect().bottom-8)};
+ }
+ const translate=(x,y)=>"translate3d("+x+"px,"+y+"px,0)";
+ function place(limit){
+  offsetX=limit?Math.round((placeX-.5)*limit.span):0;
+  offsetY=limit?-Math.round(placeY*limit.rise):0;
+  speech.style.transform=offsetX||offsetY?translate(offsetX,offsetY):"";
+ }
+ function reposition(){
+  if(!enabled||drag?.moving)return;
+  motion?.cancel();place(folded&&!editing?bounds():null);
+  grip.title=!folded?label.drag:placeY>.5?label.lower:label.raise;
+  grip.setAttribute("aria-label",grip.title);
+ }
+ function easeIn(before){
+  if(!enabled||calm()||!speech.animate)return;
+  const after=speech.getBoundingClientRect();
+  const dx=before?before.left+before.width/2-after.left-after.width/2:0;
+  const dy=before?Math.max(q("header").getBoundingClientRect().bottom+6-after.top,before.bottom-after.bottom):Math.min(window.innerHeight-after.bottom,10);
+  motion=speech.animate([
+   {transform:translate(offsetX+dx,offsetY+dy)},
+   {transform:translate(offsetX,offsetY)}
+  ],{duration:Math.abs(dy)>120?240:165,easing:"cubic-bezier(.2,.76,.23,1)"});
+ }
+ function foldPlayer(){
+  if(drag?.moving)return;
+  const before=speech.getBoundingClientRect();
+  folded=!speech.classList.contains("mrMini");editing=false;mini();easeIn(before);
+  clearTimeout(settle);settle=setTimeout(()=>{if(enabled)reveal();},260);
+ }
+ fold.onclick=foldPlayer;
+ grip.onclick=e=>{
+  if(ignoreClick&&e.detail){ignoreClick=false;return;}
+  if(!folded){foldPlayer();return;}
+  const before=speech.getBoundingClientRect();
+  placeY=placeY>.5?0:1;placeX=.5;reposition();easeIn(before);
+ };
+ // Dragging only the portrait leaves caption seeking, buttons and scrubber alone.
+ grip.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||editing||drag)return;
+  motion?.cancel();ignoreClick=false;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moving:false};
+  grip.setPointerCapture(e.pointerId);
+ };
+ grip.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moving){
+   if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+   stopScroll();ignoreClick=true;
+   if(!folded){folded=true;mini();}
+   drag.moving=true;drag.limit=bounds();
+   const r=grip.getBoundingClientRect();
+   drag.centerX=r.left+r.width/2-offsetX;drag.centerY=r.top+r.height/2-offsetY;
+   speech.classList.add("mrDragging");
+  }
+  const limits=drag.limit;
+  placeX=limits.span?clamp(.5+(e.clientX-drag.centerX)/limits.span):.5;
+  placeY=limits.rise?clamp((drag.centerY-e.clientY)/limits.rise):0;
+  if(!dragFrame)dragFrame=raf(()=>{dragFrame=0;if(drag?.moving)place(limits);});
+ };
+ function drop(e){
+  if(!drag||(e&&e.pointerId!==drag.id))return;
+  const moved=drag.moving;
+  drag=null;cancel(dragFrame);dragFrame=0;
+  speech.classList.remove("mrDragging");
+  if(moved)reposition();
+ }
+ grip.onlostpointercapture=grip.onpointerup=grip.onpointercancel=drop;
+
+
  function screenChange(){
   if(!enabled)return;
   const input=document.activeElement;
   const typing=!!keyboardInput(input)&&(window.innerWidth<760||window.innerHeight<560);
+  if(typing)stopScroll();
   if(editing!==typing||typing){editing=typing;mini();}
-  if(!typing||!following||!input.closest(".view"))return;
-  const rect=input.getBoundingClientRect(),bottom=speech.getBoundingClientRect().top-8;
-  if(rect.bottom>bottom&&rect.top>q("header").offsetHeight)window.scrollBy({top:Math.min(rect.bottom-bottom,rect.top-q("header").offsetHeight-6),behavior:"instant"});
+  clearTimeout(settle);
+  settle=setTimeout(()=>{
+   if(!enabled)return;
+   reposition();layoutWords();frame();
+   if(!typing){reveal();return;}
+   if(!following||touching||document.activeElement!==input||!input.closest(".view"))return;
+   const rect=input.getBoundingClientRect(),bottom=speech.getBoundingClientRect().top-8;
+   const difference=Math.min(rect.bottom-bottom,rect.top-q("header").offsetHeight-6);
+   if(difference>3)movePage(difference);
+  },145);
  }
- document.addEventListener("focusin",screenChange);
- document.addEventListener("focusout",()=>{if(editing)window.requestAnimationFrame(screenChange);});
+ document.addEventListener("focusin",e=>{if(keyboardInput(e.target)||editing)screenChange();});
+ document.addEventListener("focusout",()=>{if(editing)raf(screenChange);});
  window.visualViewport?.addEventListener("resize",screenChange);
  window.addEventListener("resize",screenChange);
  const frame=()=>{
   const h=speech.hidden?0:Math.ceil(speech.getBoundingClientRect().height)+18;
-  document.documentElement.style.setProperty("--mark-room",h+"px");
+  if(h!==room){room=h;document.documentElement.style.setProperty("--mark-room",h+"px");}
  };
- if(window.ResizeObserver)new window.ResizeObserver(frame).observe(speech);
+ if(window.ResizeObserver){
+  new window.ResizeObserver(frame).observe(speech);
+  new window.ResizeObserver(()=>{if(enabled)layoutWords();}).observe(caption);
+ }
+ document.fonts?.ready.then(()=>{if(enabled)layoutWords()});
  const entry=(id,el,parts=[])=>({id,el,parts});
  const activeTool=()=>q("[data-tool][aria-pressed=true]")?.dataset.tool||"chatgpt";
  const toolKey=()=>({chatgpt:"aiChatgpt",codex:"aiCodex",claude:"aiClaude"})[activeTool()];
@@ -166,8 +263,13 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    case "helper":return $("question").value.trim()?[helperEntry()]:[E("helper","#question"),helperEntry()];
    case "guide":return [E("guide","#search"),...terms()];
    case "library":return [E("library",".libTools"),E("libFind","#libQuery"),...libEntries(),...($("libMore").hidden?[]:[E("libMoreCue","#libMore")]),E("videoShelf",".videoShelf h2"),E("sources",".videoShelf .sourceStrip")];
-   case "install":return [E("install","#install h1"),...all("#install details[open]").map(el=>E("device"+el.dataset.device,el))];
-   case "preferences":return [E("preferences","#voiceName"),E("followHelp","#readerPrefs"),E("saveAudio","#packStatus"),E("audioBackup",".prefGroup details"),E("uiTheme","#languagesPanel"),E("uiMotion","#calmMode"),E("uiPrivacy","#deviceSettings")];
+   case "install":return $("install").dataset.ready==="yes"?[E("uiPrivacy","#install h1")]:[E("install","#install h1"),...all("#install details[open]").map(el=>E("device"+el.dataset.device,el))];
+   case "preferences":return ({
+    downloads:[E("saveAudio","#packStatus"),E("audioBackup","#voiceBackup")],
+    appearance:[E("uiTheme","#languagesPanel")],
+    motion:[E("uiMotion","#calmMode")],
+    device:[E("uiPrivacy","#deviceSettings")]
+   })[$("prefsBody").dataset.category]||[E("preferences","#voiceName"),E("followHelp","#readerPrefs")];
    case "build":return [E("build","#botName"),E("mkTeach","#teachBot"),E("mkTest","#probeForm"),E("mkDownload","#downloadBot")];
    case "budget":return [E("budget","#costs h2"),E("costSetup",".cost-options h2"),E("costStores","#cost-play"),E("costTools","#cost-plus"),...($("cost-usage").hidden?[]:[E("costUsage","#cost-usage")]),E("costQuotes","#cost-build"),E("costSales","#cost-sell"),E("costYear",".cost-total"),...price(),...($("cost-revenue").hidden?[]:[E("costResult","#cost-revenue")])];
    default:return [E("home","#utility")];
@@ -194,59 +296,94 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   speed.selectedIndex=(speed.selectedIndex+1)%speed.options.length;
   speed.dispatchEvent(new window.Event("change",{bubbles:true}));
  };
+ function stopScroll(){
+  cancel(scrollFrame);cancel(measureFrame);scrollFrame=measureFrame=0;
+ }
  function setFollow(value){
   following=value;followButton.setAttribute("aria-pressed",String(value));
-  followButton.title=label.following;
-  followButton.setAttribute("aria-label",label.following);
-  if(value&&enabled)reveal();
+  followButton.title=value?label.following:label.follow;
+  followButton.setAttribute("aria-label",followButton.title);
+  if(value&&enabled)reveal();else stopScroll();
+ }
+ // One cancellable move per change of cue. Touch takes priority, even before the finger moves.
+ function movePage(distance){
+  stopScroll();
+  const from=window.scrollY;
+  const limit=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const to=Math.min(limit,Math.max(0,from+distance));
+  const delta=to-from;
+  if(Math.abs(delta)<4)return;
+  if(calm()){window.scrollTo(0,to);return;}
+  const duration=Math.min(540,210+Math.sqrt(Math.abs(delta))*9);
+  let startTime;
+  function step(ts){
+   if(!enabled||!following||touching||document.hidden||manualPause)return;
+   startTime??=ts;
+   const u=Math.min(1,(ts-startTime)/duration);
+   window.scrollTo(0,from+delta*u*u*(3-2*u));
+   scrollFrame=u<1?raf(step):0;
+  }
+  scrollFrame=raf(step);
  }
  function reveal(){
-  if(!following||!activeNode?.isConnected||document.hidden||manualPause)return;
-  if(keyboardInput(document.activeElement))return;
-  const r=activeNode.getBoundingClientRect();
-  const top=q("header").getBoundingClientRect().height+14;
-  const end=speech.getBoundingClientRect().top-14;
-  if(end<=top)return;
-  const behavior=calm()?"instant":"smooth";
-  if(activeNode.matches("#test h2,#test .option")){
-   const group=$("test").getBoundingClientRect();
-   if(group.height<=end-top){
-    if(group.top<top||group.bottom>end)window.scrollBy({top:group.top-top-4,behavior});
-    return;
+  if(measureFrame||!enabled||!following||touching||manualPause)return;
+  measureFrame=raf(()=>{
+   measureFrame=0;
+   if(!enabled||!following||!activeNode?.isConnected||document.hidden||manualPause||touching||keyboardInput(document.activeElement))return;
+   let top=q("header").getBoundingClientRect().bottom+15;
+   const dock=speech.getBoundingClientRect();
+   let end=dock.top-16;
+   if(folded&&placeY>.5){
+    top=dock.bottom+12;
+    const nav=q("header nav").getBoundingClientRect();
+    end=(nav.top>window.innerHeight/2?nav.top:window.innerHeight)-14;
    }
-  }
-  if(r.top<top||r.bottom>end){
-   const offset=r.top-top-Math.max(0,(end-top-r.height)*.35);
-   if(Math.abs(offset)>5)window.scrollBy({top:offset,behavior});
-  }
-  if(r.left<0||r.right>document.documentElement.clientWidth)activeNode.scrollIntoView({inline:"center",block:"nearest",behavior});
+   if(end<=top)return;
+   let r=activeNode.getBoundingClientRect();
+   if(activeNode.matches("#test h2,#test .option")){
+    const group=$("test").getBoundingClientRect();
+    if(group.height<=end-top)r=group;
+   }
+   // Leave an already readable target still. Oversized cards align to their first line.
+   if(r.top<top-4||r.bottom>end+4){
+    const room=end-top-r.height;
+    if(room>=0||Math.abs(r.top-top)>8)movePage(r.top-top-Math.max(0,room*.32));
+   }
+   const rail=activeNode.closest(".workshops");
+   if(rail&&rail.scrollWidth>rail.clientWidth){
+    const rect=rail.getBoundingClientRect();
+    if(r.left<rect.left-3||r.right>rect.right+3)rail.scrollBy({left:(r.left+r.right-rect.left-rect.right)/2,behavior:calm()?"auto":"smooth"});
+   }
+  });
  }
  function light(ref){
   const el=typeof ref==="string"?q(ref):ref;
   if(el===activeNode||!el?.isConnected||!el.getClientRects().length)return;
   activeNode?.classList.remove("mrCurrent");
-  activeNode=el;el.classList.add("mrCurrent");
+  stopScroll();activeNode=el;el.classList.add("mrCurrent");
   reveal();
  }
  function detach(){
-  clearTimeout(timer);
+  stopScroll();cancel(layoutFrame);clearTimeout(timer);
   if(audio){
    const a=audio;audio=null;
    a.onplaying=a.ontimeupdate=a.onpause=a.onseeked=a.onratechange=a.onended=a.onerror=null;
-   dispose(a);a.remove();
+   quiet(a);dispose(a);a.remove();
   }
   document.body.classList.remove("isVoicing");
   activeNode?.classList.remove("mrCurrent");activeNode=null;
  }
  function close(){
-  revision++;serial++;clearTimeout(viewTask);clearTimeout(scrollDelay);
+  revision++;serial++;clearTimeout(settle);clearTimeout(viewTask);clearTimeout(scrollDelay);
+  if(enabled)mediaControls(false);
+  drop();motion?.cancel();motion=null;placeX=.5;placeY=0;
   detach();enabled=false;manualPause=false;folded=false;editing=false;speech.hidden=true;session=[];
   hear.setAttribute("aria-expanded","false");hear.lastElementChild.textContent=listen;
-  document.body.classList.remove(enabledClass);
-  caption.replaceChildren();frame();window.scheduleSlides?.();
+  document.body.classList.remove(enabledClass,"typingMark");
+  lineNodes=null;words=[];lines=[];caption.replaceChildren();frame();window.scheduleSlides?.();
  }
  function pause(){
-  manualPause=true;audio?.pause();setPlay("play");status.textContent=label.pause;
+  stopScroll();manualPause=true;audio?.pause();setPlay("play");status.textContent=label.pause;
   clearTimeout(timer);
  }
  function showText(text){
@@ -262,18 +399,44 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    if(/[.!?؟…]["”’»]?$/.test(part))s++;
    return node;
   });
-  caption.append(fragment);caption.scrollTop=0;highlight=-1;
+  lineNodes=document.createElement("bdi");lineNodes.className="mrLines";lineNodes.dir=langCode();
+  lineNodes.append(fragment);caption.append(lineNodes);
+  highlight=-1;lineTop=0;lines=[];lastPosition=-1;lastClock="";layoutWords();
+ }
+ // Read word positions once per layout. Only the transcript strip moves, a single row at a time.
+ function layoutWords(){
+  cancel(layoutFrame);
+  layoutFrame=raf(()=>{
+   if(!enabled||!lineNodes||!caption.clientHeight)return;
+   lineHeight=parseFloat(getComputedStyle(lineNodes).lineHeight);
+   if(!lineHeight)return;
+   visibleRows=Math.max(1,Math.round(caption.clientHeight/lineHeight));
+   lines=words.map(el=>Math.round(el.offsetTop/lineHeight));
+   paintLine(Math.max(0,highlight),true);
+  });
+ }
+ function paintLine(at,instant=false){
+  if(!lineNodes||!Number.isFinite(lines[at]))return;
+  const desired=Math.max(0,lines[at]-visibleRows+1);
+  if(!instant&&desired===lineTop)return;
+  const y=desired*lineHeight;
+  const snap=instant||calm()||Math.abs(lineTop-desired)>1||audio?.seeking;
+  lineTop=desired;
+  // Native scroll for reduced motion, including styles that disable transforms.
+  if(calm()){
+   lineNodes.style.transition="none";lineNodes.style.transform="none";caption.scrollTop=y;
+  }else{
+   if(caption.scrollTop)caption.scrollTop=0;
+   lineNodes.style.transition=snap?"none":"transform 215ms cubic-bezier(.18,.65,.3,1)";
+   lineNodes.style.transform="translate3d(0,"+(-y)+"px,0)";
+  }
  }
  function paintWord(at){
   if(at===highlight||!words[at])return;
   if(words[highlight])words[highlight].classList.remove("mrActive");
   highlight=at;
-  const word=words[at];
-  word.classList.add("mrActive");
-  const h=caption.clientHeight;
-  if(word.offsetTop-caption.scrollTop<0||word.offsetTop+word.offsetHeight-caption.scrollTop>h){
-   caption.scrollTop=Math.max(0,word.offsetTop);
-  }
+  words[at].classList.add("mrActive");
+  paintLine(at);
   const cue=session[index];
   if(!cue)return;
   if(cue.parts.length){
@@ -287,9 +450,13 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(!audio||!Number.isFinite(audio.duration)||!audio.duration||document.hidden)return;
   const now=audio.currentTime*1000;
   const progress=Math.round(now/audio.duration);
-  bar.value=progress;bar.style.setProperty("--position",(progress/10)+"%");
-  $("mr-time").textContent=clock(now/1000);
-  bar.setAttribute("aria-valuetext",clock(now/1000)+" / "+clock(audio.duration));
+  if(progress!==lastPosition){
+   lastPosition=progress;bar.value=progress;bar.style.setProperty("--position",(progress/10)+"%");speech.style.setProperty("--elapsed",progress/1000);
+  }
+  const stamp=clock(now/1000);
+  if(lastClock!==stamp){
+   lastClock=stamp;$("mr-time").textContent=stamp;bar.setAttribute("aria-valuetext",stamp+" / "+clock(audio.duration));
+  }
   let at=0;
   if(timings.length){
    while(at+1<timings.length&&timings[at+1]<=now+38)at++;
@@ -298,13 +465,14 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(!audio.paused&&timings[at+1])timer=setTimeout(tick,Math.max(25,(timings[at+1]-now-32)/audio.playbackRate));
  }
  function fail(message=label.failed){
-  clearTimeout(timer);setPlay("play");status.textContent=message;
+  stopScroll();clearTimeout(timer);setPlay("play");status.textContent=message;
   speech.classList.add("mrError");
   document.body.classList.remove("isVoicing");
  }
  function requestPlay(a){
   manualPause=false;
   const run=revision;
+  if(a.ended)a.currentTime=0;
   a.play().catch(error=>{
    if(run!==revision||a!==audio||manualPause)return;
    if(error.name==="NotSupportedError"||a.error?.code===4){fail(label.unsupported);return;}
@@ -323,21 +491,21 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   $("mr-next").disabled=n+1>=session.length;
   $("mr-count").textContent=(n+1)+" / "+session.length;
   status.textContent=label.load;setPlay(manualPause?"play":"pause");
-  bar.value=0;bar.disabled=true;bar.style.setProperty("--position","0%");$("mr-time").textContent="0:00";
+  bar.value=0;bar.disabled=true;bar.style.setProperty("--position","0%");speech.style.setProperty("--elapsed",0);$("mr-time").textContent="0:00";
   if(!text){fail();return;}
   timings=pack.index[item.id][3];
   showText(text);frame();light(item.el);
-  const prevFocus=activeNode;
-  window.requestAnimationFrame(()=>{if(run===revision&&prevFocus===activeNode)reveal();});
+
   try{
-   const blob=await (item.pending||clip(loc,item.id));
+   const candidate=item.pending||clip(loc,item.id);
+   const blob=candidate instanceof Blob?candidate:await candidate;
    item.pending=null;
    if(run===revision){
     // Keep only one small clip ahead. Reuse it if the next button is pressed.
     const next=session[n+1];
     const sequential=on("autoParts")||/^(pricePoint|digit\d)$/.test(next?.id);
     if(next&&sequential&&!next.pending&&!navigator.connection?.saveData&&(!navigator.connection?.effectiveType?.includes("2g"))){
-     next.pending=clip(loc,next.id).catch(()=>{next.pending=null;return null;});
+     next.pending=Promise.resolve(clip(loc,next.id)).catch(()=>{next.pending=null;return null;});
     }
    }
    if(run!==revision||!enabled||loc!==lang())return;
@@ -349,12 +517,12 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    speech.append(node);
    node.onplaying=()=>{
     if(node!==audio||run!==revision)return;
-    document.body.classList.add("isVoicing");setPlay("pause");
+    document.body.classList.add("isVoicing");setPlay("pause");playback("playing");mediaTitle();
     status.textContent="";bar.disabled=false;tick();
    };
    node.onpause=()=>{
-    if(node!==audio)return;
-    document.body.classList.remove("isVoicing");clearTimeout(timer);
+    if(node!==audio||run!==revision||!node.paused)return;
+    playback("paused");document.body.classList.remove("isVoicing");clearTimeout(timer);
     setPlay("play");
    };
    node.onerror=()=>{if(run===revision)fail([3,4].includes(node.error?.code)?label.unsupported:label.failed);};
@@ -364,7 +532,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
     document.body.classList.remove("isVoicing");
     tick();
     const pricePart=/^(?:priceDigits|digit\d|pricePoint)$/.test(item.id)&&/^(?:digit\d|pricePoint)$/.test(session[n+1]?.id);
-    if(n+1<session.length&&(on("autoParts")||pricePart)&&!manualPause&&!document.hidden){
+    if(n+1<session.length&&(on("autoParts")||pricePart)&&!manualPause&&(!document.hidden||on("backgroundPlay"))){
      start(n+1);
     }else{
      setPlay("restart");
@@ -377,18 +545,110 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  const player=document.createElement("audio");
  player.preload="auto";player.hidden=true;player.setAttribute("playsinline","");
  // Keep one media element across actions, particularly on touch browsers.
+ // Keep the display awake only for audible playback in a visible document.
+ const screenNote=$("screenNote"),canWake=!!navigator.wakeLock?.request;
+ let lock=null,acquiring=false,sounding=null,denied=false;
+ const screenNeeded=()=>on("keepScreen")&&!document.hidden&&sounding?.isConnected&&!sounding.paused&&!sounding.ended;
+ function screenStatus(){
+  const value=!on("keepScreen")?"off":!canWake?"unsupported":lock?"active":denied?"denied":"idle";
+  screenNote.dataset.state=value;
+  screenNote.textContent=({
+   off:t("ستتبع الشاشة إعدادات جهازك.","Your device controls screen timeout.","Ekran süresini cihazın belirler."),
+   unsupported:t("متصفحك لا يدعم إبقاء الشاشة مضاءة.","This browser cannot keep the display on.","Bu tarayıcı ekranı açık tutamıyor."),
+   active:t("الشاشة مضاءة حتى يتوقف الصوت.","The display stays on during playback.","Ses çalarken ekran açık kalır."),
+   denied:t("لم يسمح الجهاز بإبقاء الشاشة مضاءة. تحقّق من توفير الطاقة.","The device declined. Check battery saver.","Cihaz izin vermedi. Pil tasarrufunu kontrol et."),
+   idle:t("أثناء الشرح فقط، إذا سمح جهازك. قد يوقف النظام التشغيل في الخلفية.","Only while listening, if allowed. The system can suspend background audio.","Cihaz izin verirse yalnızca dinlerken. Sistem arka plan sesini durdurabilir.")
+  })[value];
+ }
+ async function manageScreen(){
+  if(!screenNeeded()){
+   const old=lock;lock=null;
+   if(old)old.release().catch(()=>{});
+  }else if(canWake&&!lock&&!acquiring){
+   acquiring=true;
+   try{
+    const next=await navigator.wakeLock.request("screen");
+    if(!screenNeeded())next.release().catch(()=>{});
+    else{
+     lock=next;denied=false;
+     next.addEventListener("release",()=>{
+      if(lock!==next)return;
+      lock=null;denied=!!screenNeeded();screenStatus();
+     },{once:true});
+    }
+   }catch{denied=true;}
+   finally{acquiring=false;}
+  }
+  screenStatus();
+ }
+ function quiet(node){
+  if(node!==sounding)return;
+  sounding=null;manageScreen();
+ }
+ for(const event of ["playing","pause","ended","error","waiting","emptied"]){
+  document.addEventListener(event,e=>{
+   const node=e.target;
+   if(!node.closest?.("#spoken,#voiceSample")||node.tagName!=="AUDIO")return;
+   if(event==="playing"&&!node.paused){sounding=node;manageScreen();}
+   else if(node.paused||node.ended||event==="error"||event==="waiting")quiet(node);
+  },true);
+ }
+ $("keepScreen").addEventListener("change",()=>{denied=false;manageScreen();});
+ document.addEventListener("visibilitychange",()=>{
+  manageScreen();
+  if(document.hidden&&!on("backgroundPlay"))$("voiceSample").querySelector("audio")?.pause();
+ });
+ window.addEventListener("pagehide",()=>{sounding=null;manageScreen();});
+ screenStatus();
+
+ // System controls carry a lesson title, never text typed by a learner.
+ const media=navigator.mediaSession;
+ function playback(state){
+  if(media)try{media.playbackState=state;}catch{/* Optional platform API. */}
+ }
+ function mediaControls(open){
+  if(!media)return;
+  const seek=seconds=>{
+   if(audio&&Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,seconds));
+  };
+  const handlers={
+   play:()=>{if(enabled&&(!audio||audio.paused))playBtn.click();},pause,stop:close,
+   previoustrack:()=>{if(index>0)start(index-1);},
+   nexttrack:()=>{if(index+1<session.length)start(index+1);},
+   seekto:e=>seek(e.seekTime),
+   seekbackward:e=>seek((audio?.currentTime||0)-(e.seekOffset||10)),
+   seekforward:e=>seek((audio?.currentTime||0)+(e.seekOffset||10))
+  };
+  for(const [key,fn] of Object.entries(handlers)){
+   try{media.setActionHandler(key,open?fn:null);}catch{/* Some actions are not supported on every OS. */}
+  }
+  if(!open){media.metadata=null;playback("none");}
+ }
+ function mediaTitle(){
+  if(!media||!window.MediaMetadata)return;
+  const title=$("sectionName")?.textContent||label.name;
+  try{
+   media.metadata=new window.MediaMetadata({
+    title:title+" · "+(index+1)+" / "+session.length,artist:"MarkLearn",
+    artwork:location.protocol==="file:"?[]:[192,512].map(n=>({src:new URL("./icon-"+n+".png",location.href).href,sizes:n+"x"+n,type:"image/png"}))
+   });
+  }catch{/* The native audio element still provides normal controls. */}
+ }
+
+
  function launch(items,n=0,user=false){
   if(!items?.length||(!user&&(!enabled||manualPause)))return;
   clearTimeout(scrollDelay);clearTimeout(viewTask);serial++;
   stopSample();
-  if(!enabled){
-   enabled=true;document.body.classList.add(enabledClass);
+  const opening=!enabled;
+  if(opening){
+   enabled=true;mediaControls(true);document.body.classList.add(enabledClass);
    window.scheduleSlides?.();setFollow(on("followRead"));
    speech.classList.toggle("noWord",!on("textCue"));
    hear.setAttribute("aria-expanded","true");
    hear.lastElementChild.textContent=label.stop;
   }
-  speech.hidden=false;mini();screenChange();
+  speech.hidden=false;mini();screenChange();if(opening)easeIn();
   if(user)manualPause=false;
   session=items;readView=viewKey();
   start(n);
@@ -400,7 +660,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(enabled){session.forEach(item=>{item.pending=null;});start(index);}
  }
  function viewKey(){
-  return [activeView,activeView==="journey"?window.journey.step():activeView==="publish"?training.at+"-"+training.sub:activeView==="ai"?activeTool():activeView==="platform"?appPlatform():""].join("/");
+  return [activeView,activeView==="preferences"?$("prefsBody").dataset.category:activeView==="journey"?window.journey.step():activeView==="publish"?training.at+"-"+training.sub:activeView==="ai"?activeTool():activeView==="platform"?appPlatform():""].join("/");
  }
  function refresh(){
   clearTimeout(viewTask);
@@ -434,10 +694,11 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  $("mr-next").onclick=()=>{manualPause=false;start(index+1);};
  followButton.onclick=()=>setFollow(!following);
  playBtn.onclick=()=>{
-  if(audio&&!audio.paused){pause();return;}
+  if(audio&&!audio.paused&&!audio.error){pause();return;}
   if(!audio&&status.textContent===label.load){pause();return;}
   manualPause=false;
   if(!audio||audio.error){start(index);return;}
+  reveal();
   if(audio.ended)audio.currentTime=0;
   requestPlay(audio);
  };
@@ -447,13 +708,24 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   audio.currentTime=(timings[Number(e.target.dataset.at)]||0)/1000;tick();
  };
  function releaseScroll(e){
-  if(enabled&&following&&e.target!==bar)setFollow(false);
+  if(enabled&&following&&e.target!==bar&&!grip.contains(e.target))setFollow(false);
  }
  document.addEventListener("wheel",releaseScroll,{passive:true});
- document.addEventListener("touchstart",e=>{lastTouch=e.touches[0]?.clientY||0;},{passive:true});
+ document.addEventListener("touchstart",e=>{
+  const finger=e.touches[0];firstX=finger?.clientX||0;lastTouch=finger?.clientY||0;
+  if(!enabled)return;
+  touching=true;stopScroll();
+ },{passive:true,capture:true});
  document.addEventListener("touchmove",e=>{
-  if(Math.abs(lastTouch-e.touches[0]?.clientY)>8)releaseScroll(e);
- },{passive:true});
+  const finger=e.touches[0];
+  if(!finger)return;
+  if(Math.abs(lastTouch-finger.clientY)>6||Math.abs(firstX-finger.clientX)>9)releaseScroll(e);
+ },{passive:true,capture:true});
+ function lift(e){if(!e.touches.length)touching=false;}
+ document.addEventListener("touchend",lift,{passive:true,capture:true});
+ document.addEventListener("touchcancel",lift,{passive:true,capture:true});
+ reduceMotion.addEventListener("change",()=>{stopScroll();layoutWords()});
+ $("calmMode").addEventListener("change",()=>{stopScroll();layoutWords()});
  document.addEventListener("keydown",e=>{
   if(!enabled)return;
   if(e.key==="Escape"&&!e.defaultPrevented)close();
@@ -461,8 +733,9 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  });
  document.addEventListener("visibilitychange",()=>{
   if(!enabled)return;
-  if(document.hidden){if(audio&&!audio.paused||status.textContent===label.load)pause();}
-  else tick();
+  touching=false;
+  if(document.hidden){stopScroll();clearTimeout(timer);if(!on("backgroundPlay")&&(audio&&!audio.paused||status.textContent===label.load))pause();}
+  else{tick();layoutWords();reveal();}
  });
 
  // Only hand-authored, local lesson keys may start audio. Never send learners' text to a service.
@@ -626,5 +899,6 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(btn&&enabled)btn.dataset.remove="1";
  },true);
  window.markClipFeedback=feedback;
- return {close,feedback,setSpeed,changeLanguage,refresh};
+ return {close,feedback,setSpeed,changeLanguage,refresh,quiet};
 };
+

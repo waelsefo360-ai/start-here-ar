@@ -62,7 +62,7 @@
        <rect x="101" y="78" width="264" height="181" rx="60" fill="#14264d"/>
        <rect x="95" y="68" width="264" height="181" rx="60" fill="#fcfdff"/>
        <rect x="118" y="96" width="217" height="110" rx="41" fill="#1c315f"/>
-       <g fill="#adc6ff" stroke="none"><rect x="167" y="123" width="22" height="43" rx="11"/><rect x="265" y="123" width="22" height="43" rx="11"/></g>
+       <g fill="var(--mkIris)" stroke="none"><rect x="165" y="120" width="27" height="43" rx="13.5"/><rect x="262" y="120" width="27" height="43" rx="13.5"/><g fill="white"><circle cx="175" cy="132" r="6"/><circle cx="272" cy="132" r="6"/></g></g>
        <path d="M206 168q20 21 42 0" stroke="#ffd48b" stroke-width="8"/>
        <path d="M185 226h82" stroke="#9bb8fd" stroke-width="7"/>
        <g transform="translate(319 42) rotate(15)"><path d="M0 0h83q14 0 14 14v42q0 14-14 14H39L14 90V70H0q-14 0-14-14V14Q-14 0 0 0Z" fill="#ffd48b"/><path d="m21 33 14 14 27-28" stroke-width="7"/></g>

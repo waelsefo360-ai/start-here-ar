@@ -173,16 +173,24 @@ const lessonSymbols={publish:"rocket",edit:"edit",markdown:"markdown",branch:"br
 const stepsIcons=["folder","up","save","settings","branch","search","link","compass","award"];
 const siteURL="https://waelsefo360-ai.github.io/start-here-ar/";
 const positions=new Map();
+let returning=false,backTimeout=0;
 function record(hash,replace=false){
  const current=history.state?.mark;
  const parent=location.hash||"#home";
  const next=replace?current:{parent,depth:(current?.depth||0)+1};
  if(hash===parent&&!replace)return;
- try {history[replace?"replaceState":"pushState"]({mark:next},"",hash);}
+ try {
+  if(!replace)history.replaceState({...history.state,mark:{...current,y:window.scrollY}},"",location.href);
+  history[replace?"replaceState":"pushState"]({mark:next},"",hash);}
  catch{location.hash=hash;}
 }
 function goBack(){
- if(history.state?.mark?.depth){history.back();return;}
+ if(returning)return;
+ if(history.state?.mark?.depth){
+  returning=true;clearTimeout(backTimeout);backTimeout=setTimeout(()=>{returning=false;},650);
+  history.back();return;
+ }
+ if(activeView==="preferences"&&location.hash.startsWith("#settings/")){record("#settings",true);route();return;}
  if(activeView==="journey"&&window.journey?.step?.()>1){record("#journey/"+(window.journey.step()-1),true);route();return;}
  if(activeView==="publish"&&training.at>0){record("#publish/"+training.at,true);route();return;}
  record("#home",true);route();
@@ -237,14 +245,17 @@ function clearReset(){
  $("resetInline").hidden=true;
  $("reset").setAttribute("aria-expanded","false");
 }
-function route(){
+function route(event){
+ returning=false;clearTimeout(backTimeout);
  const hash=location.hash.slice(1);
  
  const deep=/^publish\/([1-8])$/.exec(hash);
  const part=/^(ai)\/(chatgpt|claude|codex)$/.exec(hash)||/^(platform)\/(web|android|ios|desktop)$/.exec(hash);
  const trip=/^journey\/([1-8])$/.exec(hash);
  const finished=hash==="publish/done";
- const id=hash==="settings"?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
+ const prefPath=/^settings(?:\/(?:audio|downloads|appearance|motion|device))?$/.test(hash);
+ if(prefPath)positions.delete("preferences");
+ const id=prefPath?"preferences":finished?"publish":trip?"journey":part?part[1]:deep?"publish":lesson(hash)||["real","guide","helper","library","install","preferences",...Object.keys(workshops)].includes(hash)?hash:"home";
  if(activeView && activeView!==id)positions.set(activeView,window.scrollY);
  if(activeView!==id)document.querySelectorAll(".shareResult").forEach(el=>el.replaceChildren());
  if(id==="helper"&&activeView!=="helper"){
@@ -302,7 +313,8 @@ function route(){
  const title=$(id).querySelector(".welcome:not(.slideHidden) h1")||$(id).querySelector("h1");
  if(id!=="home"&&!title.hasAttribute("tabindex"))title.tabIndex=-1;
  document.title=title.textContent.trim()+" • MarkLearn";
- window.scrollTo(0,id==="helper"?0:positions.get(id)||0);
+ const previousY=event?.type==="hashchange"?history.state?.mark?.y:null;
+ window.scrollTo(0,Number.isFinite(previousY)?previousY:id==="helper"?0:positions.get(id)||0);
  title.focus({preventScroll:true});
 }
 // Keep hash links shareable while swapping sections without a page reload.
@@ -326,7 +338,10 @@ document.addEventListener("click",e=>{
  e.preventDefault();
  if(link.matches("#returnTo,.coach-return")&&history.state?.mark?.parent?.split("/")[0]==="#"+helperFrom){goBack();return;}
  if(link.matches(".brand,nav a[href='#home']"))positions.delete("home");
- if(link.hash==="#"+activeView||link.hash==="#settings"&&activeView==="preferences"){
+ if(link.matches("header nav a")&&link.hash==="#"+activeView&&location.hash!==link.hash){
+  navigate(link.hash);return;
+ }
+ if(link.hash==="#"+activeView||link.hash==="#settings"&&location.hash==="#settings"){
   window.scrollTo({top:0,behavior:reduceMotion.matches?"auto":"smooth"});
   return;
  }
@@ -787,7 +802,7 @@ if(location.protocol==="https:"||location.protocol==="http:"){
        <rect x="101" y="78" width="264" height="181" rx="60" fill="#14264d"/>
        <rect x="95" y="68" width="264" height="181" rx="60" fill="#fcfdff"/>
        <rect x="118" y="96" width="217" height="110" rx="41" fill="#1c315f"/>
-       <g fill="#adc6ff" stroke="none"><rect x="167" y="123" width="22" height="43" rx="11"/><rect x="265" y="123" width="22" height="43" rx="11"/></g>
+       <g fill="var(--mkIris)" stroke="none"><rect x="165" y="120" width="27" height="43" rx="13.5"/><rect x="262" y="120" width="27" height="43" rx="13.5"/><g fill="white"><circle cx="175" cy="132" r="6"/><circle cx="272" cy="132" r="6"/></g></g>
        <path d="M206 168q20 21 42 0" stroke="#ffd48b" stroke-width="8"/>
        <path d="M185 226h82" stroke="#9bb8fd" stroke-width="7"/>
        <g transform="translate(319 42) rotate(15)"><path d="M0 0h83q14 0 14 14v42q0 14-14 14H39L14 90V70H0q-14 0-14-14V14Q-14 0 0 0Z" fill="#ffd48b"/><path d="m21 33 14 14 27-28" stroke-width="7"/></g>
@@ -903,22 +918,9 @@ if(location.protocol==="https:"||location.protocol==="http:"){
 (() => {
   "use strict";
   const panel = $("helper"), response = $("response"), field = $("question");
-  const bot = `<svg class="markFace coach-bot" viewBox="60 -70 480 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <g transform="translate(174 147.84)">
-      <path d="M -29 -70 Q 0 -80 29 -70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-      <ellipse rx="34" ry="50" fill="currentColor"/>
-      <ellipse cx="-10" cy="-18" rx="10" ry="13" fill="var(--shine,#fff)"/>
-      <circle cx="13" cy="19" r="4" fill="var(--shine,#fff)"/>
-    </g>
-  <g transform="translate(426 147.84)">
-      <path d="M -29 -70 Q 0 -80 29 -70" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-      <ellipse rx="34" ry="50" fill="currentColor"/>
-      <ellipse cx="-10" cy="-18" rx="10" ry="13" fill="var(--shine,#fff)"/>
-      <circle cx="13" cy="19" r="4" fill="var(--shine,#fff)"/>
-    </g>
-  <path d="M 274 252.72 Q 300 273.72 326 252.72" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-</svg>`;
-  $("helperTitle").querySelector("i").outerHTML=bot;
+  const bot = document.querySelector(".brand .markFace").cloneNode(true);
+  bot.classList.add("coach-bot");
+  $("helperTitle").querySelector("i").replaceWith(bot);
   $("ask").querySelector("i").outerHTML=icon("chat");
   $("ask").setAttribute("aria-label", "Mark’a sor");
   panel.querySelector("p").textContent = "Yanıtları bu cihazdaki derslerde arıyorum. Sorunu başka yere göndermem ve hesabına erişmem.";

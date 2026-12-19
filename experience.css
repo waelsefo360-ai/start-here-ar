@@ -1,6 +1,6 @@
 /* MarkLearn controls, in both reading directions */
-:root{--lift:0 7px 24px #253d7410;--shine:white;--face:#20396b;--wash:#e0eaff;--bar-height:84px}
-:root.dark{--lift:0 8px 18px #050b1728;--shine:#142654;--face:#e3ecff;--wash:#2c4071}
+:root{--lift:0 7px 24px #253d7410;--wash:#e0eaff;--bar-height:84px}
+:root.dark{--lift:0 8px 18px #050b1728;--wash:#2c4071}
 body{background:var(--paper);-webkit-tap-highlight-color:transparent}
 button,.btn,.go,summary,.lesson,nav a{touch-action:manipulation}
 button,.btn,.lesson,nav a,.workshops a{transition:color .16s,background-color .2s,box-shadow .2s,border-color .2s,transform .18s}
@@ -13,8 +13,27 @@ header nav a{padding:.55rem .69rem;font-size:.87rem;gap:.42rem}
 .tools{gap:.35rem}
 .tools button{min-height:44px;min-width:44px}
 .brand{font-size:1.17rem}
-.markFace,.brand svg.markFace{stroke:none;color:var(--face);background:radial-gradient(circle at 30% 0%,var(--surface),var(--wash));padding:0;border:1px solid var(--line);width:2.75rem;height:2.75rem;border-radius:34%;flex-shrink:0}
-.brand svg.markFace{background:linear-gradient(150deg,var(--tint),var(--wash))}
+/* The same inline portrait is used across the header, listening controls and app icon. */
+:root{
+ --mkEdge:#a5bdef;--mkBody:#d9e7ff;--mkLight:#fff;--mkTrim:#95b0e6;
+ --mkGlass:#132959;--mkGloss:#223f7a;--mkIris:#96d9ff;--mkSpark:#fff;
+ --mkCheek:#729bff;--mkGold:#ffd085;
+}
+:root.dark{
+ --mkEdge:#5878b3;--mkBody:#273f70;--mkLight:#4967a2;--mkTrim:#5473b2;
+ --mkGlass:#071329;--mkGloss:#101f40;--mkIris:#91d6ff;--mkGold:#ffda99;
+}
+svg.markFace,.brand svg.markFace{
+ width:2.75rem;height:2.75rem;overflow:visible;flex-shrink:0;stroke:none;
+ background:none;border:0;padding:0;border-radius:0;box-shadow:none
+}
+#maker .botFace,#hearMark[aria-expanded=true],.dark #maker .botFace{
+ --mkEdge:#9ab9f5;--mkBody:#c9dcff;--mkLight:#fff;--mkTrim:#89a6df;--mkGlass:#0c204a;--mkGloss:#203c73
+}
+.isVoicing svg.markFace{--mkIris:#78e4ff;--mkCheek:#9ab4ff;--mkGold:#ffe1a2}
+@media(forced-colors:active){
+ svg.markFace{forced-color-adjust:none;--mkGlass:Canvas;--mkGloss:Canvas;--mkIris:CanvasText;--mkSpark:Canvas;--mkGold:CanvasText;--mkEdge:CanvasText;--mkBody:Canvas}
+}
 #ask{font-size:.82rem;white-space:nowrap;padding:.35rem .6rem;gap:.4rem}
 #ask svg.markFace{height:2rem;width:2rem;background:transparent;border:0}
 #helperTitle .markFace{width:3.6rem;height:3.6rem}
@@ -140,7 +159,7 @@ header #ask i{display:inline-flex}
 #voiceSample:empty{display:none}
 #utility #hearMark[aria-expanded=true] svg{animation:softPulse 1.5s ease-in-out infinite}
 @keyframes softPulse{50%{opacity:.64}}
-header .brand svg.markFace .eyeMarks{transform-box:fill-box;transform-origin:center;animation:helloMark 8.5s infinite}
+.brand .markFace .eyeMarks,#helperTitle .markFace .eyeMarks,.mrIdentity .markFace .eyeMarks{transform-box:fill-box;transform-origin:center;animation:helloMark 8.5s infinite}
 @keyframes helloMark{0%,93%,98%,100%{transform:scaleY(1)}95%{transform:scaleY(.14)}}
 #utility button:focus-visible,.slideControls button:focus-visible{outline-offset:2px}
 @media(max-width:385px){
@@ -157,10 +176,10 @@ header .brand svg.markFace .eyeMarks{transform-box:fill-box;transform-origin:cen
 
 /* A softly illuminated workspace with a single moving navigation surface. */
 :root{
- --activeFill:linear-gradient(124deg,#dbe8ff,#eeeaff 78%,#f0ebff);--activeText:#3146a5;
+ --activeFill:linear-gradient(124deg,#dbeaff,#e4eaff 78%,#edefff);--activeText:#3146a5;
  --navGlow:0 5px 14px #344caa12,inset 0 1px 1px #fff9;
- --page1:#cedeff88;--page2:#e3dcff83;--page3:#ffe0c743;
- --blended:linear-gradient(125deg,#385fd1 4%,#504bbb 96%);
+ --page1:#c7e0ff80;--page2:#cddeff73;--page3:#f8e4cb42;
+ --blended:linear-gradient(125deg,#285cc7 4%,#414fba 96%);
  --layer:linear-gradient(115deg,#ffffff,#f8faff 80%,#f7f6ff);
  --lift:0 12px 34px #182a6510,0 2px 6px #1c316005;
 }
@@ -197,12 +216,12 @@ header nav a[aria-current] svg{stroke-width:2.25}
 #utility #hearMark[aria-expanded=true],.primary,.dark .primary,#course .jRoute [aria-current=step],#aiLessons .aiChooser button[aria-pressed=true]{
  background:var(--blended);color:var(--on);box-shadow:0 5px 13px #284bb21c,inset 0 1px 1px #fff3;border-color:transparent}
 #course .jRoute button,.platform-choice button{border-radius:15px}
-.hero.showcase,:root.dark .hero.showcase{
+.hero.showcase{
  background:
- radial-gradient(51% 115% at 9% 12%,#85a3ff42,transparent 87%),
- radial-gradient(43% 104% at 42% 125%,#a37dff38,transparent 96%),
+ radial-gradient(51% 115% at 9% 12%,#68b9ff48,transparent 87%),
+ radial-gradient(43% 104% at 42% 125%,#658aff38,transparent 96%),
  radial-gradient(53% 150% at 98% 0%,#4f6fc74a,transparent 75%),
- linear-gradient(118deg,#253976 0%,#222f66 41%,#102046 99%);
+ linear-gradient(118deg,#20467e 0%,#1c376d 41%,#0c2046 99%);
  box-shadow:0 16px 44px #1329541c,inset 0 1px 1px #ffffff18;border-color:#b3baff24}
 .hero::before,.hero::after{
  content:"";position:absolute;pointer-events:none;z-index:-1;inset-inline-end:-12%;width:72%;aspect-ratio:1;
@@ -240,13 +259,13 @@ header nav a[aria-current] svg{stroke-width:2.25}
 
 /* Night mode retains the blue accent but leaves most of the viewport deep black. */
 :root.dark{
- --paper:#06080e;--surface:#101622;--ink:#e5ecfc;--muted:#b4c1da;--line:#273246;
- --hero:#14284c;--tint:#192948;--on:#0a1a38;--accent:#a5c3ff;--face:#e2edff;--wash:#1a3766;
+ --paper:#060910;--surface:#101622;--ink:#e5ecfc;--muted:#b4c1da;--line:#293853;
+ --hero:#14284c;--tint:#192948;--on:#0a1a38;--accent:#a5c3ff;--wash:#1a3766;
  --activeFill:linear-gradient(135deg,#203966,#1c3050 58%,#222a45);
  --navGlow:0 6px 17px #02051038,inset 0 1px 1px #ffffff14;
  --page1:#13294991;--page2:#1a264758;--page3:#0d204c45;
- --blended:linear-gradient(125deg,#b5d4ff,#99baff);
- --layer:linear-gradient(128deg,#131c2c,#0f1521 74%,#11192a);
+ --blended:linear-gradient(125deg,#b8deff,#9ebeff);
+ --layer:linear-gradient(128deg,#14213a,#0e1728 74%,#10192b);
  --lift:0 10px 26px #01040b36,inset 0 1px 0 #d6e4ff08;
 }
 .dark header{background:#090e18ee}
@@ -260,11 +279,11 @@ header nav a[aria-current] svg{stroke-width:2.25}
 .dark li:nth-child(2) .lesson>i:first-child,.dark li:nth-child(5) .lesson>i:first-child{background:#1c2c47;color:#a9caff}
 .dark #startJourney .journeyMark{background:#27385c;color:#bcd4ff}
 .dark .hero .sun{background:linear-gradient(123deg,#ffdfaa,#f4c58d)}
-#hearMark svg.markFace{height:1.95rem;width:1.95rem;background:var(--wash);border:0;color:var(--face)}
+#hearMark svg.markFace{height:1.95rem;width:1.95rem;background:none;border:0}
 #utility #hearMark{padding-block:.25rem}
-body.isVoicing #hearMark svg.markFace>path,body.isVoicing .brand .markFace>path{
+body.isVoicing .markFace .mkSmile{
  transform-box:fill-box;transform-origin:center;animation:markTalk .62s ease-in-out infinite alternate}
-@keyframes markTalk{0%,60%{transform:scale(1,1)}25%,78%{transform:scale(1.1,1.85)}100%{transform:scale(.93,.86)}}
+@keyframes markTalk{0%,60%{transform:scale(1,1)}25%,78%{transform:scale(.94,1.52)}100%{transform:scale(.93,.86)}}
 #course .coach,#course .wizard>.rail,#course .wizard>.between{touch-action:pan-y pinch-zoom}
 .trackRow{display:none}
 @media(max-width:760px){
@@ -379,8 +398,7 @@ body.isVoicing #hearMark svg.markFace>path,body.isVoicing .brand .markFace>path{
 }
 #install .installPanel>svg {
   width:4.65rem;height:4.65rem;border-radius:24%;
-  color:var(--ink);background:var(--tint);--shine:var(--surface);
-  border:1px solid var(--line);box-shadow:0 8px 16px #17275310;
+  padding:0;background:transparent;border:none;box-shadow:none;
 }
 .installPanel p{margin-top:.35rem;line-height:1.8}
 .installPanel .primary{gap:.5rem}
@@ -583,9 +601,8 @@ body.markReading{padding-block-end:var(--mark-room,0px)}
 .dark #spoken.mrDock{box-shadow:0 10px 45px #0009;border-color:#3a5073}
 .mrBar,.mrBottom,.mrIdentity,.mrActions,.mrSeek{display:flex;align-items:center;gap:.5rem;min-width:0}
 .mrIdentity{font-size:.91rem;flex:none;gap:.42rem}
-.mrIdentity .markFace{color:var(--face);background:var(--wash);border-radius:12px;width:35px;height:35px}
-.isVoicing .mrIdentity .markFace>path{animation:mouthRead .36s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
-@keyframes mouthRead{from{transform:scaleY(.65)}to{transform:scaleY(1.65)}}
+.mrIdentity .markFace{background:none;width:35px;height:35px}
+
 #mr-state,#mr-count,#mr-time{color:var(--muted);font-size:.78rem;line-height:1.35;font-weight:500;font-variant-numeric:tabular-nums}
 #mr-state{flex:1}
 #mr-count{padding:.2rem .48rem;background:var(--tint);border-radius:10px;color:var(--activeText)}
@@ -682,7 +699,6 @@ body.markReading :is(h2,h3,p).mrCurrent:not(:focus-visible){
  #spoken #mr-compact,#spoken #mr-close{padding:0}
 }
 @media (max-width:360px){
- #spoken.mrMini .mrIdentity .markFace{display:none}
  #spoken .mrIdentity{gap:.12rem}
  #spoken #mr-count{padding:.18rem .3rem}
 }
@@ -713,3 +729,223 @@ body.markReading :is(h2,h3,p).mrCurrent:not(:focus-visible){
  #spoken.mrDock.mrError:not(.mrMini) .mrBody{display:block}
  #spoken.mrDock.mrError:not(.mrMini) #mr-words{display:none}
 }
+
+#mr-words .mrLines{display:block;position:relative;line-height:inherit;color:inherit;font:inherit}
+#spoken #mr-words{overflow-anchor:none;overscroll-behavior:contain}
+#spoken button,.mrInline,#hearMark{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#spoken #mr-pos{touch-action:pan-y}
+#spoken button:active:not(:disabled) svg,.mrInline:active svg{transform:scale(.94)}
+#spoken .mrActions,#spoken .mrBar{user-select:none}
+#spoken button:focus-visible,.mrInline:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+body.markReading #spoken .mrActive{box-decoration-break:clone}
+@media(prefers-reduced-motion:reduce){#spoken .mrLines{transition:none!important}}
+
+
+/* Preferences share the course navigation palette and controls. */
+#prefsBody{grid-template-columns:minmax(13rem,17rem) minmax(0,1fr);gap:1rem;max-width:64rem;margin:1rem auto 3rem}
+#preferences>h1{max-width:64rem;margin-inline:auto}
+#prefsBody .prefGroup{margin:0;min-width:0;padding:clamp(1rem,2.5vw,1.85rem);animation:prefIn .18s ease-out}
+@keyframes prefIn{from{transform:translateY(4px)}to{transform:translateY(0)}}
+.prefMenu{display:grid;gap:.38rem;background:var(--layer);border:1px solid var(--line);border-radius:21px;padding:.5rem;min-width:0;position:sticky;top:calc(var(--bar-height) + .5rem)}
+.prefMenu a{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--muted);padding:.7rem .85rem;min-height:49px;line-height:1.5;font-weight:550;border-radius:14px;touch-action:manipulation;transition:color .15s ease,background-color .15s ease,transform .14s ease}
+.prefMenu a i svg{width:1.32rem;height:1.32rem}
+.prefMenu a[aria-current]{background:var(--tint);color:var(--activeText)}
+#packBadge{margin-inline-start:auto;font-size:.72rem;color:var(--activeText);font-variant-numeric:tabular-nums}
+@media(hover:hover){.prefMenu a:hover{color:var(--activeText);background:var(--tint)}}
+.prefMenu a:active{transform:scale(.975)}
+#prefsBody .prefGroup h2{font-size:1.16rem;margin-block:0 .6rem}
+#prefsBody .prefGroup p{font-size:.92rem;line-height:1.85}
+#prefsBody .prefGroup .note{font-size:.84rem}
+#prefsBody .prefGroup p:empty{display:none}
+#prefsBody .prefGroup #readerPrefs{margin-top:1.3rem;border-top:1px solid var(--line)}
+#prefsBody .autoSetting{align-items:center;gap:.75rem;border-radius:12px;min-height:49px;flex-wrap:nowrap}
+#prefsBody .autoSetting input{flex-shrink:0}
+#prefsBody .audioPair{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+#prefsBody .audioPair>*{font-size:.91rem;min-width:0;gap:.4rem;padding:.5rem;text-align:center;min-height:50px}
+#prefsBody .packTile{border-radius:18px;padding:1.25rem;background:var(--wash);border:1px solid var(--line)}
+.packTop,.packRead,.packLangs,.packLangs span{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
+.packTop{font-size:.9rem;line-height:1.65}
+.packTop bdi{font-size:.81rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.packLangs{justify-content:flex-start;margin:.7rem 0 1rem;gap:.7rem 1.1rem}
+.packLangs span{gap:.35rem;font-size:.8rem;color:var(--ink);line-height:1.45}
+.packLangs .flag{width:1.45rem;height:1rem;border-radius:4px}
+.packRead{flex-wrap:nowrap;gap:.75rem;color:var(--activeText);font-weight:650;margin:0 0 .3rem}
+.packRead progress{min-width:0;flex:1;height:9px;appearance:none;border:0;overflow:hidden;border-radius:8px;background:var(--line);accent-color:var(--accent)}
+.packRead progress::-webkit-progress-bar{background:var(--line)}
+.packRead progress::-webkit-progress-value{background:var(--accent);border-radius:8px;transition:width .15s}
+.packRead progress::-moz-progress-bar{background:var(--accent);border-radius:8px}
+#packRatio{min-width:3.2rem;font-variant-numeric:tabular-nums}
+#packStatus{color:var(--ink);font-weight:550;overflow-wrap:anywhere}
+#prefsBody .packTile :is(button,.btn){width:100%;margin:1rem 0 0;min-height:51px}
+#prefsBody details button{margin:.6rem 0;width:100%}
+#prefsBody #voiceDelete,#prefsBody #removeVoice{color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+#prefsBody #voiceImport{max-width:100%;min-width:0}
+#prefsBody #voiceBackup{margin-top:1.2rem}
+#prefsBody #voiceBackup summary{min-height:48px}
+#utility #hearMark[aria-expanded=true]:after{content:"";display:block;height:10px;width:10px;background:currentColor;border-radius:3px}
+#utility #hearMark{white-space:nowrap}
+@media(max-width:780px){
+ #prefsBody{grid-template-columns:minmax(0,1fr);gap:.72rem;margin-top:.55rem}
+ .prefMenu{grid-template-columns:repeat(5,minmax(0,1fr));padding:.3rem;gap:.1rem;position:static;border-radius:18px}
+ .prefMenu a{flex-direction:column;gap:.28rem;justify-content:center;text-align:center;min-height:61px;padding:.35rem 0;font-size:clamp(.66rem,3vw,.78rem);border-radius:13px}
+ #packBadge{display:none}
+ #prefsBody .packTile{padding:.9rem}
+ #prefsBody .prefGroup label{margin:.75rem 0}
+ #prefsBody #readerPrefs label.autoSetting{margin:0}
+ .packLangs{gap:.6rem}
+}
+@media(max-width:380px){
+ #prefsBody .prefGroup{padding:.8rem}
+ #prefsBody .audioPair>*{font-size:.79rem}
+ #prefsBody .packTile{padding:.7rem}
+ :root[dir=ltr] .prefMenu a{font-size:.62rem;letter-spacing:-.02em}
+ .packLangs span{font-size:.72rem}
+ .packLangs .flag{width:1.18rem;height:.8rem}
+}
+
+
+/* A persistent context header and thumb navigation share the same six routes. */
+.sectionHead{min-width:0;display:flex;align-items:center;gap:.42rem}
+#sectionName{display:block;max-width:11rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sectionHead .brand{min-width:0;flex:1;padding-inline:0}
+header #pageBack{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;gap:0;flex:none;color:var(--activeText);background:var(--tint);border-radius:15px;box-shadow:none;touch-action:manipulation}
+#pageBack span{display:none}
+#pageBack svg{width:22px;height:22px}
+header #pageBack:active{transform:none}
+header #pageBack:active svg{transform:scale(.9)}
+header nav a{touch-action:manipulation;min-width:44px}
+#utility.noInstall{justify-content:flex-start}
+#utility #hearMark{margin-inline-start:auto}
+#utility #prefs{margin-inline-start:.24rem}
+#utility #pinApp{margin-inline-start:auto}
+#utility.noInstall #prefs{margin-inline-start:.4rem}
+#utility.noInstall #hearMark{margin-inline-start:auto}
+#utility.noInstall #prefs[hidden]~*{margin-inline:0}
+@media(min-width:981px) and (max-width:1220px){#sectionName{max-width:8rem}header nav a{padding-inline:.38rem}}
+@media(min-width:781px) and (max-width:980px){#sectionName{max-width:7.6rem}}
+@media(max-width:780px) and (min-height:481px),(max-width:529px){
+ :root{--thumb:calc(71px + env(safe-area-inset-bottom,0px));--bar-height:63px}
+ html{scroll-padding-bottom:calc(var(--thumb) + var(--mark-room,0px));scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))}
+ body,body.markReading{padding-block-end:calc(var(--thumb) + var(--mark-room,0px))}
+ header{background:var(--layer);backdrop-filter:none;-webkit-backdrop-filter:none;z-index:36;border-bottom:1px solid var(--line)}
+ header .wrap.bar{display:flex;min-height:58px;justify-content:space-between;padding-block:.26rem;width:calc(100% - 1.4rem);gap:.24rem}
+ header .sectionHead{flex:1;gap:.4rem}
+ .sectionHead .brand{justify-content:flex-start;gap:.43rem}
+ .readingPage .sectionHead .brand svg.markFace{display:none}
+ .sectionHead #sectionName{max-width:100%;font-size:clamp(.88rem,4.12vw,1.1rem)}
+ .sectionHead #pageBack{border:1px solid var(--line)}
+ header .bar nav,body.markReading header .bar nav{
+  display:grid;position:fixed;inset:auto 0 0;width:100%;max-width:100vw;
+  grid-template-columns:repeat(6,minmax(0,1fr));box-sizing:border-box;
+  padding:5px max(6px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left));
+  gap:2px;background:var(--layer);border:solid var(--line);border-width:1px 0 0;
+  border-radius:21px 21px 0 0;box-shadow:0 -6px 22px #12295b0d;isolation:isolate;z-index:37;overflow:visible
+ }
+ header .bar nav a,body.markReading header .bar nav a{
+  display:flex;min-height:54px;min-width:0;padding:.23rem 0;gap:.25rem;
+  line-height:1.35;font-size:clamp(.65rem,2.8vw,.8rem);flex-direction:column;
+  border-radius:15px;white-space:normal;text-align:center;letter-spacing:0
+ }
+ header .bar nav a i svg{width:1.26rem;height:1.26rem}
+ header .bar nav a:active{transform:none}
+ header .bar nav a:active i{transform:scale(.9)}
+ #spoken.mrDock:not([hidden]){bottom:calc(var(--thumb) + 2px)}
+ #spoken.mrDock.mrMini{bottom:calc(var(--thumb) + 3px)}
+ body.typingMark header .bar nav{display:none}
+ body.typingMark{--thumb:0px}
+ body.typingMark #spoken.mrDock.mrMini{bottom:calc(var(--keyboard,0px) + .28rem)}
+ #prefsBody .prefMenu{top:auto}
+ #utility{margin-block:.25rem .55rem}
+ #utility #hearMark{margin-inline-start:auto}
+ #utility #prefs{margin-inline-start:auto}
+ #utility #pinApp{margin-inline-start:auto}
+ #utility.noInstall #prefs{margin-inline-start:.3rem}
+ .readingPage #utility #hearMark{min-width:111px}
+}
+@media(max-width:390px){header .bar #ask{font-size:0;gap:0;padding:.3rem}header .tools{gap:2px}}
+@media(max-width:359px){
+ header .bar nav a{font-size:.625rem}
+ header .bar .sectionHead .brand{gap:.28rem}
+ .readingPage #utility #hearMark{min-width:0}
+}
+@media(max-height:480px) and (min-width:530px) and (max-width:1060px){
+ header .wrap.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.25rem;padding-block:2px;min-height:49px}
+ header .sectionHead .brand{display:none}
+ body:not(.readingPage) header .sectionHead .brand{display:flex}
+ header .sectionHead .brand #sectionName{display:none}
+ header .sectionHead .brand svg.markFace{display:block;width:36px;height:36px}
+ header .bar nav{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(6,minmax(46px,1fr));gap:.12rem;padding:0;overflow-x:auto}
+ header .bar nav a{min-height:44px;gap:1px;padding:1px;font-size:.69rem;line-height:1.3}
+ header .bar .tools{grid-column:3;grid-row:1}
+ #ask{font-size:0;gap:0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){header .bar nav[data-fluid]::before{display:none}header .bar nav[data-fluid] a[aria-current]{background:var(--activeFill)}}
+
+
+/* The portrait is a dedicated grip for touch, mouse or pen. */
+#spoken #mr-move{
+ cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none;
+ min-width:44px;width:49px;height:44px;gap:4px;padding:0;background:none
+}
+#mr-move>*{pointer-events:none}
+#spoken #mr-move svg.markFace{width:33px;height:33px;background:none}
+#mr-move i{width:7px;height:17px;background:radial-gradient(circle,var(--muted) 1.1px,transparent 1.4px) center/4px 5px;opacity:.8}
+#spoken.mrDragging #mr-move{cursor:grabbing}
+#spoken.mrDragging{border-color:var(--accent);will-change:transform}
+#spoken.mrMini{transform-origin:center bottom;max-width:24rem}
+#spoken.mrMini::after{
+ content:"";position:absolute;left:6%;right:6%;bottom:1px;height:3px;
+ border-radius:4px;transform:scaleX(var(--elapsed,0));transform-origin:left;
+ pointer-events:none;background:var(--accent)
+}
+@media(max-width:390px){
+ #spoken.mrMini .mrIdentity .markFace{display:inline-block}
+ #spoken.mrMini #mr-count{display:none}
+ #spoken.mrMini .mrBody{gap:1px}
+ #spoken.mrMini{padding-inline:.35rem}
+}
+@media(max-width:355px){
+ #spoken #mr-move{width:44px;gap:2px}
+ #spoken #mr-move svg.markFace{width:30px;height:30px}
+}
+
+/* Inline notes stay available in Device after dismissal on the home screen. */
+.releaseNote,#releaseReady{
+ background:var(--layer);border:1px solid var(--line);color:var(--ink);box-shadow:var(--lift);
+ border-radius:18px;margin-block:.6rem .9rem;overflow:hidden
+}
+.releaseSummary,#releaseReady{display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+.releaseSummary button{
+ display:flex;align-items:center;gap:.55rem;min-height:48px;min-width:44px;border:0;background:none;
+ box-shadow:none;color:var(--ink);font-size:.88rem;text-align:start;padding:.32rem .58rem;line-height:1.5
+}
+.releaseSummary button:first-child{flex:1;justify-content:flex-start}
+.releaseSummary button:focus-visible{outline-offset:-4px}
+.releaseSummary button span{background:var(--activeFill);color:var(--activeText);padding:.25rem .65rem;border-radius:12px;font-weight:650;white-space:nowrap}
+.releaseSummary button b{font-weight:550}
+.releaseSummary button svg{margin-inline-start:auto;width:19px;height:19px;flex:none;transition:transform .18s}
+.releaseSummary button[aria-expanded=true] svg{transform:rotate(180deg)}
+.releaseSummary .hideRelease{justify-content:center;color:var(--muted)}
+.releaseSummary .hideRelease svg{margin:0}
+.releaseContents{padding:0 1rem 1rem}
+.releaseLabel{font-size:.78rem;font-weight:650;color:var(--activeText);margin-top:.5rem}
+.releaseContents ul{display:grid;gap:1rem;padding:0;list-style:none;margin:.8rem 0}
+.releaseContents li{display:flex;gap:.7rem;align-items:flex-start;line-height:1.65}
+.releaseContents li i{display:grid;width:2.25rem;height:2.25rem;background:var(--tint);place-items:center;color:var(--activeText);border-radius:12px;flex:none}
+.releaseContents p,#prefsBody .releaseContents p{margin:.18rem 0;font-size:.89rem;color:var(--muted);line-height:1.8}
+#releaseCheck{color:var(--activeText);background:var(--tint)}
+#releaseResult{display:block;color:var(--muted);margin-block:.45rem}
+#releaseReady{padding:.6rem .85rem;flex-wrap:wrap}
+#releaseReady .buttons{margin:0}
+#spoken.mrDock #mr-play{background:var(--blended);color:var(--on);box-shadow:0 4px 12px #244fbd22}
+@media(min-width:760px){#home .releaseContents ul{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.releaseSummary button{padding-inline:.28rem;gap:.28rem;font-size:.79rem}.releaseSummary button span{padding-inline:.43rem}}
+
+/* Keep the slide and its actions together below the sticky header when focused. */
+.showcase .slideControls button{scroll-margin-block-start:clamp(120px,34vh,320px)}
+#home .showcase,#newHome{overflow-anchor:none}
+@media(min-width:781px){
+ #newHome .releaseSummary button{min-height:62px;padding-inline:1rem;font-size:.93rem}
+}
+
+@media(min-width:781px){.showcase .slideControls button{scroll-margin-block-start:min(52vh,460px)}}
