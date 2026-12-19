@@ -204,12 +204,45 @@
 
  // Frames are indexed by narration part, with optional intermediate taps.
  const shots={"upscayl":[["upscayl-0-0","upscayl-0-1"],[],[]],"krita":[["krita-0-0","krita-0-1"],[],[]],"comfy":[["comfy-0-0","comfy-0-1"],[],[]],"rembg":[["rembg-0-0","rembg-0-1"],[],[]],"video2x":[["video2x-0-0","video2x-0-1"],[],[]],"rvm":[["rvm-0-0","rvm-0-1"],[],[]],"wan":[["wan-0-0","wan-0-1"],[],[]],"ltx":[["ltx-0-0","ltx-0-1"],[],[]],"cog":[["cog-0-0","cog-0-1"],[],[]],"uvr":[["uvr-0-0","uvr-0-1"],[],[]],"piper":[["piper-0-0"],[],[]],"whisper":[["whisper-0-0","whisper-0-1"],[],[]],"music":[["music-0-0","music-0-1"],[],[]],"gallery":[["gallery-0-0","gallery-0-1"],[],[]],"gptall":[["gptall-0-0","gptall-0-1"],[],[]],"llama":[["llama-0-0","llama-0-1"],[],[]],"argos":[["argos-0-0","argos-0-1"],[],[]],"libre":[["libre-0-0","libre-0-1"],[],[]],"ocrmypdf":[["ocrmypdf-0-0","ocrmypdf-0-1"],[],[]],"docling":[["docling-0-0","docling-0-1"],[],[]],"paddle":[["paddle-0-0","paddle-0-1"],[],[]],"tabby":[["tabby-0-0","tabby-0-1"],[],[]],"transformers":[["transformers-0-0","transformers-0-1"],[],[]],"mlc":[["mlc-0-0","mlc-0-1"],[],[]],"anything":[["anything-0-0","anything-0-1"],[],[]],"localai":[["localai-0-0","localai-0-1"],[],[]],"tripo":[["tripo-0-0","tripo-0-1"],[],[]],"trellis":[["trellis-0-0","trellis-0-1"],[],[]],"bg0":[["bg0-0-0"],[],[]],"upscale":[["upscale-0-0"],[],[]],"cutout":[["cutout-0-0"],[],[]],"caption":[["caption-0-0"],[],[]],"depth":[["depth-0-0"],[],[]],"draw":[["draw-0-0"],[],[]],"cam":[["cam-0-0"],[],[]],"transcribe":[["transcribe-0-0"],[],[]],"kden":[["kden-0-0"],[],[]],"audacity":[["audacity-0-0"],[],[]],"webllm":[["webllm-0-0"],[],[]],"jan":[["jan-0-0"],[],[]],"ollama":[["ollama-0-0"],[],[]],"scribe":[["scribe-0-0"],[],[]],"translate":[["translate-0-0"],[],[]],"aider":[["aider-0-0"],[],[]],"continue":[["continue-0-0"],[],[]],"cost":[["cost-0-0"],[],[]],"prompts":[["prompts-0-0"],[],[]],"langflow":[["langflow-0-0"],[],[]],"machine":[["machine-0-0"],[],[]],"play":[["play-0-0"],[],[]],"orange":[["orange-0-0"],[],[]],"sklearn":[["sklearn-0-0"],[],[]],"course":[["course-0-0"],[],[]],"dezgo":[["dezgo-0-0"],["dezgo-1-0"],[]],"chatgpt":[["chatgpt-0-0"],[],["chatgpt-2-0"]],"bing":[["bing-0-0"],[],["bing-2-0"]],"gemini":[["gemini-0-0"],[],["gemini-2-0"]],"firepic":[["firepic-0-0"],["firepic-1-0"],["firepic-2-0"]],"leo":[["leo-0-0"],["leo-1-0"],["leo-2-0"]],"recraft":[["recraft-0-0"],["recraft-1-0"],["recraft-2-0"]],"venice":[["venice-0-0"],[],["venice-2-0"]],"flow":[["flow-0-0"],[],[]],"photos":[["photos-0-0"],[],["photos-2-0"]],"pix":[["pix-0-0"],[],["pix-2-0"]],"meta":[["meta-0-0"],[],[]],"dream":[["dream-0-0"],[],[]],"firevid":[["firevid-0-0"],[],["firevid-2-0"]],"runway":[["runway-0-0"],[],["runway-2-0"]],"bingvid":[["bingvid-0-0","bingvid-0-1"],["bingvid-1-0"],["bingvid-2-0"]]};
- let album,albumRequest,practice;
- async function pictures(){
-  if(window.markPictures)return window.markPictures;
-  if(location.protocol==="file:")return {};
-  if(!albumRequest)albumRequest=fetch("./screens.json").then(r=>{if(!r.ok)throw Error("screens");return r.json()});
-  try{return await albumRequest}catch{albumRequest=null;return {}}
+ let album=window.markPictures||{},practice,offlineAlbum;
+ // Each stored ZIP entry is one independent JSON object. Pages can serve
+ // just these bytes before the service worker finishes installing.
+ const sections={"upscayl":[42,73802],"krita":[73843,147262],"comfy":[147303,215681],"rembg":[215722,281137],"video2x":[281180,357289],"rvm":[357328,424073],"wan":[424112,500196],"ltx":[500235,560418],"cog":[560457,640188],"uvr":[640227,709963],"piper":[710004,738529],"whisper":[738572,812322],"music":[812363,885602],"gallery":[885645,966332],"gptall":[966374,1036598],"llama":[1036639,1094026],"argos":[1094067,1176874],"libre":[1176915,1239674],"ocrmypdf":[1239718,1320781],"docling":[1320824,1394127],"paddle":[1394169,1477335],"tabby":[1477376,1545039],"transformers":[1545087,1636975],"mlc":[1637014,1716397],"anything":[1716441,1790745],"localai":[1790788,1874387],"tripo":[1874428,1936828],"trellis":[1936871,2014912],"bg0":[2014951,2046080],"upscale":[2046123,2069694],"cutout":[2069736,2092710],"caption":[2092753,2114736],"depth":[2114777,2134913],"draw":[2134953,2161622],"cam":[2161661,2203094],"transcribe":[2203140,2224418],"kden":[2224458,2265756],"audacity":[2265800,2291168],"webllm":[2291210,2301624],"jan":[2301663,2337692],"ollama":[2337734,2364574],"scribe":[2364616,2388354],"translate":[2388399,2404705],"aider":[2404746,2431385],"continue":[2431429,2460741],"cost":[2460781,2483430],"prompts":[2483473,2503157],"langflow":[2503201,2527273],"machine":[2527316,2561702],"play":[2561742,2601988],"orange":[2602030,2646103],"sklearn":[2646146,2693575],"course":[2693617,2740185],"dezgo":[2740226,2807483],"chatgpt":[2807526,2842351],"bing":[2842391,2939596],"gemini":[2939638,2993411],"firepic":[2993454,3171960],"leo":[3171999,3283936],"recraft":[3283979,3375260],"venice":[3375302,3444581],"flow":[3444621,3481772],"photos":[3481814,3545620],"pix":[3545659,3621354],"meta":[3621394,3652699],"dream":[3652740,3683100],"firevid":[3683143,3778983],"runway":[3779025,3840094],"bingvid":[3840137,3946653]};
+ const screenJobs=new Map();
+ function ready(id){return shots[id].flat().every(key=>Array.isArray(album[key]))}
+ async function cachedPictures(){
+  if(!window.caches)return false;
+  try{
+   const cached=await window.caches.match("./screens.json");
+   if(!cached)return false;
+   if(!offlineAlbum)offlineAlbum=cached.json().catch(()=>null);
+   const data=await offlineAlbum;
+   if(data)album=data;
+   return Boolean(data);
+  }catch{return false}
+ }
+ async function fetchPictures(id){
+  if(ready(id)||location.protocol==="file:")return;
+  if(await cachedPictures()&&ready(id))return;
+  const [start,end]=sections[id];
+  try{
+   const r=await fetch("./steps.zip",{headers:{Range:`bytes=${start}-${end}`},cache:"no-store"});
+   if(r.status!==206&&r.status!==200)throw Error("bundle");
+   const bytes=await r.arrayBuffer();
+   const chunk=r.status===200?bytes.slice(start,end+1):bytes;
+   if(chunk.byteLength!==end-start+1)throw Error("size");
+   const data=JSON.parse(new window.TextDecoder().decode(chunk));
+   for(const key of shots[id].flat())if(Array.isArray(data[key]))album[key]=data[key];
+   if(ready(id))return;
+  }catch{/* Server without byte ranges or connection change. */}
+  try{
+   const r=await fetch("./screens.json");
+   if(r.ok)album=await r.json();
+  }catch{/* The local exercise is still usable. */}
+ }
+ function pictures(id){
+  if(!screenJobs.has(id))screenJobs.set(id,fetchPictures(id).finally(()=>screenJobs.delete(id)));
+  return screenJobs.get(id);
  }
  const tapText=t("اضغط داخل الإطار الأزرق","Tap inside the blue frame","Mavi çerçeveye dokun");
  const again=t("أعد التدريب","Try again","Tekrar dene");
@@ -245,6 +278,7 @@
   const other=$("tpOther"),stage=$("tpStage"),canvas=$("tpCanvas"),hit=$("tpHit"),hint=$("tpHint"),sound=$("tpSound"),follow=$("tpFollow");
   const steps=[...root.parentNode.querySelectorAll(".tdStep")];
   const rails=[...root.querySelectorAll("[data-tp-jump]")];
+  let pending=!ready(id);
   let part=0,sub=0,voiced=false,auto=false,finished=false,requested=false,seq=0,deck;
   function prepare(){
    deck=shots[id].map(list=>list.filter(key=>album?.[key]).map(key=>({key})));
@@ -281,7 +315,7 @@
    hit.className=real?"tpSpot":"tpAction";hit.style.cssText="";hit.disabled=false;
    canvas.replaceChildren();hit.hidden=false;stage.dataset.screen=finished?"finished":item.key||item.type;
    other.hidden=true;
-   if(!album&&!finished){
+   if(pending&&!finished){
     hit.hidden=true;$("tpSource").textContent=loadText;promptHint("",watch);canvas.textContent=loadText;return;
    }
    if(real){
@@ -337,7 +371,7 @@
    return follow;
   }
   function progress(ratio){
-   if(!auto||finished||!album)return;
+   if(!auto||finished||pending)return;
    // Keep the final illustration on screen while Mark explains what to check.
    const position=part===2&&deck[part].length===2&&source&&deck[2][1]?.type==="check"?(ratio<.39?0:1):Math.floor(ratio*deck[part].length);
    const desired=Math.max(0,Math.min(deck[part].length-1,position));
@@ -353,7 +387,7 @@
    if(finished)move(2,deck[2].length-1);else if(sub)move(part,sub-1);else if(part)move(part-1,deck[part-1].length-1);
   };
   stage.onclick=e=>{
-   if(!album||hit.contains(e.target))return;
+   if(pending||hit.contains(e.target))return;
    promptHint("",other.hidden?focusText:t("جرّب الخيار المحدّد بالأزرق","Try the option marked in blue","Mavi seçeneği dene"));stage.classList.remove("tpMiss");void stage.offsetWidth;stage.classList.add("tpMiss");
   };
   hit.onclick=()=>{
@@ -364,12 +398,13 @@
    else{finished=true;auto=false;frame()}
   };
   practice={guided,progress,mute};
-  if(album&&!Object.keys(album).length)album=null;
   prepare();frame();
-  if(!album)pictures().then(data=>{
+  if(pending)window.requestAnimationFrame(async()=>{
    if(!root.isConnected)return;
-   album=data;prepare();frame();
-   if(!Object.keys(data).length){albumRequest=null;root.querySelector(".tpSafe").textContent=t("الصور غير متاحة حاليًا. أعد فتح الدرس مع اتصال بالإنترنت. ","Images unavailable. Reopen online. ","Görseller yüklenemedi. Çevrimiçi tekrar aç. ")+safe;}
+   await pictures(id);
+   if(!root.isConnected)return;
+   pending=false;prepare();frame();
+   if(!ready(id))root.querySelector(".tpSafe").textContent=t("بعض الصور غير متاحة. أعد فتح الدرس مع اتصال بالإنترنت. ","Some images are unavailable. Reopen online. ","Bazı görseller yüklenemedi. Çevrimiçi tekrar aç. ")+safe;
   });
  }
 
