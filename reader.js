@@ -14,16 +14,12 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   done:t("خلص الشرح","All done","Tamamlandı"),try:t("دورك تجرّب","Your turn","Sıra sende"),
   blocked:t("اضغط تشغيل","Tap Play","Oynat’a dokun"),
   failed:t("تحقّق من الاتصال ثم اضغط تشغيل","Check your connection and press Play","Bağlantını kontrol edip Oynat’a bas"),
-  drag:t("اسحب وجه مارك لتحريك المشغّل أو اضغط لتصغيره","Drag Mark to move the player, or tap to minimize","Taşımak için Mark’ı sürükle, küçültmek için dokun"),
-  raise:t("انقل المشغّل للأعلى أو اسحبه","Move player up or drag","Oynatıcıyı yukarı taşı veya sürükle"),
-  lower:t("انقل المشغّل للأسفل أو اسحبه","Move player down or drag","Oynatıcıyı aşağı taşı veya sürükle"),
-  compact:t("تصغير المشغّل","Minimize player","Oynatıcıyı küçült"),expand:t("تكبير المشغّل","Expand player","Oynatıcıyı genişlet"),
   unsupported:t("تعذّر تشغيل الصوت في هذا المتصفح. جرّب متصفحًا آخر.","Audio unavailable. Try another browser.","Ses çalınamadı. Başka bir tarayıcı deneyin."),
   mode:t("وضع الاستماع","Listening mode","Dinleme modu"),
   read:t("اسمع هذا الجزء","Listen to this part","Bu bölümü dinle")
  };
  const glyphs={
-  compact:"M6 9l6 6 6-6",expand:"M6 15l6-6 6 6",
+
   play:"M8 5l11 7-11 7Z",pause:"M8 5v14M16 5v14",prev:"M5 6v12M19 5 9 12l10 7Z",next:"M19 6v12M5 5l10 7-10 7Z",
   close:"M6 6l12 12M18 6 6 18",follow:"M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M8 12h8m-4-4v8",
   audio:"M4 10v4m4-8v12m4-15v18m4-14v10m4-7v4",
@@ -42,9 +38,9 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  $("readerPrefs").innerHTML=`<h3>${label.mode}</h3>${options.map(([key,text])=>`<label class="autoSetting"><input id="${key}" type="checkbox">${text}</label>`).join("")}<p class="note">${t("شغّل «اسمع مارك» مرة واحدة. يتوقّف عند دورك، ويتابع بعد اختيارك. مرّر بيدك لتستوقف حركة الصفحة.","Start Listen once. I’ll wait for your answer, then continue. Scroll by hand to take over.","Dinle’ye bir kez dokun. Yanıtını bekler, ardından devam ederim. Elle kaydırınca sayfa takibi durur.")}</p>`;
  $("readerPrefs").insertAdjacentHTML("beforeend",'<p id="screenNote" class="note" role="status"></p>');
  $("readerPrefs").insertAdjacentHTML("beforeend",`<p class="note">${t(
-  "شغّل الشرح، ثم اقفل الشاشة أو افتح تطبيقًا آخر. اترك مارك مفتوحًا في الخلفية. يمكنك الإيقاف والمتابعة من شاشة القفل حسب دعم جهازك. يتوقّف الشرح عندما يحين دورك لتجرّب.",
-  "Start listening, then lock your screen or switch apps. Leave Mark open in the background. Use the lock screen to pause or resume where supported. Narration waits when it’s your turn to practice.",
-  "Dinlemeyi başlat, sonra ekranı kilitle veya başka bir uygulamaya geç. Mark arka planda açık kalsın. Desteklenen cihazlarda kilit ekranından duraklatıp sürdürebilirsin. Alıştırma sırası sana gelince anlatım bekler."
+  "المس كلمة في نص مارك لتسمع منها. اضغط وجهه للإيقاف أو المتابعة، وافتح النقاط الثلاث للسرعة والتنقّل. يدعم تشغيل الخلفية وشاشة القفل حسب جهازك.",
+  "Tap a word in Mark’s text to start there. Tap his face to pause or resume. Use the three dots for speed and navigation. Background and lock-screen playback depend on your device.",
+  "Mark’ın metninde bir kelimeye dokunarak oradan dinle. Duraklatmak veya sürdürmek için yüzüne, hız ve geçişler için üç noktaya dokun. Arka plan ve kilit ekranı desteği cihazına bağlıdır."
  )}</p>`);
  const on=id=>$(id).checked;
  for(const [id] of options){
@@ -53,150 +49,89 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    remember(id,on(id)?"on":"off");
    if(id==="followRead")setFollow(on(id));
    if(id==="autoParts"&&enabled&&!course()&&!audio?.ended)start(index,audio?audio.currentTime-partStart:0);
-   if(id==="textCue")speech.classList.toggle("noWord",!on(id));
+   if(id==="textCue")note.classList.toggle("noWord",!on(id));
    if(id==="autoReact"&&enabled&&!on(id))pause();
   };
  }
- speech.className="mrDock";
- speech.setAttribute("role","region");
- speech.setAttribute("aria-label",label.name);
- speech.innerHTML=`<div class="mrBody">
- <div class="mrBar"><div class="mrIdentity"><button type="button" id="mr-move"><i aria-hidden="true"></i>${q(".brand svg").outerHTML}</button><b>${label.mark}</b><bdi id="mr-count" dir="ltr"></bdi></div>
- <span role="status" id="mr-state"></span><button type="button" id="mr-follow">${svg("follow")}<span>${label.follow}</span></button>${button("compact")}${button("close")}</div>
- <p id="mr-words"></p>
- <div class="mrBottom"><div class="mrActions" dir="ltr">${button("prev")}${button("play")}${button("next")}</div>
- <div class="mrSeek" dir="ltr"><input type="range" min="0" max="1000" step="1" value="0" id="mr-pos" aria-label="${label.seek}"><bdi id="mr-time">0:00</bdi></div>
- <button id="mr-speed" type="button" dir="ltr"></button></div></div>`;
+
+ // Keep the audio node mounted across changes of step. Only the visible words
+ // and the tiny in-context controls travel through the lesson.
+ const note=document.createElement("span");
+ note.id="mr-note";note.setAttribute("role","group");note.setAttribute("aria-label",label.name);
+ const extra=t("خيارات القراءة","Reading options","Okuma seçenekleri");
+ note.innerHTML=`<span class="mrLead">
+ <button type="button" id="mr-play">${q(".brand svg").outerHTML}<i aria-hidden="true"></i></button>
+ <span class="mrMeta"><strong>${label.mark}</strong><bdi id="mr-count" dir="ltr"></bdi><span class="mrWave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+ <button type="button" id="mr-extra" aria-label="${extra}" title="${extra}" aria-controls="mr-actions" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+ ${button("close")}</span>
+ <span id="mr-actions" hidden><span class="mrSteps" dir="ltr">${button("prev")}${button("next")}</span>
+ <button id="mr-speed" type="button" dir="ltr"></button><button type="button" id="mr-follow">${svg("follow")}</button>
+ <span class="mrSeek" dir="ltr"><input type="range" min="0" max="1000" step="1" value="0" id="mr-pos" aria-label="${label.seek}"><bdi id="mr-time">0:00</bdi></span></span>
+ <span id="mr-state" role="status"></span><span id="mr-words"></span>`;
+ const parking=document.createElement("span");
+ parking.hidden=true;speech.after(parking);parking.append(note);
  const status=$("mr-state"),caption=$("mr-words"),playBtn=$("mr-play"),bar=$("mr-pos");
- const speedButton=$("mr-speed"),followButton=$("mr-follow");
+ const speedButton=$("mr-speed"),followButton=$("mr-follow"),extraBtn=$("mr-extra"),actions=$("mr-actions"),count=$("mr-count"),stampNode=$("mr-time");
+ const prevBtn=$("mr-prev"),nextBtn=$("mr-next"),closeBtn=$("mr-close");
+ const more=open=>{extraBtn.setAttribute("aria-expanded",String(open));actions.hidden=!open;};
+ extraBtn.onclick=()=>{more(actions.hidden);if(!actions.hidden)reveal()};
+ hear.setAttribute("aria-controls",note.id);
  const clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
  const calm=()=>reduceMotion.matches||$("calmMode").checked;
  const enabledClass="markReading";
  const langCode=()=>lang()==="ar"?"rtl":"ltr";
  let enabled=false,manualPause=false,following=false,revision=0,session=[],index=0,audio=null,activeNode=null;
  let timer=0,viewTask=0,serial=0,highlight=-1,words=[],timings=[],sentences=[],readView="",scrollDelay=0;
- let lastTouch=0,firstX=0,folded=false,editing=false,touching=false;
- let scrollFrame=0,measureFrame=0,layoutFrame=0,settle=0,room=-1;
- let lineNodes=null,lines=[],lineHeight=0,lineTop=0,visibleRows=2,lastClock="",lastPosition=-1;
+ let lastTouch=0,firstX=0,touching=false;
+ let scrollFrame=0,measureFrame=0,settle=0,lastClock="",lastPosition=-1;
  const raf=fn=>window.requestAnimationFrame(fn);
  const cancel=id=>window.cancelAnimationFrame(id);
- const fold=$("mr-compact");
- const keyboardInput=el=>el?.matches?.("textarea:not([readonly]),[contenteditable=true],input:not([type=range],[type=checkbox],[type=radio],[type=file],[readonly])");
- function mini(){
-  const collapsed=folded||editing;document.body.classList.toggle("typingMark",editing);
-  speech.classList.toggle("mrMini",collapsed);
-  const title=collapsed?"expand":"compact";
-  fold.title=label[title];fold.setAttribute("aria-label",label[title]);
-  fold.setAttribute("aria-expanded",String(!collapsed));fold.innerHTML=svg(title);
-  speech.style.setProperty("--keyboard",Math.max(0,editing&&window.visualViewport?window.innerHeight-window.visualViewport.height-window.visualViewport.offsetTop:0)+"px");
-  if(enabled){reposition();frame();layoutWords();}
- }
- // Relative to the free viewport so rotations and browser bars stay safe.
- const grip=$("mr-move");
- let drag=null,offsetX=0,offsetY=0,placeX=.5,placeY=0,motion=null,dragFrame=0,ignoreClick=false;
- const clamp=x=>Math.max(0,Math.min(1,x));
- function bounds(){
-  const r=speech.getBoundingClientRect();
-  return {span:Math.max(0,window.innerWidth-r.width-16),rise:Math.max(0,r.top-offsetY-q("header").getBoundingClientRect().bottom-8)};
- }
- const translate=(x,y)=>"translate3d("+x+"px,"+y+"px,0)";
- function place(limit){
-  offsetX=limit?Math.round((placeX-.5)*limit.span):0;
-  offsetY=limit?-Math.round(placeY*limit.rise):0;
-  speech.style.transform=offsetX||offsetY?translate(offsetX,offsetY):"";
- }
- function reposition(){
-  if(!enabled||drag?.moving)return;
-  motion?.cancel();place(folded&&!editing?bounds():null);
-  grip.title=!folded?label.drag:placeY>.5?label.lower:label.raise;
-  grip.setAttribute("aria-label",grip.title);
- }
- function easeIn(before){
-  if(!enabled||calm()||!speech.animate)return;
-  const after=speech.getBoundingClientRect();
-  const dx=before?before.left+before.width/2-after.left-after.width/2:0;
-  const dy=before?Math.max(q("header").getBoundingClientRect().bottom+6-after.top,before.bottom-after.bottom):Math.min(window.innerHeight-after.bottom,10);
-  motion=speech.animate([
-   {transform:translate(offsetX+dx,offsetY+dy)},
-   {transform:translate(offsetX,offsetY)}
-  ],{duration:Math.abs(dy)>120?240:165,easing:"cubic-bezier(.2,.76,.23,1)"});
- }
- function foldPlayer(){
-  if(drag?.moving)return;
-  const before=speech.getBoundingClientRect();
-  folded=!speech.classList.contains("mrMini");editing=false;mini();easeIn(before);
-  clearTimeout(settle);settle=setTimeout(()=>{if(enabled)reveal();},260);
- }
- fold.onclick=foldPlayer;
- grip.onclick=e=>{
-  if(ignoreClick&&e.detail){ignoreClick=false;return;}
-  if(!folded){foldPlayer();return;}
-  const before=speech.getBoundingClientRect();
-  placeY=placeY>.5?0:1;placeX=.5;reposition();easeIn(before);
- };
- // Dragging only the portrait leaves caption seeking, buttons and scrubber alone.
- grip.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0||editing||drag)return;
-  motion?.cancel();ignoreClick=false;
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moving:false};
-  grip.setPointerCapture(e.pointerId);
- };
- grip.onpointermove=e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  if(!drag.moving){
-   if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
-   stopScroll();ignoreClick=true;
-   if(!folded){folded=true;mini();}
-   drag.moving=true;drag.limit=bounds();
-   const r=grip.getBoundingClientRect();
-   drag.centerX=r.left+r.width/2-offsetX;drag.centerY=r.top+r.height/2-offsetY;
-   speech.classList.add("mrDragging");
+ const keyboardInput=el=>el?.matches?.("textarea:not([readonly]),[contenteditable=true],input:not([type=range],[type=checkbox],[type=radio],[type=button],[readonly])");
+ const resolve=ref=>typeof ref==="string"?q(ref):ref;
+ let restoreText=null;
+ function releaseText(){
+  if(restoreText){
+   const {box,children}=restoreText;
+   if(box.contains(note))box.replaceChildren(...children);
+   restoreText=null;
   }
-  const limits=drag.limit;
-  placeX=limits.span?clamp(.5+(e.clientX-drag.centerX)/limits.span):.5;
-  placeY=limits.rise?clamp((drag.centerY-e.clientY)/limits.rise):0;
-  if(!dragFrame)dragFrame=raf(()=>{dragFrame=0;if(drag?.moving)place(limits);});
- };
- function drop(e){
-  if(!drag||(e&&e.pointerId!==drag.id))return;
-  const moved=drag.moving;
-  drag=null;cancel(dragFrame);dragFrame=0;
-  speech.classList.remove("mrDragging");
-  if(moved)reposition();
  }
- grip.onlostpointercapture=grip.onpointerup=grip.onpointercancel=drop;
-
-
+ function placeText(ref){
+  const focused=note.contains(document.activeElement)?document.activeElement:null;
+  releaseText();
+  const field=resolve(ref);
+  let el=field?.isConnected&&field.getClientRects().length?field:null;
+  // A field, label, link, list of buttons, or live result must keep its own
+  // text, semantics and handlers. Put Mark just outside those controls.
+  if(!el||el===hear||el===document.body||!el.closest('main'))el=$("utility");
+  const source=el.matches(".mrAnswer")?el:el.matches(".tdStep")?q("p",el):null;
+  if(source){
+   restoreText={box:source,children:Array.from(source.childNodes)};
+   source.replaceChildren(note);
+  }else if(el.matches("#tpFollow,.tdRow,.mrPick,.tdHeading,.libCard,.mrAnswer,#mlShelf,#real .how li")){
+   if(note.parentElement!==el)el.append(note);
+  }else{
+   const parent=el.closest('.workshops,.jChoices,.libTools,#questionForm,#probeForm,.cost-total,.platform-step,.jKeep,.tdVisit');
+   let anchor=parent||el.closest("label,a,button,summary,form")||el;
+   if(anchor.matches("summary"))anchor=anchor.parentElement;
+   if(anchor.matches("#hearMark"))anchor=$("utility");
+   if(anchor.matches("fieldset")&&anchor.closest("form"))anchor=anchor.closest("form");
+   if(anchor.parentElement?.matches("ul,ol"))anchor.append(note);
+   else if(anchor.nextElementSibling!==note)anchor.after(note);
+  }
+  note.classList.toggle('mrInText',!!source);
+  if(focused?.isConnected&&!focused.closest("[hidden]"))focused.focus({preventScroll:true});
+ }
  function screenChange(){
   if(!enabled)return;
-  const input=document.activeElement;
-  const typing=!!keyboardInput(input)&&(window.innerWidth<760||window.innerHeight<560);
-  if(typing)stopScroll();
-  if(editing!==typing||typing){editing=typing;mini();}
   clearTimeout(settle);
-  settle=setTimeout(()=>{
-   if(!enabled)return;
-   reposition();layoutWords();frame();
-   if(!typing){reveal();return;}
-   if(!following||touching||document.activeElement!==input||!input.closest(".view"))return;
-   const rect=input.getBoundingClientRect(),bottom=speech.getBoundingClientRect().top-8;
-   const difference=Math.min(rect.bottom-bottom,rect.top-q("header").offsetHeight-6);
-   if(difference>3)movePage(difference);
-  },145);
+  settle=setTimeout(()=>{if(enabled&&!keyboardInput(document.activeElement))reveal()},150);
  }
- document.addEventListener("focusin",e=>{if(keyboardInput(e.target)||editing)screenChange();});
- document.addEventListener("focusout",()=>{if(editing)raf(screenChange);});
  window.visualViewport?.addEventListener("resize",screenChange);
  window.addEventListener("resize",screenChange);
- const frame=()=>{
-  const h=speech.hidden?0:Math.ceil(speech.getBoundingClientRect().height)+18;
-  if(h!==room){room=h;document.documentElement.style.setProperty("--mark-room",h+"px");}
- };
- if(window.ResizeObserver){
-  new window.ResizeObserver(frame).observe(speech);
-  new window.ResizeObserver(()=>{if(enabled)layoutWords();}).observe(caption);
- }
- document.fonts?.ready.then(()=>{if(enabled)layoutWords()});
+ document.fonts?.ready.then(screenChange);
+
+
  const entry=(id,el,parts=[])=>({id,el,parts});
  const activeTool=()=>q("[data-tool][aria-pressed=true]")?.dataset.tool||"chatgpt";
  const toolKey=()=>({chatgpt:"aiChatgpt",codex:"aiCodex",claude:"aiClaude"})[activeTool()];
@@ -352,7 +287,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
 
  // The original MP3 is the only clock, including after seeking or a speed change.
  function setPlay(mode){
-  playBtn.innerHTML=svg(mode);
+  playBtn.querySelector("i").innerHTML=svg(mode);playBtn.dataset.state=mode;
   updateShelf();
   playBtn.title=label[mode];playBtn.setAttribute("aria-label",label[mode]);
  }
@@ -396,51 +331,51 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   }
   scrollFrame=raf(step);
  }
+
  function reveal(){
   if(measureFrame||!enabled||!following||touching||manualPause)return;
   measureFrame=raf(()=>{
    measureFrame=0;
-   if(!enabled||!following||!activeNode?.isConnected||document.hidden||manualPause||touching||keyboardInput(document.activeElement))return;
-   let top=q("header").getBoundingClientRect().bottom+15;
-   const dock=speech.getBoundingClientRect();
-   let end=dock.top-16;
-   if(folded&&placeY>.5){
-    top=dock.bottom+12;
-    const nav=q("header nav").getBoundingClientRect();
-    end=(nav.top>window.innerHeight/2?nav.top:window.innerHeight)-14;
-   }
+   if(!enabled||!following||!note.isConnected||document.hidden||manualPause||touching||keyboardInput(document.activeElement))return;
+   const top=q("header").getBoundingClientRect().bottom+12;
+   const nav=q("header nav").getBoundingClientRect();
+   const view=window.visualViewport?.height||window.innerHeight;
+   const end=(nav.top>view*.5?Math.min(view,nav.top):view)-12;
    if(end<=top)return;
-   let r=activeNode.getBoundingClientRect();
-   if(activeNode.id==="tpFollow"&&r.height>end-top){
-    const screen=$("tpStage"),hit=$("tpHit");
-    r=screen.getBoundingClientRect();
-    if(r.height>end-top&&!hit.hidden)r=hit.getBoundingClientRect();
+   const room=end-top,rect=(note.closest(".tdStep")||note).getBoundingClientRect();
+   let r=rect;
+   const pair=other=>({top:Math.min(other.top,rect.top),bottom:Math.max(other.bottom,rect.bottom)});
+   const current=activeNode?.isConnected?activeNode:null;
+   if(current){
+    const other=current.id==="tpFollow"?$("tpStage"):current;
+    let group=pair(other.getBoundingClientRect());
+    if(group.bottom-group.top>room&&current.id==="tpFollow"&&!$("tpHit").hidden)group=pair($("tpHit").getBoundingClientRect());
+    if(group.bottom-group.top<=room)r=group;
+    const rail=current.closest(".workshops");
+    if(rail&&rail.scrollWidth>rail.clientWidth){
+     const a=current.getBoundingClientRect(),b=rail.getBoundingClientRect();
+     if(a.left<b.left-3||a.right>b.right+3)rail.scrollBy({left:(a.left+a.right-b.left-b.right)/2,behavior:calm()?"auto":"smooth"});
+    }
    }
-   if(activeNode.matches("#test h2,#test .option")){
-    const group=$("test").getBoundingClientRect();
-    if(group.height<=end-top)r=group;
+   if(rect.height>room){
+    const w=words[Math.max(0,highlight)]?.getBoundingClientRect();
+    if(w&&highlight>0){r={top:w.top-9,bottom:w.bottom+9}}
+    else r={top:rect.top,bottom:rect.top+Math.min(room,115)};
    }
-   // Leave an already readable target still. Oversized cards align to their first line.
-   if(r.top<top-4||r.bottom>end+4){
-    const room=end-top-r.height;
-    if(room>=0||Math.abs(r.top-top)>8)movePage(r.top-top-Math.max(0,room*.32));
-   }
-   const rail=activeNode.closest(".workshops");
-   if(rail&&rail.scrollWidth>rail.clientWidth){
-    const rect=rail.getBoundingClientRect();
-    if(r.left<rect.left-3||r.right>rect.right+3)rail.scrollBy({left:(r.left+r.right-rect.left-rect.right)/2,behavior:calm()?"auto":"smooth"});
-   }
+   if(r.top<top-3||r.bottom>end+3)movePage(r.top-top-Math.max(0,room-(r.bottom-r.top))*.28);
   });
  }
  function light(ref){
-  const el=typeof ref==="string"?q(ref):ref;
-  if(el===activeNode||!el?.isConnected||!el.getClientRects().length)return;
+  const el=resolve(ref);
+  if(el===activeNode||!el?.isConnected||!el.getClientRects().length||el===document.body)return;
   activeNode?.classList.remove("mrCurrent");
   stopScroll();activeNode=el;el.classList.add("mrCurrent");
   reveal();
  }
+
+
  function detach(){
-  stopScroll();cancel(layoutFrame);clearTimeout(timer);
+  stopScroll();clearTimeout(timer);
   bookmark(true);lastSaved=-1;
   timeline=[];partStart=partLength=0;
   if(audio){
@@ -457,11 +392,11 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   window.markTools?.mute?.();
   revision++;serial++;clearTimeout(settle);clearTimeout(viewTask);clearTimeout(scrollDelay);
   if(enabled)mediaControls(false);
-  drop();motion?.cancel();motion=null;placeX=.5;placeY=0;
-  detach();enabled=false;manualPause=false;folded=false;editing=false;speech.hidden=true;session=[];updateShelf();
+  releaseText();parking.append(note);more(false);
+  detach();enabled=false;manualPause=false;speech.hidden=true;session=[];updateShelf();
   hear.setAttribute("aria-expanded","false");hear.lastElementChild.textContent=listen;
-  document.body.classList.remove(enabledClass,"typingMark");
-  lineNodes=null;words=[];lines=[];caption.replaceChildren();frame();window.scheduleSlides?.();
+  document.body.classList.remove(enabledClass);
+  words=[];caption.replaceChildren();window.scheduleSlides?.();
  }
  function pause(){
   stopScroll();manualPause=true;audio?.pause();setPlay("play");status.textContent=label.pause;
@@ -480,44 +415,15 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    if(/[.!?؟…]["”’»]?$/.test(part))s++;
    return node;
   });
-  lineNodes=document.createElement("bdi");lineNodes.className="mrLines";lineNodes.dir=langCode();
-  lineNodes.append(fragment);caption.append(lineNodes);
-  highlight=-1;lineTop=0;lines=[];lastPosition=-1;lastClock="";layoutWords();
- }
- // Read word positions once per layout. Only the transcript strip moves, a single row at a time.
- function layoutWords(){
-  cancel(layoutFrame);
-  layoutFrame=raf(()=>{
-   if(!enabled||!lineNodes||!caption.clientHeight)return;
-   lineHeight=parseFloat(getComputedStyle(lineNodes).lineHeight);
-   if(!lineHeight)return;
-   visibleRows=Math.max(1,Math.round(caption.clientHeight/lineHeight));
-   lines=words.map(el=>Math.round(el.offsetTop/lineHeight));
-   paintLine(Math.max(0,highlight),true);
-  });
- }
- function paintLine(at,instant=false){
-  if(!lineNodes||!Number.isFinite(lines[at]))return;
-  const desired=Math.max(0,lines[at]-visibleRows+1);
-  if(!instant&&desired===lineTop)return;
-  const y=desired*lineHeight;
-  const snap=instant||calm()||Math.abs(lineTop-desired)>1||audio?.seeking;
-  lineTop=desired;
-  // Native scroll for reduced motion, including styles that disable transforms.
-  if(calm()){
-   lineNodes.style.transition="none";lineNodes.style.transform="none";caption.scrollTop=y;
-  }else{
-   if(caption.scrollTop)caption.scrollTop=0;
-   lineNodes.style.transition=snap?"none":"transform 215ms cubic-bezier(.18,.65,.3,1)";
-   lineNodes.style.transform="translate3d(0,"+(-y)+"px,0)";
-  }
+  caption.append(fragment);
+  highlight=-1;lastPosition=-1;lastClock="";
  }
  function paintWord(at){
   if(at===highlight||!words[at])return;
   if(words[highlight])words[highlight].classList.remove("mrActive");
   highlight=at;
   words[at].classList.add("mrActive");
-  paintLine(at);
+  if((note.closest(".tdStep")||note).offsetHeight>window.innerHeight*.65&&!scrollFrame)reveal();
   const cue=session[index];
   if(!cue)return;
   if(cue.parts.length){
@@ -535,11 +441,11 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   const progress=Math.min(1000,Math.round(now/partLength));
   if(progress!==lastPosition){
    if(readView.startsWith("tools")&&activeNode?.id==="tpFollow")window.markTools?.progress?.(progress/1000);
-   lastPosition=progress;bar.value=progress;bar.style.setProperty("--position",(progress/10)+"%");speech.style.setProperty("--elapsed",progress/1000);
+   lastPosition=progress;bar.value=progress;bar.style.setProperty("--position",(progress/10)+"%");note.style.setProperty("--elapsed",progress/1000);
   }
   const stamp=clock(now/1000);
   if(lastClock!==stamp){
-   lastClock=stamp;$("mr-time").textContent=stamp;bar.setAttribute("aria-valuetext",stamp+" / "+clock(partLength));
+   lastClock=stamp;stampNode.textContent=stamp;bar.setAttribute("aria-valuetext",stamp+" / "+clock(partLength));
   }
   let at=0;
   if(timings.length){
@@ -550,7 +456,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  }
  function fail(message=label.failed){
   stopScroll();clearTimeout(timer);status.textContent=message;setPlay("play");
-  speech.classList.add("mrError");playback("none");
+  note.classList.add("mrError");playback("none");
   document.body.classList.remove("isVoicing");
  }
  function requestPlay(a){
@@ -560,7 +466,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   a.play().catch(error=>{
    if(run!==revision||a!==audio||manualPause)return;
    if(error.name==="NotSupportedError"||a.error?.code===4){fail(label.unsupported);return;}
-   status.textContent=label.blocked;setPlay("play");
+   note.classList.add("mrError");status.textContent=label.blocked;setPlay("play");
   });
  }
  // All narration files are verified at build time: ID3 (44 bytes), one
@@ -600,16 +506,17 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  function renderPart(n){
   index=n;
   const item=session[n],loc=lang();
-  speech.dataset.track=item.id;
-  $("mr-prev").disabled=n===0;
-  $("mr-next").disabled=n+1>=session.length;
-  $("mr-count").textContent=(n+1)+" / "+session.length;
-  bar.value=0;bar.style.setProperty("--position","0%");speech.style.setProperty("--elapsed",0);$("mr-time").textContent="0:00";
+  speech.dataset.track=item.id;note.dataset.track=item.id;count.hidden=session.length===1;
+  prevBtn.disabled=n===0;
+  nextBtn.disabled=n+1>=session.length;
+  count.textContent=(n+1)+" / "+session.length;
+  bar.value=0;bar.style.setProperty("--position","0%");note.style.setProperty("--elapsed",0);stampNode.textContent="0:00";
   timings=window.markBundles[loc].index[item.id][3];
-  showText(window.markTexts[loc][item.id]);frame();
-  const target=readView.startsWith("tools")?window.markTools?.guided?.(item.id,item.el,session.length>1):null;
-  light(target||item.el);
-  if(target?.id==="tpFollow")reveal();
+  showText(window.markTexts[loc][item.id]);
+  if(item.here&&item.el.matches(".tdStep"))window.markTools.align?.(item.el);
+  const target=readView.startsWith("tools")&&!item.here?window.markTools?.guided?.(item.id,item.el,session.length>1):null;
+  placeText(target||item.el);
+  light(target||item.el);reveal();
  }
  function syncPart(){
   if(!timeline.length||!audio)return;
@@ -632,7 +539,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  async function start(n,offset=0){
   if(!enabled||!session[n])return;
   const run=++revision,loc=lang();
-  detach();speech.classList.remove("mrError");
+  detach();note.classList.remove("mrError");
   status.textContent=label.load;setPlay(manualPause?"play":"pause");bar.disabled=true;
   try{
    renderPart(n);
@@ -666,7 +573,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
    };
    node.onplaying=()=>{
     if(node!==audio||run!==revision||node.paused)return;
-    document.body.classList.add("isVoicing");setPlay("pause");playback("playing");mediaTitle();
+    note.classList.remove("mrError");document.body.classList.add("isVoicing");setPlay("pause");playback("playing");mediaTitle();
     status.textContent="";bar.disabled=false;tick();
    };
    node.onpause=()=>{
@@ -825,12 +732,12 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(opening){
    enabled=true;mediaControls(true);document.body.classList.add(enabledClass);
    window.scheduleSlides?.();setFollow(on("followRead"));
-   speech.classList.toggle("noWord",!on("textCue"));
+   note.classList.toggle("noWord",!on("textCue"));
    hear.setAttribute("aria-expanded","true");
    hear.lastElementChild.textContent=label.stop;
   }
-  speech.hidden=false;mini();screenChange();if(opening)easeIn();
-  if(user)manualPause=false;
+  speech.hidden=false;
+  if(user){manualPause=false;if(!opening)setFollow(on("followRead"))}
   if(course()||items[0].course)detach();
   session=items;readView=viewKey();
   start(n,offset);
@@ -863,7 +770,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(!enabled)return;
   const tag=++serial;
   const changed=readView!==viewKey();
-  if(changed){revision++;detach();}
+  if(changed){revision++;releaseText();parking.append(note);detach();}
   viewTask=setTimeout(()=>{
    if(tag!==serial||!enabled)return;
    if(changed||readView!==viewKey()){
@@ -881,13 +788,13 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   }
   launch(items,0,true);
  };
- $("mr-close").onclick=()=>{
+ closeBtn.onclick=()=>{
   const ref=activeNode;close();
-  const restore=ref?.matches("button,a,input,summary")?ref:hear;
+  const restore=ref?.isConnected&&ref.matches("button,a,input,summary")?ref:hear;
   restore.focus({preventScroll:true});
  };
- $("mr-prev").onclick=()=>{manualPause=false;jump(index-1);};
- $("mr-next").onclick=()=>{manualPause=false;jump(index+1);};
+ prevBtn.onclick=()=>{manualPause=false;jump(index-1);};
+ nextBtn.onclick=()=>{manualPause=false;jump(index+1);};
  followButton.onclick=()=>setFollow(!following);
  playBtn.onclick=()=>{
   if(audio&&!audio.paused&&!audio.error){pause();return;}
@@ -899,11 +806,20 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  };
  bar.oninput=()=>{if(audio&&Number.isFinite(audio.duration)){seek(partStart+Number(bar.value)*partLength/1000);}};
  caption.onclick=e=>{
-  if(!audio||e.target.dataset.at===undefined||!Number.isFinite(audio.duration))return;
-  seek(partStart+(timings[Number(e.target.dataset.at)]||0)/1000);
+  if(e.target.dataset.at===undefined)return;
+  if(!audio||!Number.isFinite(audio.duration)){
+   const ms=timings[Number(e.target.dataset.at)];
+   if(Number.isFinite(ms)){manualPause=false;start(index,ms/1000)}
+   return;
+  }
+  if(window.getSelection()?.isCollapsed===false)return;
+  const n=Number(e.target.dataset.at);
+  const point=timings[n]??(1000*partLength*n/words.length);
+  manualPause=false;seek(partStart+point/1000);
+  if(audio.paused)requestPlay(audio);
  };
  function releaseScroll(e){
-  if(enabled&&following&&e.target!==bar&&!grip.contains(e.target))setFollow(false);
+  if(enabled&&following&&e.target!==bar)setFollow(false);
  }
  document.addEventListener("wheel",releaseScroll,{passive:true});
  document.addEventListener("touchstart",e=>{
@@ -919,10 +835,11 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  function lift(e){if(!e.touches.length)touching=false;}
  document.addEventListener("touchend",lift,{passive:true,capture:true});
  document.addEventListener("touchcancel",lift,{passive:true,capture:true});
- reduceMotion.addEventListener("change",()=>{stopScroll();layoutWords()});
- $("calmMode").addEventListener("change",()=>{stopScroll();layoutWords()});
+ reduceMotion.addEventListener("change",()=>{stopScroll();screenChange()});
+ $("calmMode").addEventListener("change",()=>{stopScroll();screenChange()});
  document.addEventListener("keydown",e=>{
   if(!enabled)return;
+  if(e.key==="Escape"&&!actions.hidden){more(false);extraBtn.focus({preventScroll:true});return;}
   if(e.key==="Escape"&&!e.defaultPrevented)close();
   if(["PageUp","PageDown","Home","End"].includes(e.key))releaseScroll(e);
  });
@@ -930,7 +847,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(!enabled)return;
   touching=false;
   if(document.hidden){bookmark(true);stopScroll();clearTimeout(timer);if(!on("backgroundPlay")&&(audio&&!audio.paused||status.textContent===label.load))pause();}
-  else{tick();position();layoutWords();reveal();}
+  else{tick();position();reveal();}
  });
 
  // Only hand-authored, local lesson keys may start audio. Never send learners' text to a service.
@@ -996,7 +913,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   },370);
  }
  document.addEventListener("input",e=>{
-  if(!enabled||manualPause||!on("autoReact"))return;
+  if(!enabled||manualPause||!on("autoReact")||note.contains(e.target))return;
   const el=e.target;
   if(el.id==="libQuery"||el.id==="search"){
    clearTimeout(scrollDelay);scrollDelay=setTimeout(()=>showMatches(),600);
@@ -1004,7 +921,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(el.closest("#costs"))priceNow();
  });
  document.addEventListener("change",e=>{
-  if(!enabled||manualPause||!on("autoReact"))return;
+  if(!enabled||manualPause||!on("autoReact")||note.contains(e.target))return;
   const el=e.target;
   if(el.matches("#jPreview input[type=checkbox]")){
    feedback(q("#jProof b")?"listPassed":"ticked","#jProof");
@@ -1015,7 +932,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(el.matches(".platform-step input"))feedback(list()[1+all(".platform-step input").indexOf(el)].id,el.closest("label"));
  });
  document.addEventListener("submit",e=>{
-  if(!enabled||manualPause||!on("autoReact"))return;
+  if(!enabled||manualPause||!on("autoReact")||note.contains(e.target))return;
   const el=e.target;
   if(el.id==="questionForm")launch([helperEntry()]);
   if(el.id==="teachBot"){
@@ -1026,7 +943,7 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
   if(el.closest("#jPreview"))feedback(q("#jProof b")?"listPassed":$("taskEntry").value.trim()||!q("#jPreview li")?"journey5":"added","#jProof");
  });
  document.addEventListener("click",e=>{
-  if(!enabled||manualPause||!on("autoReact")||speech.contains(e.target))return;
+  if(!enabled||manualPause||!on("autoReact")||note.contains(e.target)||speech.contains(e.target))return;
   const el=e.target.closest("button,summary,a");
   if(!el||el.closest(".mrInline,#hearMark,#mlShelf,#aiFinder")||el.matches("[data-tool],[data-platform]"))return;
   if(el.matches("summary")){
@@ -1101,6 +1018,18 @@ window.makeMarkGuide=({speech,hear,clip,t,pref,remember,stopSample,dispose,lang,
  window.markTools.changed=()=>{if(enabled&&readView.startsWith("tools"))close();};
  window.markTools.lesson=(items=window.markTools.entries())=>launch(items.map(([id,el])=>({...entry(id,el),lesson:true})),0,true);
  window.markTools.play=(id,el)=>launch([entry(id,el)],0,true);
+ window.markTools.readHere=(id,el,at=0)=>{
+  if(!window.markTexts[lang()][id])return;
+  window.markTools.mute?.();
+  const clipInfo=window.markBundles[lang()].index[id];
+  const time=(clipInfo[3][at]||0)/1000;
+  if(enabled&&session[index]?.here&&session[index].el===el&&session[index].id===id&&audio&&!audio.error&&Number.isFinite(audio.duration)){
+   manualPause=false;seek(partStart+time);if(audio.paused)requestPlay(audio);return;
+  }
+  const items=el.matches(".tdStep")?window.markTools.entries().map(([key,section])=>({...entry(key,section),here:true})):[{...entry(id,el),here:true}];
+  const pos=items.findIndex(item=>item.el===el);
+  if(pos>=0)launch(items,pos,true,time);
+ };
  window.markClipFeedback=feedback;
  return {close,feedback,setSpeed,changeLanguage,refresh,quiet};
 };

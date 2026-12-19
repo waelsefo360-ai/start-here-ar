@@ -746,14 +746,14 @@ const audioPref="speaker."+lang;
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Keep the change notes available in Device after dismissing the home summary.
- const release="4.4.1";
+ const release="4.5";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["compass",t("جرّب على الشاشة","Try it on screen","Ekranda dene"),t("تظهر صور الأداة المختارة أولًا. اضغط داخل الإطار الأزرق وتابع إلى الخطوة التالية دون مغادرة الدرس.","The selected tool loads first. Tap the blue frame to advance without leaving the lesson.","Önce seçilen araç yüklenir. Dersten çıkmadan ilerlemek için mavi çerçeveye dokun.")],
-  ["video",t("صور وفيديو من الهاتف","Images and videos on mobile","Telefonda görsel ve video"),t("تعرّف على مكان الوصف والتوليد والحفظ. ميّز لقطات المواقع والناشرين عن المحاكاة التدريبية.","Locate prompts, generation and saving. Labels distinguish real captures from practice screens.","İstem, üretim ve kayıt adımlarını bul. Etiketler gerçek görüntüleri alıştırmalardan ayırır.")],
-  ["chat",t("تابع مارك أو جرّب بنفسك","Watch Mark or practise","Mark’ı izle veya dene"),t("شغّل الدرس لتتبدّل الصور مع الشرح، أو اسمع خطوة واحدة وكرّرها من دون استهلاك رصيد.","Play the lesson for synced visuals or repeat a single step. Practice uses no credits.","Dersi eş zamanlı görsellerle dinle veya bir adımı tekrarla. Alıştırma kredi harcamaz.")]
+  ["chat",t("اسمع من مكانك","Listen in place","Olduğun yerden dinle"),t("المس كلمة في خطوات الأداة ليبدأ مارك من عندها. اضغط وجهه لتوقف أو تكمّل، والنقاط الثلاث لتغيير السرعة.","Tap a word in a tool’s steps to start there. Tap Mark to pause or resume. Use the three dots for speed.","Araç adımlarında bir kelimeye dokun. Mark ile duraklat veya sürdür. Hız için üç noktayı kullan.")],
+  ["compass",t("درس يناسب فكرتك","Find a lesson","Dersini bul"),t("افتح دليل الأدوات واختر «شو بدك تعمل؟». اكتب طلبك أو استكشف مكتبات الذكاء بلا مفتاح.","Open the tool guide and describe your goal or explore AI libraries that run without keys.","Araç rehberinde hedefini yaz veya anahtarsız yapay zekâ kütüphanelerini keşfet.")],
+  ["video",t("جرّب ثم اختبر نفسك","Practise and check","Dene ve kendini sına"),t("بعد التدريب المصوّر رتّب الخطوات. إذا احترت، اسمع تلميح مارك ثم حاول من جديد.","After the visual practice, put the steps in order. Listen to Mark’s hint if you get stuck.","Görsel alıştırma sonrası adımları sırala. Takılırsan Mark’ın ipucunu dinle.")]
  ];
- const moreText=t("تدريب مصوّر مع مارك","Visual practice with Mark","Mark ile görsel alıştırma");
+ const moreText=t("مارك يقرأ من مكانك","Read along with Mark","Mark ile birlikte oku");
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  function releaseCard(target,id){
