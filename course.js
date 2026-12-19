@@ -102,7 +102,14 @@
  if("IntersectionObserver" in window)new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;resume()}).observe(stage);
  mq.addEventListener?.("change",resume);document.addEventListener("visibilitychange",resume);resume();
  for(const el of document.querySelectorAll("details"))el.addEventListener("toggle",()=>{if(el.open)for(const d of document.querySelectorAll("details[open]"))if(d!==el)d.open=false});
- function installed(){if(navigator.standalone||matchMedia("(display-mode:standalone)").matches||pref("marklearn.install.v1"))document.querySelector(".install").hidden=true}
+ function installed(){
+  document.querySelector(".install").hidden=Boolean(navigator.standalone||matchMedia("(display-mode:standalone)").matches||pref("marklearn.install.v1"));
+ }
+ addEventListener("storage",e=>{if(!e.key||e.key==="marklearn.install.v1")installed()});
+ for(const a of list.children)a.addEventListener("click",()=>{
+  const here=nav.find(n=>n.hasAttribute("aria-current"));
+  if(here)a.hash=here.hash;
+ });
  addEventListener("pageshow",installed);installed();
 })();
 /* Sample */

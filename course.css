@@ -95,3 +95,43 @@ html.dark{--paper:#121011;--ink:#fff5ed;--brand:#ffbd94;--muted:#dbcbc2;--edge:#
 @media(max-width:960px){.sample span{display:none}.sample{padding:0;margin-inline-start:1px}}
 @media(max-width:420px){.preview:not(.sample){font-size:12px;gap:4px;padding:4px 8px}}
 @media(max-width:355px){.preview:not(.sample) svg{display:none}.preview:not(.sample){font-size:11px}}
+
+/* Keep the lesson, controls and phone handoff on one visual grid. */
+.desk{align-content:center}
+.column{min-width:0}
+.label a{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;flex-shrink:0}
+.summary{line-height:1.8;text-wrap:pretty}
+.cost{padding:12px 15px;border-radius:15px}
+.order{box-shadow:0 4px 12px #56241026}
+.pair a:first-child,.pair a:last-child{border-radius:15px}
+.scan:not(.big) canvas{width:clamp(100px,14vw,130px)}
+.scan .mini{gap:4px 13px}
+.mini button{min-height:44px}
+#team{padding-block:clamp(32px,5vw,72px)}
+.people .card{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:start;gap:4px 14px;border-radius:24px;min-width:0;padding:clamp(18px,2.3vw,30px);background:linear-gradient(140deg,var(--paper),var(--glass))}
+.people .card i{grid-row:1/3;background:var(--button);color:white;box-shadow:0 5px 12px #6a371520}
+.people .card h3{margin:0;font-size:clamp(17px,1.38vw,21px);line-height:1.65;text-wrap:balance}
+.people .card b{font-size:14px;line-height:1.65}
+.people .card p{grid-column:1/-1;border-top:1px solid var(--edge);margin-top:12px;padding-top:13px;line-height:1.92;text-wrap:pretty}
+#team .row{margin-top:22px}
+@media(max-width:800px){
+ .people{gap:16px}
+ .people p{font-size:14px}
+ .scan:not(.big){gap:13px}
+ .scan:not(.big) canvas{width:108px}
+ .scan p{font-size:12px}
+ .scan .mini{gap:2px 9px}
+ .scan .mini button{font-size:12px}
+ .label{margin-bottom:7px}
+ .cost{margin-block:12px 10px}
+ .column .order{min-height:54px}
+ .desk{padding-top:14px}
+}
+@media(max-width:370px){
+ .people .card{gap:4px 10px;padding:16px}
+ .people .card h3{font-size:16px}
+ .people .card b{font-size:13px}
+ .people .card i{width:38px;height:38px;border-radius:12px}
+ .scan:not(.big) canvas{width:93px}
+ .label{flex-wrap:wrap}
+}

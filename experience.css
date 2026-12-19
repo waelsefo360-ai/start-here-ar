@@ -1393,3 +1393,13 @@ body:after{content:'';position:fixed;inset:0;z-index:-1;background:url("data:ima
 :root svg.markFace,:root .brand svg.markFace{--mkEdge:#844629;--mkTrim:#b76944;--mkBody:#fffaf7;--mkIris:#241e20;--mkSpark:#ffd8b6}
 :root.dark svg.markFace,:root.dark .brand svg.markFace{--mkEdge:#f3b78d;--mkTrim:#cc8055;--mkBody:#ffefe4;--mkIris:#241e20}
 :root .isVoicing svg.markFace{--mkTrim:#db8652}
+
+#deviceSettings .webAddress{margin:.8rem 0;padding:.45rem .85rem;border:1px solid var(--line);border-radius:16px}
+#deviceSettings .webAddress summary{display:flex;gap:.6rem;align-items:center;min-height:44px;cursor:pointer;font-weight:700}
+#deviceSettings .webAddress summary:after{content:"";margin-inline-start:auto;width:.46rem;height:.46rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#deviceSettings .webAddress[open] summary:after{transform:rotate(225deg)}
+#deviceSettings .webAddress input{width:100%;min-width:0;text-align:left;font-size:16px;margin:.5rem 0}
+#deviceSettings .webAddress .buttons{flex-wrap:wrap;align-items:center}
+footer.wrap strong{min-width:0}
+footer .teamCredit{font-weight:600;line-height:1.9;display:inline-block;max-width:100%;white-space:normal;text-wrap:balance;color:inherit}
+footer .teamCredit:hover,footer .teamCredit:focus-visible{text-decoration:underline}

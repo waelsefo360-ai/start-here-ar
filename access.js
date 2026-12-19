@@ -62,15 +62,40 @@
  const readInstall=()=>{try{return localStorage.getItem(installKey)||"";}catch{return "";}};
  const setInstall=value=>{try{if(value)localStorage.setItem(installKey,value);else localStorage.removeItem(installKey);}catch{}};
  let pending=window.markInstall,installed=standalone(),remembered=readInstall();
+ if(pending&&!installed&&remembered==="installed"){remembered="";setInstall("");}
  if(installed){remembered="installed";setInstall(remembered);}
  const skipPrompt=()=>installed||!!remembered;
  const manage=t("التطبيق والبيانات","App and data","Uygulama ve veriler");
+ const webHome=siteURL+(ar?"":lang+".html");
+ const installedText=t("مارك ليرن مثبّت","MarkLearn installed","MarkLearn kurulu");
+ const requestedText=t("طلبت إضافة مارك ليرن. تحقّق من الأيقونة على جهازك.","You requested installation. Look for the icon on your device.","Kurulum istendi. Cihazındaki simgeyi kontrol et.");
+ const hiddenText=t("دعوة التثبيت مخفية","Install suggestion hidden","Kurulum önerisi gizli");
+ function installStatus(){
+  return installed?installedText:remembered==="requested"||remembered==="installed"?requestedText:hiddenText;
+ }
+ function browserTools(){
+  const section=$("deviceSettings");
+  if(!section||$("browserAddress"))return;
+  const help=t("لو فتح الرابط تطبيقًا قديمًا، الصقه في شريط عنوان المتصفح. على أندرويد، افتح إعدادات الهاتف ثم التطبيقات ثم مارك ليرن ثم الفتح تلقائيًا. أوقف «فتح الروابط المتوافقة» إذا ظهر الخيار.","If an older app opens, paste this link in the browser address bar. On Android, go to Settings → Apps → MarkLearn → Open by default. Turn off “Open supported links” if available.","Eski uygulama açılırsa bağlantıyı tarayıcının adres çubuğuna yapıştır. Android’de Ayarlar → Uygulamalar → MarkLearn → Varsayılan olarak aç bölümünde varsa “Desteklenen bağlantıları aç” seçeneğini kapat.");
+  const copy=t("نسخ رابط الموقع","Copy website link","Site bağlantısını kopyala");
+  section.querySelector("#appAvailable").insertAdjacentHTML("beforebegin",`<details class="webAddress device"><summary>`+icon("globe")+t("رابط المتصفح","Browser link","Tarayıcı bağlantısı")+`</summary>
+   <p>`+help+`</p><input id="browserAddress" dir="ltr" readonly aria-label="`+copy+`">
+   <div class="buttons"><button type="button" id="copyWebLink">`+icon("link")+copy+`</button><span id="browserResult" role="status"></span></div></details>`);
+  const field=$("browserAddress"),msg=$("browserResult");
+  field.value=webHome;
+  field.onfocus=()=>field.select();
+  $("copyWebLink").onclick=async()=>{
+   try{await navigator.clipboard.writeText(webHome);msg.textContent=t("نُسخ الرابط","Copied","Kopyalandı")}
+   catch{field.focus();field.select();msg.textContent=t("انسخ الرابط المحدّد","Copy the selected link","Seçili bağlantıyı kopyala")}
+  };
+ }
+
  function syncInstall(){
   if($("installLink")){
    $("installLink").hidden=skipPrompt();
    $("installLink").parentElement.hidden=skipPrompt();
    $("appAvailable").hidden=!skipPrompt();
-   $("appAvailable").textContent=installed||remembered==="installed"?t("مارك ليرن مثبّت","MarkLearn installed","MarkLearn kurulu"):t("دعوة التثبيت مخفية","Install suggestion hidden","Kurulum önerisi gizli");
+   $("appAvailable").textContent=installStatus();
    $("installHide").checked=skipPrompt();
    $("installHide").parentElement.hidden=installed;
   }
@@ -88,7 +113,7 @@
   $("install").dataset.ready=skipPrompt()?"yes":"no";
   $("install").querySelector("h1").textContent=skipPrompt()?manage:install;
   if(skipPrompt()){
-   $("installBody").innerHTML=`<div class="box"><h2>${icon("check")}${installed||remembered==="installed"?t("مارك ليرن مثبّت","MarkLearn installed","MarkLearn kurulu"):manage}</h2><a class="btn primary" href="#home">${start}${icon("arrow")}</a><a class="btn" href="#settings/device">${manage}</a></div>`;
+   $("installBody").innerHTML=`<div class="box"><h2>${icon("check")}${installStatus()}</h2><a class="btn primary" href="#home">${start}${icon("arrow")}</a><a class="btn" href="#settings/device">${manage}</a></div>`;
    return;
   }
   $("installBody").innerHTML=`<div class="box installPanel">${document.querySelector(".brand svg").outerHTML}<div><h2>${mark}</h2><p>${installed?t("التطبيق مثبّت على هذا الجهاز.","Already installed here.","Bu cihazda kurulu."):t("افتح دروسك من أيقونة مارك. بعد التحميل الأول، تعمل التمارين دون اتصال. تحتاج المواقع والفيديوهات الخارجية إلى الإنترنت.","Open lessons from Mark’s icon. Practice works offline after the first full load. External sites and videos need a connection.","Dersleri Mark simgesinden aç. İlk tam yüklemeden sonra çevrimdışı çalışabilirsin. Dış siteler ve videolar internet gerektirir.")}</p></div>
@@ -97,8 +122,8 @@
   <a class="go" href="#home">${start}${icon("arrow")}</a>`;
   if($("installNow"))$("installNow").onclick=async()=>{
    const prompt=pending;if(!prompt)return;
-   pending=null;
-   try{await prompt.prompt();if((await prompt.userChoice).outcome==="accepted"){remembered="installed";setInstall(remembered);}}catch{/* Manual choices remain visible */}
+   pending=null;window.markInstall=null;
+   try{await prompt.prompt();if((await prompt.userChoice).outcome==="accepted"&&!installed){remembered="requested";setInstall(remembered);}}catch{/* Manual choices remain visible */}
    renderInstall();
   };
  }
@@ -107,19 +132,28 @@
  }
  window.addEventListener("beforeinstallprompt",event=>{
   event.preventDefault();pending=event;
+  if(!standalone()&&remembered==="installed"){installed=false;remembered="";setInstall("");}
   renderInstall();
  });
- window.addEventListener("appinstalled",markInstalled);
- pinned.addEventListener("change",()=>{if(standalone())markInstalled();else renderInstall();});
- window.addEventListener("storage",e=>{if(e.key===installKey){remembered=readInstall();installed=standalone()||remembered==="installed";renderInstall();}});
- window.addEventListener("pageshow",()=>{if(standalone())markInstalled();else{remembered=readInstall();renderInstall();}});
+ // Chromium can signal acceptance before Android has installed the package.
+ window.addEventListener("appinstalled",()=>{
+  pending=null;window.markInstall=null;
+  if(standalone())return markInstalled();
+  if(!installed){remembered="requested";setInstall(remembered);renderInstall();}
+  detectInstall();
+ });
+ pinned.addEventListener("change",()=>{if(standalone())markInstalled();else{installed=false;renderInstall();detectInstall();}});
+ window.addEventListener("storage",e=>{if(e.key===installKey){remembered=readInstall();installed=standalone();renderInstall();detectInstall();}});
+ window.addEventListener("pageshow",()=>{if(standalone())markInstalled();else{remembered=readInstall();renderInstall();detectInstall();}});
  renderInstall();
- if(!skipPrompt()&&!local&&navigator.getInstalledRelatedApps){
+ function detectInstall(){
+  if(standalone()||local||!navigator.getInstalledRelatedApps)return;
   const manifest=new URL("./manifest.webmanifest",location.href).href;
   navigator.getInstalledRelatedApps().then(related=>{
    if(related.some(r=>r.platform==="webapp"&&r.url===manifest))markInstalled();
   }).catch(()=>{});
  }
+ detectInstall();
  const videos=window.markPracticeVideos(ar,tr,t);
  const extra=document.createElement("div");extra.id="currentVideo";
  $("course").after(extra);
@@ -392,7 +426,7 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
   remembered=$("installHide").checked?"hidden":"";
   setInstall(remembered);renderInstall();
  };
- syncInstall();
+ browserTools();syncInstall();
  function settingsTab(){
   const key=location.hash.split("/")[1];
   const active=categories.some(([k])=>k===key)?key:"audio";
@@ -782,22 +816,18 @@ const pref=(k,fallback)=>{try{return localStorage.getItem("mark."+k)||fallback;}
   extra.innerHTML=video?`<a class="go" href="https://www.youtube.com/watch?v=${video[0]}" rel="noreferrer">${icon("video")} ${video[1]} · YouTube ${icon("external")}</a>`:"";
  };
  // Show changes once on upgrade and keep them in Device settings.
- const release="4.6.2";
+ const release="4.6.3";
  const fresh=t("ما الجديد؟","What’s new","Yenilikler");
  const notes=[
-  ["palette",t("استوديو الرموز","Code studio","Kod stüdyosu"),t("افتح أداة مستقلة لكل نوع. صمّم باركودًا متموّجًا أو QR منحنيًا، واختر ألوانك وافحص الرمز واحفظه للطباعة.","Open a dedicated tool for each format. Style curved barcodes and QR codes, check the QR and export for print.","Her tür için ayrı araç aç. Dalgalı barkod ve kavisli QR tasarla, renk seç, QR kodunu sına ve baskı için kaydet.")],
-  ["globe",t("الموقع والتطبيق","Web and app","Site ve uygulama"),t("صار لأيقونة التطبيق مسار منفصل عن رابط الموقع. قد يتأخر تحديث إعدادات الفتح على الأجهزة المثبّتة.","The app icon now uses a separate address. Existing installations may take time to refresh.","Uygulama simgesi ayrı bir adres kullanıyor. Kurulu uygulamaların yenilenmesi zaman alabilir.")],
-  ["phone",t("واجهة ثابتة أثناء اللمس","Steady touch controls","Sabit ekran ölçeği"),t("اسحب للتنقّل واكتب دون تكبير الصفحة. لتكبير نص الدرس، افتح الإعدادات ثم المظهر.","Swipe and type without zooming the page. For larger lesson text, open Settings and choose Display.","Sayfayı büyütmeden kaydır ve yaz. Yazıyı büyütmek için Ayarlar bölümünde Görünüm seçeneğini aç.")],
-  ["palette",t("استوديو مارك","Mark Studio","Mark Stüdyo"),t("اكتب وصفًا واحفظه كرسم أو فيديو متحرّك مدته 6 ثوانٍ.","Describe a scene and save a drawing or 6-second animation.","Sahneni anlat, çizim veya 6 saniyelik video olarak kaydet.")],
-  ["brain",t("محادثة بدون مفتاح","Key-free chat","Anahtarsız sohbet"),t("افتح «اسأل مارك» ثم «محادثة». نزّل النموذج الاختياري لتوليد إجابات على جهازك.","Open Ask Mark, then Chat. Download the optional model for local answers.","Mark’a sor bölümünde Sohbet’i aç. Yerel yanıtlar için modeli indir.")],
-  ["tools",t("52 أداة للتعلّم","52 learning tools","52 öğrenme aracı"),t("اعزل خلفية صورتك وحوّلها إلى سطح ثلاثي الأبعاد. ومن الاستوديو أنشئ رمز QR أو باركود وشاركه.","Remove a photo background and make a 3D relief. Create and share QR codes and barcodes in Studio.","Arka planı kaldır ve 3B kabartma oluştur. Stüdyoda QR veya barkod üret ve paylaş.")],
-  ["calc",t("أداء وتخزين","Performance and storage","Performans ve depolama"),t("حرّك المجسّم بسلاسة وجرّب الوضع الخفيف من إعدادات الجهاز. في المحادثة تجد 10 مشاريع حقيقية.","Try smoother 3D, light mode under Device and 10 real projects in Chat.","Daha akıcı 3B, Cihaz altında hafif mod ve Sohbet içinde 10 gerçek proje.")],
-  ["download",t("تابع التحديث","Track updates","Güncellemeyi takip et"),t("افتح الإعدادات ثم التنزيل لمتابعة حجم كل حزمة ونسبتها، وإيقاف التنزيل عند الحاجة.","See progress, sizes and cancellation under Settings, Download.","Ayarlar ve İndir bölümünde boyutu ve ilerlemeyi takip et, gerekirse iptal et.")]
+  ["globe",t("رابط الموقع في متناولك","Browser link","Tarayıcı bağlantısı"),t("من الإعدادات، افتح الجهاز ثم «رابط المتصفح». انسخ الرابط العام حتى من التطبيق، واعرف كيف تغيّر سلوك الروابط القديمة على أندرويد.","In Settings → Device, copy the public browser link, even from the app. Find help for Android devices still opening old links.","Uygulamadayken bile Ayarlar → Cihaz bölümünden site adresini kopyala. Eski Android bağlantı ayarlarını nasıl değiştireceğini öğren.")],
+  ["phone",t("حالة التثبيت أوضح","Clearer install status","Kurulum durumu"),t("قبول طلب التثبيت وحده لا يعني أنه اكتمل. يعرض مارك الآن حالة الطلب، ويمكنك إظهار تعليمات التثبيت مجددًا.","Accepting the prompt can leave installation pending. Mark now shows the request status and lets you restore install instructions.","Kurulum isteği ile tamamlanan kurulum ayrıldı. Kurulum yönergelerini tekrar gösterebilirsin.")],
+  ["download",t("دليل الكورس بدون إنترنت","Offline course guide","Çevrimdışı kurs rehberi"),t("بعد اكتمال التحديث، يمكنك فتح صفحة الكورس ودليل PDF وسماع عيّنة مارك دون اتصال.","After the update finishes, the course page, PDF guide and voice sample are available offline.","Güncelleme tamamlanınca kurs sayfası, PDF kılavuzu ve ses örneği çevrimdışı kullanılabilir.")],
+  ["code",t("فريق مارك ليرن","Meet the team","Ekiple tanış"),t("تعرّف إلى دور م. محمد كل في البرمجة والتنفيذ، وتعاون م. معتز بالله حاج شعبان في تصميم رحلة التعلّم.","See how Eng. Muhammad Kul built the interactive lessons with Eng. Moataz Bellah Haj Shaaban’s help shaping the learning path.","Müh. Muhammed Kul’un etkileşimli dersleri nasıl geliştirdiğini ve Müh. Mutaz Billah Hac Şaban’ın öğrenme yoluna katkısını keşfet.")]
  ];
  const okay=t("فهمت","Got it","Anladım");
  const later=t("لاحقًا","Later","Daha sonra");
  const listMarkup=`<ul>${notes.map(([key,title,body])=>`<li>${icon(key)}<div><strong>${title}</strong><p>${body}</p></div></li>`).join("")}</ul>`;
- const stamp="2026-12-20T01:44:56+03:00";
+ const stamp="2026-12-20T02:14:24+03:00";
  const releaseDate=`<time class="releaseTime" datetime="${stamp}"><bdi dir="ltr">${stamp.slice(0,10).split("-").reverse().join("/")} · ${stamp.slice(11,16)}</bdi> · ${t("توقيت تركيا","Türkiye time","Türkiye saati")}</time>`;
  const versionLabel=`<bdi dir="ltr">MarkLearn ${release}</bdi>`;
  $("deviceSettings").insertAdjacentHTML("beforeend",`<section id="newDevice" class="releaseNote">
